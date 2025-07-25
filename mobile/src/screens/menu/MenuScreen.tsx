@@ -2,21 +2,42 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
+import { MenuStackScreenProps } from '../../navigation/types';
 import authService from '../../services/auth.service';
 
-export default function MenuScreen() {
+type Props = MenuStackScreenProps<'MenuMain'>;
+
+export default function MenuScreen({ navigation }: Props) {
   const handleLogout = async () => {
     await authService.logout();
     // Navigation will be handled by auth state change
   };
 
-  const menuItems = [
-    { icon: 'person', title: '프로필', onPress: () => {} },
-    { icon: 'fitness-center', title: '운동 프로그램', onPress: () => {} },
-    { icon: 'emoji-events', title: '업적', onPress: () => {} },
-    { icon: 'settings', title: '설정', onPress: () => {} },
-    { icon: 'help', title: '도움말', onPress: () => {} },
-    { icon: 'logout', title: '로그아웃', onPress: handleLogout },
+  const menuSections = [
+    {
+      title: '운동 도구',
+      items: [
+        { icon: 'fitness-center', title: '운동 프로그램', onPress: () => navigation.navigate('WorkoutPrograms') },
+        { icon: 'calculate', title: '1RM 계산기', onPress: () => navigation.navigate('OneRMCalculator') },
+        { icon: 'local-fire-department', title: '칼로리 계산기', onPress: () => navigation.navigate('CalorieCalculator') },
+        { icon: 'pie-chart', title: '매크로 계산기', onPress: () => navigation.navigate('MacroCalculator') },
+      ]
+    },
+    {
+      title: '계정',
+      items: [
+        { icon: 'person', title: '프로필', onPress: () => navigation.navigate('Profile') },
+        { icon: 'settings', title: '설정', onPress: () => navigation.navigate('Settings') },
+      ]
+    },
+    {
+      title: '기타',
+      items: [
+        { icon: 'help', title: '도움말', onPress: () => navigation.navigate('Help') },
+        { icon: 'info', title: '앱 정보', onPress: () => navigation.navigate('About') },
+        { icon: 'logout', title: '로그아웃', onPress: handleLogout },
+      ]
+    }
   ];
 
   return (
@@ -33,19 +54,27 @@ export default function MenuScreen() {
         </View>
       </View>
 
-      <View style={styles.menuList}>
-        {menuItems.map((item, index) => (
-          <TouchableOpacity
-            key={index}
-            style={styles.menuItem}
-            onPress={item.onPress}
-          >
-            <Icon name={item.icon} size={24} color={Colors.text} />
-            <Text style={styles.menuItemText}>{item.title}</Text>
-            <Icon name="chevron-right" size={24} color={Colors.textLight} />
-          </TouchableOpacity>
-        ))}
-      </View>
+      {menuSections.map((section, sectionIndex) => (
+        <View key={sectionIndex} style={styles.menuSection}>
+          <Text style={styles.sectionTitle}>{section.title}</Text>
+          <View style={styles.menuList}>
+            {section.items.map((item, index) => (
+              <TouchableOpacity
+                key={index}
+                style={[
+                  styles.menuItem,
+                  index === section.items.length - 1 && styles.lastMenuItem
+                ]}
+                onPress={item.onPress}
+              >
+                <Icon name={item.icon} size={24} color={Colors.text} />
+                <Text style={styles.menuItemText}>{item.title}</Text>
+                <Icon name="chevron-right" size={24} color={Colors.textLight} />
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+      ))}
     </ScrollView>
   );
 }
@@ -86,9 +115,19 @@ const styles = StyleSheet.create({
     color: Colors.bronze,
     marginTop: 4,
   },
+  menuSection: {
+    marginTop: 20,
+  },
+  sectionTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: Colors.textSecondary,
+    marginLeft: 20,
+    marginBottom: 8,
+    textTransform: 'uppercase',
+  },
   menuList: {
     backgroundColor: Colors.surface,
-    marginTop: 12,
   },
   menuItem: {
     flexDirection: 'row',
@@ -97,6 +136,9 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     borderBottomWidth: 1,
     borderBottomColor: Colors.divider,
+  },
+  lastMenuItem: {
+    borderBottomWidth: 0,
   },
   menuItemText: {
     flex: 1,

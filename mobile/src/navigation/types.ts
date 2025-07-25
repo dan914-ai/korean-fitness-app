@@ -19,14 +19,18 @@ export type AuthStackParamList = {
 export type MainTabParamList = {
   홈: NavigatorScreenParams<HomeStackParamList>; // Home
   기록: NavigatorScreenParams<RecordStackParamList>; // Records
-  통계: undefined; // Statistics
-  소셜: undefined; // Social
-  메뉴: undefined; // Menu
+  통계: NavigatorScreenParams<StatsStackParamList>; // Statistics
+  소셜: NavigatorScreenParams<SocialStackParamList>; // Social
+  메뉴: NavigatorScreenParams<MenuStackParamList>; // Menu
 };
 
 // Home Stack
 export type HomeStackParamList = {
   HomeScreen: undefined;
+  RoutineDetail: { routineId: string; routineName: string };
+  CreateRoutine: undefined;
+  RoutineManagement: undefined;
+  ExerciseTrack: { exerciseId: string; exerciseName: string; routineId: string };
   WorkoutStart: undefined;
   WorkoutActive: { workoutId: string };
   ExerciseSelect: undefined;
@@ -38,8 +42,57 @@ export type RecordStackParamList = {
   RecordMain: undefined;
   WorkoutHistory: undefined;
   WorkoutDetail: { workoutId: string };
+  WorkoutSummary: { workoutId: string };
+  ExerciseHistory: { exerciseId: string; exerciseName: string };
+  CreateWorkout: { selectedExercises?: any[] } | undefined;
+  ExerciseSelection: { selectedExercises?: string[] };
+  ActiveWorkout: { workoutId: string };
+  WorkoutComplete: { workoutId: string };
   ProgressPhotos: undefined;
   BodyMeasurements: undefined;
+};
+
+// Stats Stack
+export type StatsStackParamList = {
+  StatsMain: undefined;
+  WorkoutAnalytics: undefined;
+  StrengthProgress: undefined;
+  BodyMeasurements: undefined;
+  ProgressPhotos: undefined;
+  Achievements: undefined;
+  DataExport: undefined;
+};
+
+// Social Stack
+export type SocialStackParamList = {
+  SocialMain: undefined;
+  Feed: undefined;
+  UserSearch: undefined;
+  Challenges: undefined;
+  UserProfile: { userId: string };
+  ChallengeDetail: { challengeId: string };
+  CreatePost: undefined;
+  PostDetail: { postId: string };
+  Followers: { userId: string };
+  Following: { userId: string };
+  Notifications: undefined;
+};
+
+// Menu Stack
+export type MenuStackParamList = {
+  MenuMain: undefined;
+  Profile: undefined;
+  Settings: undefined;
+  NotificationSettings: undefined;
+  LanguageSettings: undefined;
+  PrivacySettings: undefined;
+  UnitSettings: undefined;
+  About: undefined;
+  Help: undefined;
+  WorkoutPrograms: undefined;
+  OneRMCalculator: undefined;
+  CalorieCalculator: undefined;
+  MacroCalculator: undefined;
 };
 
 // Screen Props Types
@@ -61,5 +114,29 @@ export type MainTabScreenProps<T extends keyof MainTabParamList> =
 export type HomeStackScreenProps<T extends keyof HomeStackParamList> =
   CompositeScreenProps<
     StackScreenProps<HomeStackParamList, T>,
+    MainTabScreenProps<keyof MainTabParamList>
+  >;
+
+export type RecordStackScreenProps<T extends keyof RecordStackParamList> =
+  CompositeScreenProps<
+    StackScreenProps<RecordStackParamList, T>,
+    MainTabScreenProps<keyof MainTabParamList>
+  >;
+
+export type StatsStackScreenProps<T extends keyof StatsStackParamList> =
+  CompositeScreenProps<
+    StackScreenProps<StatsStackParamList, T>,
+    MainTabScreenProps<keyof MainTabParamList>
+  >;
+
+export type SocialStackScreenProps<T extends keyof SocialStackParamList> =
+  CompositeScreenProps<
+    StackScreenProps<SocialStackParamList, T>,
+    MainTabScreenProps<keyof MainTabParamList>
+  >;
+
+export type MenuStackScreenProps<T extends keyof MenuStackParamList> =
+  CompositeScreenProps<
+    StackScreenProps<MenuStackParamList, T>,
     MainTabScreenProps<keyof MainTabParamList>
   >;

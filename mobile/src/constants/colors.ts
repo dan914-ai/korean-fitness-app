@@ -1,5 +1,6 @@
 export const Colors = {
   primary: '#FF6B6B',
+  primaryLight: '#FFE5E5',
   secondary: '#4ECDC4',
   accent: '#45B7D1',
   
@@ -13,6 +14,7 @@ export const Colors = {
   success: '#00B894',
   warning: '#FDCB6E',
   error: '#D63031',
+  info: '#74B9FF',
   
   // Tier colors
   bronze: '#CD7F32',
