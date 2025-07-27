@@ -7,6 +7,7 @@ import { ChartConfig } from '../../types';
 interface Props {
   data: any;
   yAxisSuffix?: string;
+  yAxisLabel?: string;
   chartConfig?: Partial<ChartConfig>;
   height?: number;
   showBarTops?: boolean;
@@ -20,6 +21,7 @@ const screenWidth = Dimensions.get('window').width;
 export default function BarChart({
   data,
   yAxisSuffix = '',
+  yAxisLabel = '',
   chartConfig,
   height = 220,
   showBarTops = true,
@@ -47,6 +49,7 @@ export default function BarChart({
         width={screenWidth - 32}
         height={height}
         yAxisSuffix={yAxisSuffix}
+        yAxisLabel={yAxisLabel}
         chartConfig={defaultChartConfig}
         style={{
           marginVertical: 8,

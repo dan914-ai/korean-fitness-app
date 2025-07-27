@@ -15,6 +15,9 @@ import { RecordStackScreenProps } from '../../navigation/types';
 import { workoutService } from '../../services/workout.service';
 import { mockData } from '../../services/mock.service';
 import WorkoutCalendar from '../../components/calendar/WorkoutCalendar';
+import { mockRoutines } from '../../data/mockRoutines';
+import { useFocusEffect } from '@react-navigation/native';
+import storageService from '../../services/storage.service';
 
 const { width } = Dimensions.get('window');
 
@@ -52,29 +55,55 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
     new Date(2025, 0, 1),
     new Date(2025, 0, 15),
   ]);
-  const [savedRoutines, setSavedRoutines] = useState([
-    {
-      id: '1',
-      name: '상체 루틴 A',
-      exercises: ['벤치프레스', '숄더프레스', '바이셉컬', '트라이셉익스텐션', '풀업'],
-      lastUsed: '2일 전',
-      totalExercises: 5,
-    },
-    {
-      id: '2',
-      name: '하체 루틴',
-      exercises: ['스쿼트', '데드리프트', '레그프레스', '카프레이즈'],
-      lastUsed: '5일 전',
-      totalExercises: 4,
-    },
-    {
-      id: '3',
-      name: '전신 운동',
-      exercises: ['벤치프레스', '스쿼트', '데드리프트', '풀업', '플랭크'],
-      lastUsed: '1주일 전',
-      totalExercises: 5,
-    },
-  ]);
+  const [savedRoutines, setSavedRoutines] = useState<any[]>([]);
+  const [isLoadingRoutines, setIsLoadingRoutines] = useState(true);
+
+  // Load routines when screen comes into focus
+  useFocusEffect(
+    React.useCallback(() => {
+      loadRoutines();
+    }, [])
+  );
+
+  const loadRoutines = async () => {
+    try {
+      setIsLoadingRoutines(true);
+      
+      // Load user routines from storage service
+      const userRoutines = await storageService.getUserRoutines();
+      
+      // Combine mock routines with user routines
+      const allRoutines = [];
+      
+      // Add mock routines
+      Object.values(mockRoutines).forEach((mockRoutine: any) => {
+        allRoutines.push({
+          id: mockRoutine.id,
+          name: mockRoutine.name,
+          exercises: mockRoutine.exercises.map((ex: any) => ex.name),
+          lastUsed: '없음',
+          totalExercises: mockRoutine.exercises.length,
+        });
+      });
+      
+      // Add user routines
+      Object.values(userRoutines).forEach((userRoutine: any) => {
+        allRoutines.push({
+          id: userRoutine.id,
+          name: userRoutine.name,
+          exercises: userRoutine.exercises?.map((ex: any) => ex.name) || [],
+          lastUsed: '없음',
+          totalExercises: userRoutine.exercises?.length || 0,
+        });
+      });
+      
+      setSavedRoutines(allRoutines);
+    } catch (error) {
+      console.error('Error loading routines:', error);
+    } finally {
+      setIsLoadingRoutines(false);
+    }
+  };
 
   const formatDuration = (minutes: number): string => {
     if (minutes === 0) return '-';
@@ -87,9 +116,20 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
     return `${remainingMinutes}분`;
   };
 
-  const startRoutine = (routineId: string) => {
-    // Navigate to workout with pre-loaded routine
-    navigation.navigate('CreateWorkout', { routineId });
+  const startRoutine = (routineId: string, routineName: string) => {
+    console.log('Starting routine:', routineId, routineName);
+    // Navigate to routine detail screen to start workout
+    try {
+      navigation.navigate('홈', {
+        screen: 'RoutineDetail',
+        params: {
+          routineId,
+          routineName,
+        },
+      });
+    } catch (error) {
+      console.error('Navigation error:', error);
+    }
   };
 
   const handleDateSelect = (date: Date) => {
@@ -127,7 +167,14 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
 
           <TouchableOpacity
             style={styles.quickActionButton}
-            onPress={() => navigation.navigate('WorkoutHistory')}
+            onPress={() => {
+              try {
+                console.log('Navigating to WorkoutHistory');
+                navigation.navigate('WorkoutHistory');
+              } catch (error) {
+                console.error('Navigation error:', error);
+              }
+            }}
           >
             <Icon name="history" size={28} color={Colors.primary} />
             <Text style={styles.actionButtonText}>운동 기록</Text>
@@ -170,55 +217,61 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
             <Text style={styles.sectionTitle}>내 루틴</Text>
             <TouchableOpacity 
               style={styles.addRoutineButton}
-              onPress={() => navigation.navigate('CreateWorkout', { createRoutine: true })}
+              onPress={() => navigation.navigate('홈', { screen: 'CreateRoutine' })}
             >
               <Icon name="add" size={20} color={Colors.primary} />
               <Text style={styles.addRoutineText}>루틴 추가</Text>
             </TouchableOpacity>
           </View>
 
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.routinesList}>
-            {savedRoutines.map((routine) => (
+          {isLoadingRoutines ? (
+            <ActivityIndicator size="large" color={Colors.primary} style={styles.loader} />
+          ) : (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.routinesList}>
+              {savedRoutines.map((routine) => (
               <View key={routine.id} style={styles.routineCard}>
-                <View style={styles.routineHeader}>
-                  <Text style={styles.routineName}>{routine.name}</Text>
-                  <TouchableOpacity style={styles.routineMenu}>
-                    <Icon name="more-vert" size={20} color={Colors.textSecondary} />
-                  </TouchableOpacity>
-                </View>
-                
-                <View style={styles.routineExercises}>
-                  {routine.exercises.slice(0, 3).map((exercise, index) => (
-                    <Text key={index} style={styles.exerciseItem}>• {exercise}</Text>
-                  ))}
-                  {routine.totalExercises > 3 && (
-                    <Text style={styles.moreExercises}>
-                      +{routine.totalExercises - 3}개 더
-                    </Text>
-                  )}
-                </View>
+                <View style={styles.routineContent}>
+                  <View style={styles.routineHeader}>
+                    <Text style={styles.routineName}>{routine.name}</Text>
+                    <TouchableOpacity style={styles.routineMenu}>
+                      <Icon name="more-vert" size={20} color={Colors.textSecondary} />
+                    </TouchableOpacity>
+                  </View>
+                  
+                  <View style={styles.routineExercises}>
+                    {routine.exercises.slice(0, 3).map((exercise, index) => (
+                      <Text key={index} style={styles.exerciseItem}>• {exercise}</Text>
+                    ))}
+                    {routine.totalExercises > 3 && (
+                      <Text style={styles.moreExercises}>
+                        +{routine.totalExercises - 3}개 더
+                      </Text>
+                    )}
+                  </View>
 
-                <Text style={styles.lastUsed}>마지막: {routine.lastUsed}</Text>
+                  <Text style={styles.lastUsed}>마지막: {routine.lastUsed}</Text>
+                </View>
 
                 <TouchableOpacity 
                   style={styles.startRoutineButton}
-                  onPress={() => startRoutine(routine.id)}
+                  onPress={() => startRoutine(routine.id, routine.name)}
                 >
                   <Icon name="play-arrow" size={18} color="#FFFFFF" />
                   <Text style={styles.startRoutineText}>시작</Text>
                 </TouchableOpacity>
               </View>
-            ))}
+              ))}
 
-            {/* Add New Routine Card */}
+              {/* Add New Routine Card */}
             <TouchableOpacity 
               style={styles.addRoutineCard}
-              onPress={() => navigation.navigate('CreateWorkout', { createRoutine: true })}
+              onPress={() => navigation.navigate('홈', { screen: 'CreateRoutine' })}
             >
               <Icon name="add-circle-outline" size={48} color={Colors.textSecondary} />
               <Text style={styles.addRoutineCardText}>새 루틴 만들기</Text>
             </TouchableOpacity>
-          </ScrollView>
+            </ScrollView>
+          )}
         </View>
 
         {/* Weekly Stats */}
@@ -252,7 +305,7 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>최근 운동</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('WorkoutHistory')}>
+            <TouchableOpacity onPress={() => navigation.navigate('WorkoutHistory', undefined)}>
               <Text style={styles.seeAllText}>전체보기</Text>
             </TouchableOpacity>
           </View>
@@ -405,6 +458,7 @@ const styles = StyleSheet.create({
   },
   routineCard: {
     width: 200,
+    height: 200,
     backgroundColor: Colors.surface,
     padding: 16,
     borderRadius: 12,
@@ -414,6 +468,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
+    justifyContent: 'space-between',
   },
   routineHeader: {
     flexDirection: 'row',
@@ -429,6 +484,9 @@ const styles = StyleSheet.create({
   },
   routineMenu: {
     padding: 4,
+  },
+  routineContent: {
+    flex: 1,
   },
   routineExercises: {
     marginBottom: 12,
@@ -465,6 +523,7 @@ const styles = StyleSheet.create({
   },
   addRoutineCard: {
     width: 200,
+    height: 200,
     backgroundColor: Colors.surface,
     padding: 16,
     borderRadius: 12,
@@ -474,7 +533,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: Colors.border,
     borderStyle: 'dashed',
-    minHeight: 160,
   },
   addRoutineCardText: {
     fontSize: 14,
@@ -548,5 +606,8 @@ const styles = StyleSheet.create({
     padding: 8,
     borderRadius: 20,
     backgroundColor: Colors.primaryLight,
+  },
+  loader: {
+    paddingVertical: 40,
   },
 });

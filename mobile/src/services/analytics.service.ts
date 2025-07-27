@@ -9,16 +9,62 @@ import {
   OverallStats,
 } from '../types';
 import api from './api';
+import { apiCall, criticalApiCall } from '../utils/apiWrapper';
+
+// Sample data for offline mode
+const defaultWorkoutAnalytics: WorkoutAnalytics = {
+  summary: {
+    totalWorkouts: 24,
+    totalDuration: 1080,
+    totalCalories: 8640,
+    avgDuration: 45,
+    avgCalories: 360,
+    avgRating: 4.2,
+    currentStreak: 3,
+    maxStreak: 7,
+    workoutFrequency: '3.2',
+  },
+  charts: {
+    dailyData: [
+      { date: '2025-01-20', workouts: 1, calories: 350, duration: 45 },
+      { date: '2025-01-21', workouts: 0, calories: 0, duration: 0 },
+      { date: '2025-01-22', workouts: 1, calories: 420, duration: 52 },
+      { date: '2025-01-23', workouts: 1, calories: 380, duration: 48 },
+      { date: '2025-01-24', workouts: 0, calories: 0, duration: 0 },
+      { date: '2025-01-25', workouts: 1, calories: 390, duration: 46 },
+      { date: '2025-01-26', workouts: 1, calories: 410, duration: 55 },
+      { date: '2025-01-27', workouts: 1, calories: 360, duration: 42 },
+    ],
+    weeklyFrequency: [2, 4, 3, 5, 6, 3, 1], // 일,월,화,수,목,금,토
+    muscleGroupData: [
+      { name: '가슴', count: 8 },
+      { name: '등', count: 6 },
+      { name: '다리', count: 5 },
+      { name: '어깨', count: 4 },
+      { name: '팔', count: 3 },
+    ],
+  },
+};
 
 class AnalyticsService {
   async getWorkoutAnalytics(period: number = 30): Promise<WorkoutAnalytics> {
-    try {
-      const response = await api.get(`/analytics/workout-analytics?period=${period}`);
-      return response.data;
-    } catch (error) {
-      console.error('Error fetching workout analytics:', error);
-      throw error;
-    }
+    return apiCall(
+      async () => {
+        const response = await api.get(`/analytics/workout-analytics?period=${period}`);
+        return response.data;
+      },
+      defaultWorkoutAnalytics,
+      { 
+        cacheKey: `@analytics_workout_${period}`,
+        operation: 'Load Workout Analytics',
+        screen: 'Stats',
+        showError: false,
+        retryOptions: {
+          maxRetries: 2,
+          retryDelay: 1500,
+        },
+      }
+    );
   }
 
   async getStrengthProgress(exerciseId?: string, period: number = 90): Promise<StrengthProgress> {
@@ -86,19 +132,80 @@ class AnalyticsService {
   }
 
   async getOverallStats(): Promise<OverallStats> {
-    try {
-      const response = await api.get('/analytics/overall-stats');
-      return response.data;
-    } catch (error) {
-      console.error('Error fetching overall stats:', error);
-      throw error;
-    }
+    const defaultOverallStats: OverallStats = {
+      user: {
+        userId: '1',
+        username: '피트니스 유저',
+        userTier: 'Silver',
+        totalPoints: 1250,
+        profileImageUrl: '',
+      },
+      stats: {
+        workouts: {
+          total: 24,
+          thisWeek: 3,
+          totalDuration: 1080,
+          totalCalories: 8640,
+          avgDuration: 45,
+          avgCalories: 360,
+        },
+        strength: {
+          totalSets: 144,
+          totalVolume: 5420,
+          avgVolumePerWorkout: 225,
+        },
+        consistency: {
+          currentStreak: 3,
+          workoutsThisWeek: 3,
+          workoutFrequency: '3.2',
+        },
+        social: {
+          followersCount: 12,
+          followingCount: 18,
+          challengesParticipated: 2,
+        },
+        achievements: {
+          totalEarned: 8,
+          totalPoints: 1250,
+        },
+        body: {
+          latestWeight: '72.5',
+          totalPhotos: 4,
+          latestPhotoDate: null,
+        },
+      },
+      recentActivity: {
+        workoutsThisWeek: 0,
+        lastWorkoutDate: null,
+        photosThisMonth: 0,
+        measurementsThisMonth: 0,
+      },
+    };
+
+    return apiCall(
+      async () => {
+        const response = await api.get('/analytics/overall-stats');
+        return response.data;
+      },
+      defaultOverallStats,
+      { 
+        cacheKey: '@analytics_overall_stats',
+        operation: 'Load Overall Stats',
+        screen: 'Home',
+        showError: false,
+        retryOptions: {
+          maxRetries: 1,
+          retryDelay: 2000,
+        },
+      }
+    );
   }
 
   // Utility functions for data processing
   formatDuration(minutes: number): string {
+    if (!minutes || isNaN(minutes)) return '0분';
     if (minutes < 60) {
-      return `${minutes}분`;
+      return `${Math.round(minutes)}분`;
     }
     const hours = Math.floor(minutes / 60);
     const remainingMinutes = minutes % 60;
@@ -106,10 +213,12 @@ class AnalyticsService {
   }
 
   formatWeight(weight: number): string {
+    if (!weight || isNaN(weight)) return '0kg';
     return `${weight.toFixed(1)}kg`;
   }
 
   formatCalories(calories: number): string {
+    if (!calories || isNaN(calories)) return '0kcal';
     return `${calories.toLocaleString()}kcal`;
   }
 

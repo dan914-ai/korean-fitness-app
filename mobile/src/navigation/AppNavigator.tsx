@@ -16,6 +16,8 @@ import RoutineDetailScreen from '../screens/home/RoutineDetailScreen';
 import CreateRoutineScreen from '../screens/home/CreateRoutineScreen';
 import RoutineManagementScreen from '../screens/home/RoutineManagementScreen';
 import ExerciseTrackScreen from '../screens/home/ExerciseTrackScreen';
+import WorkoutSessionScreen from '../screens/home/WorkoutSessionScreen';
+import WorkoutCompleteScreen from '../screens/home/WorkoutCompleteScreen';
 import RecordScreen from '../screens/record/RecordScreen';
 import CreateWorkoutScreen from '../screens/record/CreateWorkoutScreen';
 import ExerciseSelectionScreen from '../screens/record/ExerciseSelectionScreen';
@@ -24,7 +26,6 @@ import WorkoutHistoryScreen from '../screens/record/WorkoutHistoryScreen';
 import WorkoutDetailScreen from '../screens/record/WorkoutDetailScreen';
 import WorkoutSummaryScreen from '../screens/record/WorkoutSummaryScreen';
 import ExerciseHistoryScreen from '../screens/record/ExerciseHistoryScreen';
-import WorkoutCompleteScreen from '../screens/record/WorkoutCompleteScreen';
 import ProgressPhotosScreen from '../screens/record/ProgressPhotosScreen';
 import BodyMeasurementsScreen from '../screens/record/BodyMeasurementsScreen';
 import StatsScreen from '../screens/stats/StatsScreen';
@@ -39,6 +40,7 @@ import FeedScreen from '../screens/social/FeedScreen';
 import UserSearchScreen from '../screens/social/UserSearchScreen';
 import ChallengesScreen from '../screens/social/ChallengesScreen';
 import UserProfileScreen from '../screens/social/UserProfileScreen';
+import NotificationsScreen from '../screens/social/NotificationsScreen';
 import MenuScreen from '../screens/menu/MenuScreen';
 import ProfileScreen from '../screens/menu/ProfileScreen';
 import SettingsScreen from '../screens/menu/SettingsScreen';
@@ -117,6 +119,16 @@ function HomeStackNavigator() {
         component={ExerciseTrackScreen}
         options={{ headerShown: false }}
       />
+      <HomeStack.Screen 
+        name="WorkoutSession" 
+        component={WorkoutSessionScreen}
+        options={{ headerShown: false }}
+      />
+      <HomeStack.Screen 
+        name="WorkoutComplete" 
+        component={WorkoutCompleteScreen}
+        options={{ headerShown: false }}
+      />
     </HomeStack.Navigator>
   );
 }
@@ -175,7 +187,7 @@ function RecordStackNavigator() {
       <RecordStack.Screen 
         name="WorkoutHistory" 
         component={WorkoutHistoryScreen}
-        options={{ title: '운동 기록' }}
+        options={{ headerShown: false }}
       />
       <RecordStack.Screen 
         name="WorkoutDetail" 
@@ -304,6 +316,11 @@ function SocialStackNavigator() {
       <SocialStack.Screen 
         name="UserProfile" 
         component={UserProfileScreen}
+        options={{ headerShown: false }}
+      />
+      <SocialStack.Screen 
+        name="Notifications" 
+        component={NotificationsScreen}
         options={{ headerShown: false }}
       />
     </SocialStack.Navigator>

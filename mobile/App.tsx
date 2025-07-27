@@ -1,11 +1,23 @@
 import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
+import { View, StyleSheet } from 'react-native';
 import 'react-native-gesture-handler';
 import AppNavigator from './src/navigation/AppNavigator';
 import notificationService from './src/services/notification.service';
+import { WorkoutProvider } from './src/contexts/WorkoutContext';
+import { checkBackendConnection } from './src/utils/apiWrapper';
+import networkService from './src/services/network.service';
+import OfflineIndicator from './src/components/common/OfflineIndicator';
+import LoadingIndicator from './src/components/common/LoadingIndicator';
 
 export default function App() {
   useEffect(() => {
+    // Initialize network monitoring first
+    networkService.initialize();
+    
+    // Check backend connection on startup
+    checkBackendConnection();
+    
     // Initialize notifications
     notificationService.initialize();
 
@@ -27,12 +39,27 @@ export default function App() {
         }
       }
     );
+
+    // Cleanup function
+    return () => {
+      networkService.cleanup();
+    };
   }, []);
 
   return (
-    <>
-      <AppNavigator />
-      <StatusBar style="auto" />
-    </>
+    <WorkoutProvider>
+      <View style={styles.container}>
+        <OfflineIndicator position="top" />
+        <AppNavigator />
+        <LoadingIndicator />
+        <StatusBar style="auto" />
+      </View>
+    </WorkoutProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});

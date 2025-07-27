@@ -8,12 +8,18 @@ import {
   SafeAreaView,
   TextInput,
   Alert,
+  Platform,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../../navigation/types';
+import { Routine } from '../../data/mockRoutines';
+import ExercisePickerSheet from '../../components/workout/ExercisePickerSheet';
+import storageService from '../../services/storage.service';
+import { useLoading } from '../../components/common/LoadingIndicator';
+import { LOADING_IDS } from '../../services/loading.service';
 
 type CreateRoutineScreenProps = {
   navigation: StackNavigationProp<HomeStackParamList, 'CreateRoutine'>;
@@ -28,64 +34,9 @@ interface Exercise {
   weight?: string;
   restTime: string;
   difficulty: 'beginner' | 'intermediate' | 'advanced';
+  category?: string;
+  gifUrl?: string;
 }
-
-const availableExercises: Exercise[] = [
-  {
-    id: '1',
-    name: '벤치프레스',
-    targetMuscles: ['가슴', '어깨'],
-    sets: 3,
-    reps: '8-12',
-    restTime: '2-3분',
-    difficulty: 'intermediate',
-  },
-  {
-    id: '2',
-    name: '스쿼트',
-    targetMuscles: ['허벅지', '엉덩이'],
-    sets: 3,
-    reps: '10-15',
-    restTime: '2-3분',
-    difficulty: 'beginner',
-  },
-  {
-    id: '3',
-    name: '데드리프트',
-    targetMuscles: ['등', '허벅지', '엉덩이'],
-    sets: 3,
-    reps: '5-8',
-    restTime: '3-4분',
-    difficulty: 'advanced',
-  },
-  {
-    id: '4',
-    name: '풀업',
-    targetMuscles: ['등', '이두'],
-    sets: 3,
-    reps: '5-10',
-    restTime: '2분',
-    difficulty: 'advanced',
-  },
-  {
-    id: '5',
-    name: '숄더프레스',
-    targetMuscles: ['어깨'],
-    sets: 3,
-    reps: '10-15',
-    restTime: '90초',
-    difficulty: 'beginner',
-  },
-  {
-    id: '6',
-    name: '바벨 로우',
-    targetMuscles: ['등'],
-    sets: 3,
-    reps: '8-12',
-    restTime: '2분',
-    difficulty: 'intermediate',
-  },
-];
 
 export default function CreateRoutineScreen() {
   const navigation = useNavigation<StackNavigationProp<HomeStackParamList>>();
@@ -93,6 +44,10 @@ export default function CreateRoutineScreen() {
   const [routineDescription, setRoutineDescription] = useState('');
   const [selectedExercises, setSelectedExercises] = useState<Exercise[]>([]);
   const [showExerciseList, setShowExerciseList] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const { withLoading } = useLoading();
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
@@ -112,44 +67,115 @@ export default function CreateRoutineScreen() {
     }
   };
 
-  const handleAddExercise = (exercise: Exercise) => {
-    if (!selectedExercises.find(e => e.id === exercise.id)) {
-      setSelectedExercises([...selectedExercises, exercise]);
-    }
-    setShowExerciseList(false);
+  const handleSelectExercises = (exercises: any[]) => {
+    // Map the selected exercises to include all required fields
+    const mappedExercises: Exercise[] = exercises.map(ex => ({
+      id: ex.id,
+      name: ex.name,
+      targetMuscles: ex.targetMuscles,
+      sets: 3,
+      reps: '8-12',
+      weight: '',
+      restTime: '90초',
+      difficulty: 'intermediate',
+      category: ex.category,
+      gifUrl: ex.gifUrl,
+    }));
+    setSelectedExercises(mappedExercises);
   };
 
   const handleRemoveExercise = (exerciseId: string) => {
     setSelectedExercises(selectedExercises.filter(e => e.id !== exerciseId));
   };
 
-  const handleSaveRoutine = () => {
+  const handleSaveRoutine = async () => {
+    console.log('=== handleSaveRoutine called ===');
+    console.log('isSaving:', isSaving);
+    console.log('routineName:', routineName);
+    console.log('selectedExercises:', selectedExercises.length);
+    
+    if (isSaving) {
+      console.log('Already saving, returning early');
+      return; // Prevent multiple saves
+    }
+
     if (!routineName.trim()) {
-      Alert.alert('오류', '루틴 이름을 입력해주세요.');
+      console.log('No routine name');
+      setErrorMessage('루틴 이름을 입력해주세요.');
+      setTimeout(() => setErrorMessage(''), 3000);
       return;
     }
 
     if (selectedExercises.length === 0) {
-      Alert.alert('오류', '최소 1개의 운동을 선택해주세요.');
+      console.log('No exercises selected');
+      setErrorMessage('최소 1개의 운동을 선택해주세요.');
+      setTimeout(() => setErrorMessage(''), 3000);
       return;
     }
 
-    // Here you would typically save the routine to your backend/database
-    // For now, we'll just show a success message and navigate back
-    Alert.alert(
-      '성공',
-      '루틴이 저장되었습니다!',
-      [
-        { 
-          text: '확인', 
-          onPress: () => navigation.goBack()
-        }
-      ]
-    );
+    console.log('Setting isSaving to true');
+    setIsSaving(true);
+    try {
+      // Create new routine object
+      const newRoutine: Routine = {
+        id: `routine-${Date.now()}`,
+        name: routineName,
+        description: routineDescription || '사용자 정의 루틴',
+        targetMuscles: Array.from(new Set(selectedExercises.flatMap(ex => ex.targetMuscles))),
+        duration: '30-45분',
+        difficulty: 'intermediate',
+        exercises: selectedExercises.map(ex => ({
+          ...ex,
+          gifUrl: ex.gifUrl || undefined,
+        })),
+      };
+
+      // Save routine using storage service
+      console.log('Saving to storage service...');
+      await storageService.addUserRoutine(newRoutine);
+      console.log('Saved successfully!');
+      
+      // Clear the form immediately
+      setRoutineName('');
+      setRoutineDescription('');
+      setSelectedExercises([]);
+      
+      // Show success indicator
+      setShowSuccess(true);
+      
+      // Navigate back after showing success for 1.5 seconds
+      setTimeout(() => {
+        console.log('Auto navigating back...');
+        navigation.goBack();
+      }, 1500);
+    } catch (error) {
+      console.error('Error saving routine:', error);
+      // Show error visually since Alert doesn't work
+      setShowSuccess(false);
+      // You could add a setShowError(true) here with error banner
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* Success Message */}
+      {showSuccess && (
+        <View style={styles.successBanner}>
+          <Icon name="check-circle" size={24} color="#FFFFFF" />
+          <Text style={styles.successText}>루틴이 저장되었습니다!</Text>
+        </View>
+      )}
+      
+      {/* Error Message */}
+      {errorMessage ? (
+        <View style={[styles.successBanner, { backgroundColor: Colors.error }]}>
+          <Icon name="error" size={24} color="#FFFFFF" />
+          <Text style={styles.successText}>{errorMessage}</Text>
+        </View>
+      ) : null}
+      
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity 
@@ -160,10 +186,11 @@ export default function CreateRoutineScreen() {
         </TouchableOpacity>
         <Text style={styles.headerTitle}>새 루틴 만들기</Text>
         <TouchableOpacity 
-          style={styles.saveButton}
+          style={[styles.saveButton, isSaving && styles.saveButtonDisabled]}
           onPress={handleSaveRoutine}
+          disabled={isSaving}
         >
-          <Text style={styles.saveButtonText}>저장</Text>
+          <Text style={styles.saveButtonText}>{isSaving ? '저장 중...' : '저장'}</Text>
         </TouchableOpacity>
       </View>
 
@@ -269,56 +296,12 @@ export default function CreateRoutineScreen() {
         </View>
 
         {/* Exercise Selection Modal */}
-        {showExerciseList && (
-          <View style={styles.modal}>
-            <View style={styles.modalContent}>
-              <View style={styles.modalHeader}>
-                <Text style={styles.modalTitle}>운동 선택</Text>
-                <TouchableOpacity 
-                  style={styles.modalCloseButton}
-                  onPress={() => setShowExerciseList(false)}
-                >
-                  <Icon name="close" size={24} color={Colors.text} />
-                </TouchableOpacity>
-              </View>
-
-              <ScrollView style={styles.exerciseList}>
-                {availableExercises.map((exercise) => {
-                  const isSelected = selectedExercises.find(e => e.id === exercise.id);
-                  return (
-                    <TouchableOpacity
-                      key={exercise.id}
-                      style={[styles.exerciseListItem, isSelected && styles.exerciseListItemSelected]}
-                      onPress={() => handleAddExercise(exercise)}
-                      disabled={!!isSelected}
-                    >
-                      <View style={styles.exerciseListInfo}>
-                        <Text style={[styles.exerciseListName, isSelected && styles.exerciseListNameSelected]}>
-                          {exercise.name}
-                        </Text>
-                        <View style={styles.exerciseListDetails}>
-                          <Text style={styles.exerciseListDetailText}>
-                            {exercise.targetMuscles.join(', ')}
-                          </Text>
-                          <View style={[styles.difficultyBadge, { backgroundColor: getDifficultyColor(exercise.difficulty) + '20' }]}>
-                            <Text style={[styles.difficultyText, { color: getDifficultyColor(exercise.difficulty) }]}>
-                              {getDifficultyText(exercise.difficulty)}
-                            </Text>
-                          </View>
-                        </View>
-                      </View>
-                      {isSelected ? (
-                        <Icon name="check-circle" size={24} color={Colors.success} />
-                      ) : (
-                        <Icon name="add-circle-outline" size={24} color={Colors.primary} />
-                      )}
-                    </TouchableOpacity>
-                  );
-                })}
-              </ScrollView>
-            </View>
-          </View>
-        )}
+        <ExercisePickerSheet
+          visible={showExerciseList}
+          onClose={() => setShowExerciseList(false)}
+          selectedExercises={selectedExercises.map(ex => ex.id)}
+          onSelectExercises={handleSelectExercises}
+        />
 
         <View style={{ height: 100 }} />
       </ScrollView>
@@ -361,6 +344,33 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
+  },
+  saveButtonDisabled: {
+    opacity: 0.6,
+  },
+  successBanner: {
+    position: 'absolute',
+    top: 50,
+    left: 20,
+    right: 20,
+    backgroundColor: Colors.success,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 16,
+    borderRadius: 8,
+    zIndex: 1000,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+  },
+  successText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
+    marginLeft: 8,
   },
   section: {
     backgroundColor: Colors.surface,
@@ -510,78 +520,5 @@ const styles = StyleSheet.create({
   removeButton: {
     padding: 4,
     marginLeft: 8,
-  },
-  modal: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 1000,
-  },
-  modalContent: {
-    backgroundColor: Colors.surface,
-    width: '90%',
-    maxHeight: '80%',
-    borderRadius: 16,
-    overflow: 'hidden',
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  modalTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: Colors.text,
-  },
-  modalCloseButton: {
-    padding: 4,
-  },
-  exerciseList: {
-    padding: 20,
-  },
-  exerciseListItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 16,
-    backgroundColor: Colors.background,
-    borderRadius: 12,
-    marginBottom: 8,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  exerciseListItemSelected: {
-    backgroundColor: Colors.primaryLight,
-    borderColor: Colors.primary,
-  },
-  exerciseListInfo: {
-    flex: 1,
-  },
-  exerciseListName: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: Colors.text,
-    marginBottom: 4,
-  },
-  exerciseListNameSelected: {
-    color: Colors.primary,
-  },
-  exerciseListDetails: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  exerciseListDetailText: {
-    fontSize: 14,
-    color: Colors.textSecondary,
-    flex: 1,
   },
 });

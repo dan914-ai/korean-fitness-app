@@ -2,11 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView, Image, Dimensions } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { CompositeNavigationProp } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { MainTabParamList, HomeStackParamList } from '../../navigation/types';
+import { Routine, mockRoutines } from '../../data/mockRoutines';
+import storageService from '../../services/storage.service';
+import { useLoading } from '../../components/common/LoadingIndicator';
+import { HomeScreenSkeleton } from '../../components/common/SkeletonLoaders';
+import { LOADING_IDS } from '../../services/loading.service';
 
 const { width } = Dimensions.get('window');
 
@@ -19,6 +24,9 @@ export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
   const [currentDate, setCurrentDate] = useState('');
   const [userTier, setUserTier] = useState('브론즈');
+  const [userRoutines, setUserRoutines] = useState<Routine[]>([]);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const { isLoadingId, withLoading } = useLoading();
   const [weeklyProgress, setWeeklyProgress] = useState([
     { day: '월', completed: true },
     { day: '화', completed: true },
@@ -35,6 +43,43 @@ export default function HomeScreen() {
     setCurrentDate(koreanDate);
   }, []);
 
+  // Load user routines when screen comes into focus
+  useFocusEffect(
+    React.useCallback(() => {
+      loadUserRoutines();
+    }, [])
+  );
+
+  const loadUserRoutines = async () => {
+    try {
+      await withLoading(
+        async () => {
+          const userRoutinesData = await storageService.getUserRoutines();
+          
+          // Simulate network delay for demo purposes
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          
+          // Combine mock routines with user routines
+          const allRoutines = [
+            ...Object.values(mockRoutines),
+            ...Object.values(userRoutinesData),
+          ] as Routine[];
+          
+          setUserRoutines(allRoutines);
+          setIsInitialLoading(false);
+        },
+        {
+          id: LOADING_IDS.LOAD_ROUTINES,
+          message: '루틴을 불러오는 중...',
+          type: 'skeleton'
+        }
+      );
+    } catch (error) {
+      console.error('Error loading routines:', error);
+      setIsInitialLoading(false);
+    }
+  };
+
   const getTierColor = (tier: string) => {
     switch (tier) {
       case '브론즈': return Colors.bronze;
@@ -47,6 +92,15 @@ export default function HomeScreen() {
     }
   };
 
+  // Show skeleton loader during initial load
+  if (isInitialLoading || isLoadingId(LOADING_IDS.LOAD_ROUTINES)) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <HomeScreenSkeleton />
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -56,7 +110,10 @@ export default function HomeScreen() {
             <Text style={styles.greeting}>안녕하세요! 💪</Text>
             <Text style={styles.date}>{currentDate}</Text>
           </View>
-          <TouchableOpacity style={styles.notificationButton}>
+          <TouchableOpacity 
+            style={styles.notificationButton}
+            onPress={() => navigation.navigate('소셜' as any, { screen: 'Notifications' })}
+          >
             <Icon name="notifications" size={24} color={Colors.text} />
             <View style={styles.notificationBadge} />
           </TouchableOpacity>
@@ -97,41 +154,31 @@ export default function HomeScreen() {
           
           {/* Saved Routines */}
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            <TouchableOpacity 
-              style={styles.routineCard}
-              onPress={() => navigation.navigate('RoutineDetail', { routineId: 'routine-1', routineName: '상체 루틴' })}
-            >
-              <View style={styles.routineIcon}>
-                <Icon name="fitness-center" size={24} color={Colors.primary} />
-              </View>
-              <Text style={styles.routineTitle}>상체 루틴</Text>
-              <Text style={styles.routineExercises}>벤치프레스 외 4개</Text>
-              <Text style={styles.routineLastUsed}>마지막: 2일 전</Text>
+            {userRoutines.map((routine) => (
               <TouchableOpacity 
-                style={styles.routineStartButton}
-                onPress={() => navigation.navigate('RoutineDetail', { routineId: 'routine-1', routineName: '상체 루틴' })}
+                key={routine.id}
+                style={styles.routineCard}
+                onPress={() => navigation.navigate('RoutineDetail', { routineId: routine.id, routineName: routine.name })}
               >
-                <Text style={styles.routineStartText}>시작</Text>
+                <View style={styles.routineIcon}>
+                  <Icon name="fitness-center" size={24} color={Colors.primary} />
+                </View>
+                <Text style={styles.routineTitle}>{routine.name}</Text>
+                <Text style={styles.routineExercises}>
+                  {routine.exercises.length > 0 
+                    ? `${routine.exercises[0].name} 외 ${routine.exercises.length - 1}개`
+                    : '운동 없음'
+                  }
+                </Text>
+                <Text style={styles.routineLastUsed}>{routine.duration}</Text>
+                <TouchableOpacity 
+                  style={styles.routineStartButton}
+                  onPress={() => navigation.navigate('RoutineDetail', { routineId: routine.id, routineName: routine.name })}
+                >
+                  <Text style={styles.routineStartText}>시작</Text>
+                </TouchableOpacity>
               </TouchableOpacity>
-            </TouchableOpacity>
-            
-            <TouchableOpacity 
-              style={styles.routineCard}
-              onPress={() => navigation.navigate('RoutineDetail', { routineId: 'routine-2', routineName: '하체 루틴' })}
-            >
-              <View style={styles.routineIcon}>
-                <Icon name="directions-run" size={24} color={Colors.primary} />
-              </View>
-              <Text style={styles.routineTitle}>하체 루틴</Text>
-              <Text style={styles.routineExercises}>스쿼트 외 3개</Text>
-              <Text style={styles.routineLastUsed}>마지막: 4일 전</Text>
-              <TouchableOpacity 
-                style={styles.routineStartButton}
-                onPress={() => navigation.navigate('RoutineDetail', { routineId: 'routine-2', routineName: '하체 루틴' })}
-              >
-                <Text style={styles.routineStartText}>시작</Text>
-              </TouchableOpacity>
-            </TouchableOpacity>
+            ))}
             
             <TouchableOpacity 
               style={styles.addRoutineCard}
@@ -147,18 +194,24 @@ export default function HomeScreen() {
         <View style={styles.quickActionsContainer}>
           <TouchableOpacity 
             style={styles.quickActionButton}
-            onPress={() => navigation.navigate('기록')}
+            onPress={() => navigation.navigate('기록' as any)}
           >
             <Icon name="play-arrow" size={24} color="#FFFFFF" />
             <Text style={styles.quickActionText}>빠른기록</Text>
           </TouchableOpacity>
           
-          <TouchableOpacity style={styles.quickActionButton}>
+          <TouchableOpacity 
+            style={styles.quickActionButton}
+            onPress={() => navigation.navigate('메뉴' as any, { screen: 'WorkoutPrograms' })}
+          >
             <Icon name="school" size={24} color="#FFFFFF" />
             <Text style={styles.quickActionText}>프로그램</Text>
           </TouchableOpacity>
           
-          <TouchableOpacity style={styles.quickActionButton}>
+          <TouchableOpacity 
+            style={styles.quickActionButton}
+            onPress={() => navigation.navigate('메뉴' as any, { screen: 'OneRMCalculator' })}
+          >
             <Icon name="smart-toy" size={24} color="#FFFFFF" />
             <Text style={styles.quickActionText}>플릭AI</Text>
           </TouchableOpacity>
@@ -207,7 +260,7 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>최근 운동</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('기록')}>
+            <TouchableOpacity onPress={() => navigation.navigate('기록' as any)}>
               <Text style={styles.seeAllText}>모두 보기</Text>
             </TouchableOpacity>
           </View>
@@ -282,7 +335,7 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>진행 중인 챌린지</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('소셜')}>
+            <TouchableOpacity onPress={() => navigation.navigate('소셜' as any)}>
               <Text style={styles.seeAllText}>더 보기</Text>
             </TouchableOpacity>
           </View>

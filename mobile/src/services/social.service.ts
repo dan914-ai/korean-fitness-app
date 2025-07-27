@@ -1,5 +1,6 @@
 import api from './api';
 import { API_ENDPOINTS } from '../constants/api';
+import { apiCall } from '../utils/apiWrapper';
 import {
   SocialPost,
   PostComment,
@@ -14,14 +15,25 @@ import {
   NotificationItem,
 } from '../types';
 
+// Default data for offline mode
+const defaultFeedData = { posts: [], hasMore: false };
+const defaultChallenges: Challenge[] = [];
+const defaultSearchResult: SearchResult = { users: [], posts: [], challenges: [] };
+
 class SocialService {
   // Feed & Posts
   async getFeed(page: number = 1, limit: number = 10) {
-    const response = await api.get<{ posts: SocialPost[]; hasMore: boolean }>(
-      API_ENDPOINTS.SOCIAL.FEED,
-      { page, limit }
+    return apiCall(
+      async () => {
+        const response = await api.get<{ posts: SocialPost[]; hasMore: boolean }>(
+          API_ENDPOINTS.SOCIAL.FEED,
+          { page, limit }
+        );
+        return response.data;
+      },
+      defaultFeedData,
+      { cacheKey: `@social_feed_${page}` }
     );
-    return response.data;
   }
 
   async createPost(content: string, imageUrl?: string, workoutId?: string) {
@@ -237,18 +249,36 @@ class SocialService {
 
   // Trending & Discovery
   async getTrendingChallenges(limit: number = 5) {
-    const response = await api.get<Challenge[]>('/challenges/trending', { limit });
-    return response.data;
+    return apiCall(
+      async () => {
+        const response = await api.get<Challenge[]>('/challenges/trending', { limit });
+        return response.data;
+      },
+      defaultChallenges,
+      { cacheKey: '@social_trending_challenges' }
+    );
   }
 
   async getTrendingPosts(limit: number = 10) {
-    const response = await api.get<SocialPost[]>('/social/trending', { limit });
-    return response.data;
+    return apiCall(
+      async () => {
+        const response = await api.get<SocialPost[]>('/social/trending', { limit });
+        return response.data;
+      },
+      [],
+      { cacheKey: '@social_trending_posts' }
+    );
   }
 
   async getPopularUsers(limit: number = 10) {
-    const response = await api.get<User[]>('/social/popular-users', { limit });
-    return response.data;
+    return apiCall(
+      async () => {
+        const response = await api.get<User[]>('/social/popular-users', { limit });
+        return response.data;
+      },
+      [],
+      { cacheKey: '@social_popular_users' }
+    );
   }
 }
 

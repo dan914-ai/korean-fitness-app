@@ -45,10 +45,24 @@ export default function StatsScreen({ navigation }: any) {
         analyticsService.getOverallStats(),
         analyticsService.getWorkoutAnalytics(selectedPeriod),
       ]);
-      setOverallStats(overallData);
-      setWorkoutAnalytics(workoutData);
+      
+      // Ensure data is valid before setting state
+      if (overallData && overallData.stats) {
+        setOverallStats(overallData);
+      } else {
+        console.error('Invalid overall stats data:', overallData);
+      }
+      
+      if (workoutData && workoutData.summary) {
+        setWorkoutAnalytics(workoutData);
+      } else {
+        console.error('Invalid workout analytics data:', workoutData);
+      }
     } catch (error) {
       console.error('Error loading stats:', error);
+      // Set default data to prevent crashes
+      setOverallStats(null);
+      setWorkoutAnalytics(null);
     } finally {
       setLoading(false);
     }

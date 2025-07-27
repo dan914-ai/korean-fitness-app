@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,12 +7,19 @@ import {
   TouchableOpacity,
   SafeAreaView,
   Alert,
+  ActivityIndicator,
+  Modal,
+  Pressable,
+  Platform,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../../navigation/types';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Routine as MockRoutine, mockRoutines as originalMockRoutines } from '../../data/mockRoutines';
+import storageService from '../../services/storage.service';
 
 type RoutineManagementScreenProps = {
   navigation: StackNavigationProp<HomeStackParamList, 'RoutineManagement'>;
@@ -75,8 +82,65 @@ const mockRoutines: Routine[] = [
 
 export default function RoutineManagementScreen() {
   const navigation = useNavigation<StackNavigationProp<HomeStackParamList>>();
-  const [routines, setRoutines] = useState<Routine[]>(mockRoutines);
+  const [routines, setRoutines] = useState<Routine[]>([]);
   const [sortBy, setSortBy] = useState<'name' | 'lastUsed' | 'difficulty'>('lastUsed');
+  const [isLoading, setIsLoading] = useState(true);
+  const [selectedRoutine, setSelectedRoutine] = useState<Routine | null>(null);
+  const [showOptionsModal, setShowOptionsModal] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  
+  // Load routines when screen comes into focus
+  useFocusEffect(
+    React.useCallback(() => {
+      loadRoutines();
+    }, [])
+  );
+  
+  const loadRoutines = async () => {
+    try {
+      setIsLoading(true);
+      
+      // Load user routines from storage service
+      const userRoutines = await storageService.getUserRoutines();
+      
+      // Combine mock routines with user routines
+      const allRoutines: Routine[] = [];
+      
+      // Add mock routines
+      Object.values(originalMockRoutines).forEach((mockRoutine: any) => {
+        allRoutines.push({
+          id: mockRoutine.id,
+          name: mockRoutine.name,
+          description: mockRoutine.description,
+          exerciseCount: mockRoutine.exercises.length,
+          lastUsed: '없음',
+          difficulty: mockRoutine.difficulty,
+          duration: mockRoutine.duration,
+          isFavorite: false,
+        });
+      });
+      
+      // Add user routines
+      Object.values(userRoutines).forEach((userRoutine: any) => {
+        allRoutines.push({
+          id: userRoutine.id,
+          name: userRoutine.name,
+          description: userRoutine.description,
+          exerciseCount: userRoutine.exercises?.length || 0,
+          lastUsed: '없음',
+          difficulty: userRoutine.difficulty || 'intermediate',
+          duration: userRoutine.duration || '30-45분',
+          isFavorite: false,
+        });
+      });
+      
+      setRoutines(allRoutines);
+    } catch (error) {
+      console.error('Error loading routines:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
@@ -104,21 +168,33 @@ export default function RoutineManagementScreen() {
     ));
   };
 
-  const handleDeleteRoutine = (routineId: string, routineName: string) => {
-    Alert.alert(
-      '루틴 삭제',
-      `"${routineName}" 루틴을 삭제하시겠습니까?`,
-      [
-        { text: '취소', style: 'cancel' },
-        { 
-          text: '삭제', 
-          style: 'destructive',
-          onPress: () => {
-            setRoutines(routines.filter(routine => routine.id !== routineId));
-          }
+  const handleDeleteRoutine = async (routineId: string, routineName: string) => {
+    try {
+      // Check if it's a mock routine (cannot be deleted)
+      const mockRoutineIds = Object.keys(originalMockRoutines);
+      if (mockRoutineIds.includes(routineId)) {
+        console.log('기본 루틴은 삭제할 수 없습니다.');
+        if (Platform.OS !== 'web') {
+          Alert.alert('알림', '기본 루틴은 삭제할 수 없습니다.');
         }
-      ]
-    );
+        return;
+      }
+      
+      console.log('Deleting routine:', routineId, routineName);
+      
+      // Remove from state
+      setRoutines(prevRoutines => prevRoutines.filter(routine => routine.id !== routineId));
+      
+      // Remove from storage service
+      await storageService.deleteUserRoutine(routineId);
+      
+      console.log('Routine deleted successfully:', routineId);
+    } catch (error) {
+      console.error('Error deleting routine:', error);
+      if (Platform.OS !== 'web') {
+        Alert.alert('오류', '루틴 삭제 중 오류가 발생했습니다.');
+      }
+    }
   };
 
   const handleEditRoutine = (routineId: string) => {
@@ -155,27 +231,40 @@ export default function RoutineManagementScreen() {
   });
 
   const showRoutineOptions = (routine: Routine) => {
-    Alert.alert(
-      routine.name,
-      '어떤 작업을 하시겠습니까?',
-      [
-        { text: '취소', style: 'cancel' },
-        { 
-          text: '상세보기', 
-          onPress: () => navigation.navigate('RoutineDetail', { 
-            routineId: routine.id, 
-            routineName: routine.name 
-          })
-        },
-        { text: '편집', onPress: () => handleEditRoutine(routine.id) },
-        { text: '복사', onPress: () => handleDuplicateRoutine(routine) },
-        { 
-          text: '삭제', 
-          style: 'destructive',
-          onPress: () => handleDeleteRoutine(routine.id, routine.name)
-        }
-      ]
-    );
+    setSelectedRoutine(routine);
+    setShowOptionsModal(true);
+  };
+
+  const handleOptionSelect = (action: string) => {
+    if (!selectedRoutine) return;
+    
+    setShowOptionsModal(false);
+    
+    switch (action) {
+      case 'detail':
+        navigation.navigate('RoutineDetail', { 
+          routineId: selectedRoutine.id, 
+          routineName: selectedRoutine.name 
+        });
+        break;
+      case 'edit':
+        handleEditRoutine(selectedRoutine.id);
+        break;
+      case 'copy':
+        handleDuplicateRoutine(selectedRoutine);
+        break;
+      case 'delete':
+        setShowDeleteConfirm(true);
+        break;
+    }
+  };
+
+  const confirmDelete = async () => {
+    if (selectedRoutine) {
+      setShowDeleteConfirm(false);
+      await handleDeleteRoutine(selectedRoutine.id, selectedRoutine.name);
+      setSelectedRoutine(null);
+    }
   };
 
   return (
@@ -226,9 +315,15 @@ export default function RoutineManagementScreen() {
         </TouchableOpacity>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Statistics */}
-        <View style={styles.statsContainer}>
+      {isLoading ? (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={Colors.primary} />
+          <Text style={styles.loadingText}>루틴을 불러오는 중...</Text>
+        </View>
+      ) : (
+        <ScrollView showsVerticalScrollIndicator={false}>
+          {/* Statistics */}
+          <View style={styles.statsContainer}>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>{routines.length}</Text>
             <Text style={styles.statLabel}>총 루틴</Text>
@@ -325,6 +420,105 @@ export default function RoutineManagementScreen() {
 
         <View style={{ height: 20 }} />
       </ScrollView>
+      )}
+
+      {/* Options Modal */}
+      <Modal
+        visible={showOptionsModal}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setShowOptionsModal(false)}
+      >
+        <Pressable 
+          style={styles.modalOverlay}
+          onPress={() => setShowOptionsModal(false)}
+        >
+          <Pressable style={styles.optionsSheet} onPress={(e) => e.stopPropagation()}>
+            <View style={styles.sheetHandle} />
+            
+            <Text style={styles.optionsTitle}>{selectedRoutine?.name}</Text>
+            <Text style={styles.optionsSubtitle}>어떤 작업을 하시겠습니까?</Text>
+            
+            <TouchableOpacity 
+              style={styles.optionItem}
+              onPress={() => handleOptionSelect('detail')}
+            >
+              <Icon name="visibility" size={24} color={Colors.text} />
+              <Text style={styles.optionText}>상세보기</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.optionItem}
+              onPress={() => handleOptionSelect('edit')}
+            >
+              <Icon name="edit" size={24} color={Colors.text} />
+              <Text style={styles.optionText}>편집</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.optionItem}
+              onPress={() => handleOptionSelect('copy')}
+            >
+              <Icon name="content-copy" size={24} color={Colors.text} />
+              <Text style={styles.optionText}>복사</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={[styles.optionItem, styles.deleteOption]}
+              onPress={() => handleOptionSelect('delete')}
+            >
+              <Icon name="delete" size={24} color={Colors.error} />
+              <Text style={[styles.optionText, styles.deleteText]}>삭제</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.cancelButton}
+              onPress={() => setShowOptionsModal(false)}
+            >
+              <Text style={styles.cancelText}>취소</Text>
+            </TouchableOpacity>
+          </Pressable>
+        </Pressable>
+      </Modal>
+
+      {/* Delete Confirmation Modal */}
+      <Modal
+        visible={showDeleteConfirm}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setShowDeleteConfirm(false)}
+      >
+        <Pressable 
+          style={styles.modalOverlay}
+          onPress={() => setShowDeleteConfirm(false)}
+        >
+          <View style={styles.confirmDialog}>
+            <Text style={styles.confirmTitle}>루틴 삭제</Text>
+            <Text style={styles.confirmMessage}>
+              "{selectedRoutine?.name}" 루틴을 삭제하시겠습니까?
+            </Text>
+            <Text style={styles.confirmWarning}>
+              이 작업은 취소할 수 없습니다.
+            </Text>
+            
+            <View style={styles.confirmActions}>
+              <TouchableOpacity 
+                style={styles.confirmCancelButton}
+                onPress={() => setShowDeleteConfirm(false)}
+              >
+                <Text style={styles.confirmCancelText}>취소</Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity 
+                style={styles.confirmDeleteButton}
+                onPress={confirmDelete}
+              >
+                <Text style={styles.confirmDeleteText}>삭제</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Pressable>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -503,6 +697,137 @@ const styles = StyleSheet.create({
   startButtonText: {
     color: '#FFFFFF',
     fontSize: 14,
+    fontWeight: '600',
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 60,
+  },
+  loadingText: {
+    marginTop: 16,
+    fontSize: 16,
+    color: Colors.textSecondary,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'flex-end',
+  },
+  optionsSheet: {
+    backgroundColor: Colors.surface,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingBottom: Platform.OS === 'ios' ? 34 : 20,
+    paddingTop: 12,
+  },
+  sheetHandle: {
+    width: 36,
+    height: 4,
+    backgroundColor: Colors.border,
+    borderRadius: 2,
+    alignSelf: 'center',
+    marginBottom: 20,
+  },
+  optionsTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: Colors.text,
+    textAlign: 'center',
+    marginBottom: 4,
+  },
+  optionsSubtitle: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    marginBottom: 20,
+  },
+  optionItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 16,
+    paddingHorizontal: 24,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  optionText: {
+    fontSize: 16,
+    color: Colors.text,
+    marginLeft: 16,
+  },
+  deleteOption: {
+    borderBottomWidth: 0,
+  },
+  deleteText: {
+    color: Colors.error,
+  },
+  cancelButton: {
+    marginTop: 8,
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  cancelText: {
+    fontSize: 16,
+    color: Colors.textSecondary,
+    fontWeight: '600',
+  },
+  confirmDialog: {
+    backgroundColor: Colors.surface,
+    margin: 20,
+    borderRadius: 16,
+    padding: 24,
+    alignSelf: 'center',
+    width: '90%',
+    maxWidth: 400,
+  },
+  confirmTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: Colors.text,
+    marginBottom: 12,
+    textAlign: 'center',
+  },
+  confirmMessage: {
+    fontSize: 16,
+    color: Colors.text,
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  confirmWarning: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+    marginBottom: 24,
+    textAlign: 'center',
+  },
+  confirmActions: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  confirmCancelButton: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    alignItems: 'center',
+  },
+  confirmCancelText: {
+    fontSize: 16,
+    color: Colors.text,
+    fontWeight: '600',
+  },
+  confirmDeleteButton: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 8,
+    backgroundColor: Colors.error,
+    alignItems: 'center',
+  },
+  confirmDeleteText: {
+    fontSize: 16,
+    color: '#FFFFFF',
     fontWeight: '600',
   },
 });

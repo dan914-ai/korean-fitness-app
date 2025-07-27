@@ -33,6 +33,8 @@ export type HomeStackParamList = {
   ExerciseTrack: { exerciseId: string; exerciseName: string; routineId: string };
   WorkoutStart: undefined;
   WorkoutActive: { workoutId: string };
+  WorkoutSession: { routineId: string };
+  WorkoutComplete: { workoutId: string };
   ExerciseSelect: undefined;
   ExerciseDetail: { exerciseId: string };
 };
@@ -40,11 +42,11 @@ export type HomeStackParamList = {
 // Record Stack
 export type RecordStackParamList = {
   RecordMain: undefined;
-  WorkoutHistory: undefined;
+  WorkoutHistory: { selectedDate?: Date } | undefined;
   WorkoutDetail: { workoutId: string };
   WorkoutSummary: { workoutId: string };
   ExerciseHistory: { exerciseId: string; exerciseName: string };
-  CreateWorkout: { selectedExercises?: any[] } | undefined;
+  CreateWorkout: { selectedExercises?: any[]; repeatWorkoutId?: string } | undefined;
   ExerciseSelection: { selectedExercises?: string[] };
   ActiveWorkout: { workoutId: string };
   WorkoutComplete: { workoutId: string };

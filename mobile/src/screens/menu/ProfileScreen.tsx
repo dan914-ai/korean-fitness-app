@@ -24,7 +24,7 @@ interface UserProfile {
   lastName: string;
   bio: string;
   profileImage?: string;
-  tier: string;
+  tier?: string;
   joinDate: string;
   workoutCount: number;
   followersCount: number;
