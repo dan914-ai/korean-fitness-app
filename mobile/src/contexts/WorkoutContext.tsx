@@ -11,6 +11,12 @@ export interface WorkoutSet {
   completed: boolean;
   restTime?: number;
   type: SetType;
+  rpe?: number; // Rate of Perceived Exertion (1-10)
+  notes?: string; // Set-specific notes
+  completedAt?: Date; // When the set was completed
+  isPersonalRecord?: boolean; // Is this a PR?
+  targetReps?: string; // Target reps for this set
+  targetWeight?: string; // Target weight for this set
 }
 
 export interface ExerciseData {

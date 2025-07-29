@@ -1,6 +1,5 @@
-export const API_BASE_URL = __DEV__ 
-  ? 'http://localhost:3000/api'
-  : 'https://your-production-api.com/api';
+export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api';
+export const API_URL = API_BASE_URL;
 
 // Socket.IO endpoints for real-time features
 export const SOCKET_EVENTS = {

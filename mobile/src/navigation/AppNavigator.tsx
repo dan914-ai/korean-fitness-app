@@ -28,6 +28,9 @@ import WorkoutSummaryScreen from '../screens/record/WorkoutSummaryScreen';
 import ExerciseHistoryScreen from '../screens/record/ExerciseHistoryScreen';
 import ProgressPhotosScreen from '../screens/record/ProgressPhotosScreen';
 import BodyMeasurementsScreen from '../screens/record/BodyMeasurementsScreen';
+import InBodyScreen from '../screens/record/InBodyScreen';
+import AddInBodyRecordScreen from '../screens/record/AddInBodyRecordScreen';
+import InBodySuccessScreen from '../screens/record/InBodySuccessScreen';
 import StatsScreen from '../screens/stats/StatsScreen';
 import WorkoutAnalyticsScreen from '../screens/stats/WorkoutAnalyticsScreen';
 import StrengthProgressScreen from '../screens/stats/StrengthProgressScreen';
@@ -54,6 +57,7 @@ import WorkoutProgramsScreen from '../screens/menu/WorkoutProgramsScreen';
 import OneRMCalculatorScreen from '../screens/calculators/OneRMCalculatorScreen';
 import CalorieCalculatorScreen from '../screens/calculators/CalorieCalculatorScreen';
 import MacroCalculatorScreen from '../screens/calculators/MacroCalculatorScreen';
+import { ExerciseTestScreen } from '../screens/ExerciseTestScreen';
 
 const RootStack = createStackNavigator<RootStackParamList>();
 const AuthStack = createStackNavigator<AuthStackParamList>();
@@ -213,6 +217,21 @@ function RecordStackNavigator() {
         name="BodyMeasurements" 
         component={BodyMeasurementsScreen}
         options={{ title: '신체 측정' }}
+      />
+      <RecordStack.Screen 
+        name="InBodyScreen" 
+        component={InBodyScreen}
+        options={{ headerShown: false }}
+      />
+      <RecordStack.Screen 
+        name="AddInBodyRecord" 
+        component={AddInBodyRecordScreen}
+        options={{ title: '인바디 기록 추가' }}
+      />
+      <RecordStack.Screen 
+        name="InBodySuccess" 
+        component={InBodySuccessScreen}
+        options={{ headerShown: false }}
       />
     </RecordStack.Navigator>
   );
@@ -396,6 +415,11 @@ function MenuStackNavigator() {
         options={{ headerShown: false }}
       />
       <MenuStack.Screen 
+        name="ExerciseTest" 
+        component={ExerciseTestScreen}
+        options={{ title: '운동 GIF 테스트' }}
+      />
+      <MenuStack.Screen 
         name="OneRMCalculator" 
         component={OneRMCalculatorScreen}
         options={{ title: '1RM 계산기' }}
@@ -430,9 +454,6 @@ function MainTabNavigator() {
               break;
             case '통계':
               iconName = 'bar-chart';
-              break;
-            case '소셜':
-              iconName = 'people';
               break;
             case '메뉴':
               iconName = 'menu';
@@ -470,11 +491,6 @@ function MainTabNavigator() {
       <Tab.Screen 
         name="통계" 
         component={StatsStackNavigator} 
-        options={{ headerShown: false }}
-      />
-      <Tab.Screen 
-        name="소셜" 
-        component={SocialStackNavigator} 
         options={{ headerShown: false }}
       />
       <Tab.Screen 

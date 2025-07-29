@@ -61,6 +61,7 @@ export default function MenuScreen({ navigation }: Props) {
       title: '운동 도구',
       items: [
         { icon: 'fitness-center', title: '운동 프로그램', onPress: () => navigation.navigate('WorkoutPrograms') },
+        { icon: 'play-circle', title: '운동 GIF 테스트', onPress: () => navigation.navigate('ExerciseTest') },
         { icon: 'calculate', title: '1RM 계산기', onPress: () => navigation.navigate('OneRMCalculator') },
         { icon: 'local-fire-department', title: '칼로리 계산기', onPress: () => navigation.navigate('CalorieCalculator') },
         { icon: 'pie-chart', title: '매크로 계산기', onPress: () => navigation.navigate('MacroCalculator') },

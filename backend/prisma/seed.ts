@@ -168,36 +168,45 @@ async function main() {
   
   console.log(`✅ Seeded ${exercises.length} exercises`);
   
-  // Create sample achievements
+  // Create comprehensive sample achievements
   const achievements = [
-    {
-      achievementName: '첫 운동',
-      description: '첫 번째 운동을 완료했습니다!',
-      category: '운동',
-      requiredValue: 1,
-      points: 10
-    },
-    {
-      achievementName: '일주일 연속 운동',
-      description: '7일 연속으로 운동했습니다!',
-      category: '운동',
-      requiredValue: 7,
-      points: 50
-    },
-    {
-      achievementName: '100kg 클럽',
-      description: '벤치프레스, 스쿼트, 데드리프트 합계 100kg 달성!',
-      category: '근력',
-      requiredValue: 100,
-      points: 100
-    },
-    {
-      achievementName: '다이어트 성공',
-      description: '목표 체중을 달성했습니다!',
-      category: '체중',
-      requiredValue: 1,
-      points: 75
-    }
+    // 운동 관련 업적
+    { achievementName: '첫 운동 완료', description: '첫 번째 운동을 완료했습니다', category: '운동', requiredValue: 1, points: 50 },
+    { achievementName: '운동 매니아', description: '10회 운동을 완료했습니다', category: '운동', requiredValue: 10, points: 100 },
+    { achievementName: '헬스장 단골', description: '50회 운동을 완료했습니다', category: '운동', requiredValue: 50, points: 300 },
+    { achievementName: '운동 전문가', description: '100회 운동을 완료했습니다', category: '운동', requiredValue: 100, points: 500 },
+    { achievementName: '운동의 신', description: '365회 운동을 완료했습니다', category: '운동', requiredValue: 365, points: 1000 },
+
+    // 볼륨/중량 관련 업적
+    { achievementName: '첫 세트 완료', description: '첫 번째 세트를 완료했습니다', category: '운동', requiredValue: 1, points: 25 },
+    { achievementName: '100세트 달성', description: '총 100세트를 완료했습니다', category: '운동', requiredValue: 100, points: 150 },
+    { achievementName: '1000세트 달성', description: '총 1000세트를 완료했습니다', category: '운동', requiredValue: 1000, points: 400 },
+    { achievementName: '5000세트 달성', description: '총 5000세트를 완료했습니다', category: '운동', requiredValue: 5000, points: 800 },
+
+    // 일관성 관련 업적
+    { achievementName: '3일 연속', description: '3일 연속 운동했습니다', category: '일관성', requiredValue: 3, points: 75 },
+    { achievementName: '7일 연속', description: '7일 연속 운동했습니다', category: '일관성', requiredValue: 7, points: 150 },
+    { achievementName: '14일 연속', description: '14일 연속 운동했습니다', category: '일관성', requiredValue: 14, points: 300 },
+    { achievementName: '30일 연속', description: '30일 연속 운동했습니다', category: '일관성', requiredValue: 30, points: 600 },
+    { achievementName: '불굴의 의지', description: '100일 연속 운동했습니다', category: '일관성', requiredValue: 100, points: 1500 },
+
+    // 소셜 관련 업적
+    { achievementName: '첫 팔로워', description: '첫 번째 팔로워를 얻었습니다', category: '소셜', requiredValue: 1, points: 50 },
+    { achievementName: '인기인', description: '10명의 팔로워를 얻었습니다', category: '소셜', requiredValue: 10, points: 100 },
+    { achievementName: '인플루언서', description: '50명의 팔로워를 얻었습니다', category: '소셜', requiredValue: 50, points: 300 },
+    { achievementName: '소셜 스타', description: '100명의 팔로워를 얻었습니다', category: '소셜', requiredValue: 100, points: 500 },
+
+    // 칼로리 관련 업적
+    { achievementName: '칼로리 버너', description: '1000칼로리를 소모했습니다', category: '운동', requiredValue: 1000, points: 100 },
+    { achievementName: '다이어터', description: '10000칼로리를 소모했습니다', category: '운동', requiredValue: 10000, points: 300 },
+    { achievementName: '칼로리 킬러', description: '50000칼로리를 소모했습니다', category: '운동', requiredValue: 50000, points: 600 },
+    { achievementName: '메가 버너', description: '100000칼로리를 소모했습니다', category: '운동', requiredValue: 100000, points: 1000 },
+
+    // 시간 관련 업적
+    { achievementName: '1시간 운동', description: '총 1시간 운동했습니다', category: '운동', requiredValue: 60, points: 50 },
+    { achievementName: '10시간 운동', description: '총 10시간 운동했습니다', category: '운동', requiredValue: 600, points: 150 },
+    { achievementName: '100시간 운동', description: '총 100시간 운동했습니다', category: '운동', requiredValue: 6000, points: 500 },
+    { achievementName: '1000시간 운동', description: '총 1000시간 운동했습니다', category: '운동', requiredValue: 60000, points: 1500 },
   ];
   
   await prisma.achievement.deleteMany();

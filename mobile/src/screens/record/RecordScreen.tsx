@@ -18,6 +18,7 @@ import WorkoutCalendar from '../../components/calendar/WorkoutCalendar';
 import { mockRoutines } from '../../data/mockRoutines';
 import { useFocusEffect } from '@react-navigation/native';
 import storageService from '../../services/storage.service';
+import { getWorkoutHistory, WorkoutHistoryItem } from '../../utils/workoutHistory';
 
 const { width } = Dimensions.get('window');
 
@@ -39,14 +40,8 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
-  const [workoutDates, setWorkoutDates] = useState<Date[]>([
-    new Date(2025, 0, 15),
-    new Date(2025, 0, 17),
-    new Date(2025, 0, 20),
-    new Date(2025, 0, 22),
-    new Date(2025, 0, 24),
-    new Date(2025, 0, 25),
-  ]);
+  const [workoutDates, setWorkoutDates] = useState<Date[]>([]);
+  const [recentWorkouts, setRecentWorkouts] = useState<WorkoutHistoryItem[]>([]);
   const [photoDates, setPhotoDates] = useState<Date[]>([
     new Date(2025, 0, 10),
     new Date(2025, 0, 20),
@@ -58,12 +53,51 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
   const [savedRoutines, setSavedRoutines] = useState<any[]>([]);
   const [isLoadingRoutines, setIsLoadingRoutines] = useState(true);
 
-  // Load routines when screen comes into focus
+  // Load routines and workout history when screen comes into focus
   useFocusEffect(
     React.useCallback(() => {
       loadRoutines();
+      loadWorkoutHistory();
     }, [])
   );
+
+  const loadWorkoutHistory = async () => {
+    try {
+      // Load actual workout history
+      const history = await getWorkoutHistory();
+      
+      // Extract dates from workout history for calendar
+      const dates = history.map(workout => new Date(workout.date));
+      setWorkoutDates(dates);
+      
+      // Get recent workouts (last 5)
+      const recent = history.slice(0, 5);
+      setRecentWorkouts(recent);
+      
+      // Calculate stats
+      if (history.length > 0) {
+        const totalVolume = history.reduce((sum, w) => sum + w.totalVolume, 0);
+        const avgDuration = Math.floor(history.reduce((sum, w) => sum + w.duration, 0) / history.length / 60);
+        
+        // Get this week's workouts
+        const now = new Date();
+        const weekStart = new Date(now);
+        weekStart.setDate(now.getDate() - now.getDay());
+        weekStart.setHours(0, 0, 0, 0);
+        
+        const thisWeekWorkouts = history.filter(w => new Date(w.date) >= weekStart).length;
+        
+        setQuickStats({
+          totalWorkouts: history.length,
+          thisWeekWorkouts,
+          totalVolume,
+          averageDuration: avgDuration,
+        });
+      }
+    } catch (error) {
+      console.error('Error loading workout history:', error);
+    }
+  };
 
   const loadRoutines = async () => {
     try {
@@ -158,14 +192,6 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
         {/* Quick Actions */}
         <View style={styles.quickActions}>
           <TouchableOpacity
-            style={[styles.quickActionButton, styles.primaryAction]}
-            onPress={() => navigation.navigate('CreateWorkout', undefined)}
-          >
-            <Icon name="add-circle" size={28} color="#FFFFFF" />
-            <Text style={styles.primaryActionText}>새 운동</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
             style={styles.quickActionButton}
             onPress={() => {
               try {
@@ -176,24 +202,16 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
               }
             }}
           >
-            <Icon name="history" size={28} color={Colors.primary} />
+            <Icon name="history" size={32} color={Colors.primary} />
             <Text style={styles.actionButtonText}>운동 기록</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.quickActionButton}
-            onPress={() => navigation.navigate('BodyMeasurements')}
+            onPress={() => navigation.navigate('InBodyScreen')}
           >
-            <Icon name="straighten" size={28} color={Colors.primary} />
-            <Text style={styles.actionButtonText}>신체 측정</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.quickActionButton}
-            onPress={() => navigation.navigate('ProgressPhotos')}
-          >
-            <Icon name="photo-camera" size={28} color={Colors.primary} />
-            <Text style={styles.actionButtonText}>진행 사진</Text>
+            <Icon name="assessment" size={32} color={Colors.primary} />
+            <Text style={styles.actionButtonText}>InBody</Text>
           </TouchableOpacity>
         </View>
 
@@ -310,43 +328,53 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
             </TouchableOpacity>
           </View>
 
-          {mockData.workouts.map((workout) => (
-            <TouchableOpacity
-              key={workout.workoutId}
-              style={styles.workoutCard}
-              onPress={() => navigation.navigate('WorkoutDetail', { workoutId: workout.workoutId })}
-            >
-              <View style={styles.workoutIcon}>
-                <Icon name="fitness-center" size={24} color={Colors.primary} />
-              </View>
-              <View style={styles.workoutInfo}>
-                <Text style={styles.workoutTitle}>{workout.workoutType}</Text>
-                <Text style={styles.workoutDate}>
-                  {new Date(workout.workoutDate).toLocaleDateString('ko-KR', {
-                    month: 'long',
-                    day: 'numeric',
-                  })} • {workout.duration}분
-                </Text>
-                <View style={styles.workoutStats}>
-                  <Text style={styles.workoutStat}>
-                    {workout.exercises.length}개 운동
-                  </Text>
-                  <Text style={styles.workoutStat}>
-                    {workout.totalVolume.toLocaleString()}kg
-                  </Text>
-                </View>
-              </View>
-              <TouchableOpacity 
-                style={styles.repeatButton}
-                onPress={() => {
-                  // Repeat this workout
-                  navigation.navigate('CreateWorkout', { repeatWorkoutId: workout.workoutId });
-                }}
+          {recentWorkouts.length === 0 ? (
+            <View style={styles.emptyWorkouts}>
+              <Icon name="fitness-center" size={48} color={Colors.textLight} />
+              <Text style={styles.emptyWorkoutsText}>아직 운동 기록이 없습니다</Text>
+              <Text style={styles.emptyWorkoutsSubtext}>운동을 시작하고 기록을 남겨보세요!</Text>
+            </View>
+          ) : (
+            recentWorkouts.map((workout) => (
+              <TouchableOpacity
+                key={workout.id}
+                style={styles.workoutCard}
+                onPress={() => navigation.navigate('WorkoutDetail', { workoutId: workout.id })}
               >
-                <Icon name="refresh" size={20} color={Colors.primary} />
+                <View style={styles.workoutIcon}>
+                  <Icon name="fitness-center" size={24} color={Colors.primary} />
+                </View>
+                <View style={styles.workoutInfo}>
+                  <Text style={styles.workoutTitle}>{workout.routineName}</Text>
+                  <Text style={styles.workoutDate}>
+                    {new Date(workout.startTime).toLocaleDateString('ko-KR', {
+                      month: 'long',
+                      day: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })} • {Math.floor(workout.duration / 60)}분
+                  </Text>
+                  <View style={styles.workoutStats}>
+                    <Text style={styles.workoutStat}>
+                      {workout.exercises.length}개 운동
+                    </Text>
+                    <Text style={styles.workoutStat}>
+                      {workout.totalVolume.toLocaleString()}kg
+                    </Text>
+                  </View>
+                </View>
+                <TouchableOpacity 
+                  style={styles.repeatButton}
+                  onPress={() => {
+                    // Repeat this workout
+                    // TODO: Implement repeat workout functionality
+                  }}
+                >
+                  <Icon name="refresh" size={20} color={Colors.primary} />
+                </TouchableOpacity>
               </TouchableOpacity>
-            </TouchableOpacity>
-          ))}
+            ))
+          )}
         </View>
 
         <View style={{ height: 20 }} />
@@ -386,10 +414,10 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   quickActions: {
-    flexDirection: 'row',
     paddingHorizontal: 20,
     paddingVertical: 15,
-    gap: 10,
+    flexDirection: 'row',
+    gap: 12,
   },
   quickActionButton: {
     flex: 1,
@@ -415,9 +443,10 @@ const styles = StyleSheet.create({
   },
   actionButtonText: {
     color: Colors.text,
-    fontSize: 12,
-    marginTop: 4,
+    fontSize: 14,
+    marginTop: 8,
     textAlign: 'center',
+    fontWeight: '600',
   },
   section: {
     marginTop: 20,
@@ -609,5 +638,23 @@ const styles = StyleSheet.create({
   },
   loader: {
     paddingVertical: 40,
+  },
+  emptyWorkouts: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 60,
+    paddingHorizontal: 20,
+  },
+  emptyWorkoutsText: {
+    fontSize: 18,
+    color: Colors.textSecondary,
+    marginTop: 16,
+    textAlign: 'center',
+  },
+  emptyWorkoutsSubtext: {
+    fontSize: 16,
+    color: Colors.textLight,
+    marginTop: 8,
+    textAlign: 'center',
   },
 });

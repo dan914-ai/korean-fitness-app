@@ -42,6 +42,7 @@ export interface ExerciseData {
     supabaseGifUrl?: string; // Supabase hosted GIF
     thumbnailUrl?: string; // Screenshot for list view
     supabaseThumbnailUrl?: string; // Supabase hosted thumbnail
+    gifUnavailable?: boolean; // Mark exercises where GIF failed to download
   };
   tags: string[]; // for search and filtering
   tips: {
@@ -195,7 +196,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/cable-standing-crossover.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-crossover.gif'},
     tags: ['가슴', '케이블', '고립운동', '초급자'],
     tips: {
       english: [
@@ -276,7 +278,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/close-grip-lat-pulldown-standard-bar-attachment.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/close-grip-lat-pulldown.gif'},
     tags: ['등', '랫풀다운', '복합운동', '초급자', '머신'],
     tips: {
       english: [
@@ -357,7 +360,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/cable-neutral-grip-lat-pulldown.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-lat-pulldown.gif'},
     tags: ['등', '랫풀다운', '뉴트럴그립', '복합운동', '머신'],
     tips: {
       english: [
@@ -440,7 +444,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/barbell-bent-over-row.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-row.gif'},
     tags: ['등', '바벨', '복합운동', '중급자'],
     tips: {
       english: [
@@ -519,7 +524,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/reverse-deficit-lunge.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-reverse-lunge.gif'},
     tags: ['다리', '런지', '플랫폼', '중급자'],
     tips: {
       english: [
@@ -602,7 +608,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/single-leg-calf-raise.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-calf-raise.gif'},
     tags: ['종아리', '고립운동', '단측성', '초급자'],
     tips: {
       english: [
@@ -683,7 +690,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/kettlebell-goblet-squat.gif'
-    },
+    ,
+      gifUnavailable: true,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/goblet-squat.gif'},
     tags: ['다리', '스쿼트', '덤벨', '케틀벨', '초급자'],
     tips: {
       english: [
@@ -768,7 +777,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/10/dumbbell-sumo-squat.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-sumo-squat.gif'},
     tags: ['다리', '스모스쿼트', '덤벨', '초급자'],
     tips: {
       english: [
@@ -855,7 +865,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/military-press.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/military-press.gif'},
     tags: ['어깨', '바벨', '복합운동', '중급자'],
     tips: {
       english: [
@@ -936,7 +947,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-row.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bent-over-dumbbell-row.gif'},
     tags: ['등', '덤벨', '단측성', '초급자'],
     tips: {
       english: [
@@ -1015,7 +1027,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/ring-muscle-up.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/ring-muscle-up.gif'},
     tags: ['체조링', '맨몸운동', '고급자', '상체'],
     tips: {
       english: [
@@ -1094,7 +1107,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/parallel-bar-tricep-dips.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/parallel-dips.gif'},
     tags: ['가슴', '삼두', '맨몸운동', '중급자'],
     tips: {
       english: [
@@ -1175,7 +1189,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/pin-press.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pin-press.gif'},
     tags: ['가슴', '바벨', '고급자', '파워'],
     tips: {
       english: [
@@ -1258,7 +1273,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/standing-landmine-press.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-press.gif'},
     tags: ['어깨', '랜드마인', '초급자'],
     tips: {
       english: [
@@ -1341,7 +1357,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/landmine-single-arm-row.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-landmine-row.gif'},
     tags: ['등', '랜드마인', '단측성', '중급자'],
     tips: {
       english: [
@@ -1420,7 +1437,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/deficit-push-ups.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-push-ups.gif'},
     tags: ['가슴', '맨몸운동', '중급자'],
     tips: {
       english: [
@@ -1505,7 +1523,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/cable-fly.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-chest-fly.gif'},
     tags: ['가슴', '케이블', '고립운동', '초급자'],
     tips: {
       english: [
@@ -1590,7 +1609,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/dumbbell-front-squat.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-front-squat.gif'},
     tags: ['다리', '덤벨', '스쿼트', '중급자'],
     tips: {
       english: [
@@ -1671,7 +1691,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/barbell-floor-press.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/floor-press.gif'},
     tags: ['팔', '삼두', '바벨', '중급자'],
     tips: {
       english: [
@@ -1756,7 +1777,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/single-leg-hip-thrust-muscles.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-hip-thrust.gif'},
     tags: ['둔부', '단측성', '중급자'],
     tips: {
       english: [
@@ -1839,7 +1861,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/standing-cable-straight-arm-pushdown.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/standing-straight-arm-lat-pulldown.gif'},
     tags: ['등', '케이블', '중급자'],
     tips: {
       english: [
@@ -1924,7 +1947,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/elevated-glute-bridge.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/elevated-glute-bridge.gif'},
     tags: ['둔부', '초급자', '고립운동'],
     tips: {
       english: [
@@ -2009,7 +2033,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/12/landmine-deadlift-movement.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-deadlift.gif'},
     tags: ['다리', '둔부', '랜드마인', '중급자'],
     tips: {
       english: [
@@ -2092,7 +2117,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/kettlebell-squat-clean.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-squat-clean.gif'},
     tags: ['케틀벨', '고급자', '폭발적'],
     tips: {
       english: [
@@ -2177,7 +2203,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/smith-machine-calf-raise.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-calf-raise.gif'},
     tags: ['종아리', '스미스머신', '초급자'],
     tips: {
       english: [
@@ -2258,7 +2285,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/dumbbell-face-pull.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-face-pull.gif'},
     tags: ['어깨', '등', '덤벨', '초급자'],
     tips: {
       english: [
@@ -2343,7 +2371,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/suitcase-deadlift.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suitcase-deadlift.gif'},
     tags: ['다리', '둔부', '단측성', '중급자'],
     tips: {
       english: [
@@ -2422,7 +2451,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/pec-deck.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pec-deck.gif'},
     tags: ['가슴', '머신', '고립운동', '초급자'],
     tips: {
       english: [
@@ -2505,7 +2535,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/nordic-hamstring-curl-movement.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/nordic-curl.gif'},
     tags: ['햄스트링', '편심성', '고급자', '맨몸운동'],
     tips: {
       english: [
@@ -2586,7 +2617,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/band-pull-apart.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/band-pull-apart.gif'},
     tags: ['어깨', '등', '밴드', '웜업', '초급자'],
     tips: {
       english: [
@@ -2665,7 +2697,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/shoulder-push-up.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/shoulder-push-up.gif'},
     tags: ['어깨', '맨몸운동', '중급자'],
     tips: {
       english: [
@@ -2750,7 +2783,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/dumbbell-hack-squat.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-hack-squat.gif'},
     tags: ['다리', '대퇴사두근', '덤벨', '중급자'],
     tips: {
       english: [
@@ -2831,7 +2865,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/chest-press-machine.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-press-machine.gif'},
     tags: ['가슴', '머신', '초급자', '안전'],
     tips: {
       english: [
@@ -2918,7 +2953,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/05/landmine-squat.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-squat.gif'},
     tags: ['다리', '랜드마인', '중급자'],
     tips: {
       english: [
@@ -3005,7 +3041,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/deficit-deadlift.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-deadlift.gif'},
     tags: ['데드리프트', '고급자', '플랫폼'],
     tips: {
       english: [
@@ -3082,7 +3119,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/arnold-presses.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/arnold-press.gif'},
     tags: ['어깨', '덤벨', '복합운동', '중급자', '삼각근'],
     tips: {
       english: [
@@ -3167,7 +3205,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/board-chest-press.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/board-bench-press.gif'},
     tags: ['가슴', '바벨', '복합운동', '고급자', '파워리프팅'],
     tips: {
       english: [
@@ -3250,7 +3289,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/spider-curls.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/spider-curl.gif'},
     tags: ['팔', '덤벨', '고립운동', '초급자', '이두근'],
     tips: {
       english: [
@@ -3333,7 +3373,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-squat.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-squat.gif'},
     tags: ['다리', '덤벨', '복합운동', '초급자', '스쿼트'],
     tips: {
       english: [
@@ -3422,7 +3463,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/yates-row.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/yates-row.gif'},
     tags: ['등', '바벨', '복합운동', '중급자', '광배근'],
     tips: {
       english: [
@@ -3511,7 +3553,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/cable-row.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-row.gif'},
     tags: ['등', '케이블', '복합운동', '초급자', '광배근'],
     tips: {
       english: [
@@ -3600,7 +3643,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/zercher-squat.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zercher-squat.gif'},
     tags: ['다리', '바벨', '복합운동', '고급자', '코어'],
     tips: {
       english: [
@@ -3683,7 +3727,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/barbell-incline-bench-press.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-barbell-bench-press.gif'},
     tags: ['가슴', '바벨', '복합운동', '중급자', '상부가슴'],
     tips: {
       english: [
@@ -3768,7 +3813,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/barbell-upright-row-standing.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/upright-row.gif'},
     tags: ['어깨', '바벨', '복합운동', '중급자', '승모근'],
     tips: {
       english: [
@@ -3853,7 +3899,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/inverted-row.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inverted-row.gif'},
     tags: ['등', '자중', '복합운동', '초급자', '광배근'],
     tips: {
       english: [
@@ -3938,7 +3985,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/bodyweight-bulgarian-split-squat.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bulgarian-split-squat.gif'},
     tags: ['다리', '자중', '복합운동', '중급자', '단측운동'],
     tips: {
       english: [
@@ -4021,7 +4069,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/overhead-tricep-stretch.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-tricep-stretch.gif'},
     tags: ['팔', '스트레칭', '정적스트레칭', '초급자', '삼두근'],
     tips: {
       english: [
@@ -4102,7 +4151,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/barbell-decline-bench-press.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-decline-bench-press.gif'},
     tags: ['가슴', '바벨', '복합운동', '고급자', '하부가슴'],
     tips: {
       english: [
@@ -4185,7 +4235,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/barbell-wrist-curl.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-wrist-curl.gif'},
     tags: ['팔', '바벨', '고립운동', '초급자', '전완근'],
     tips: {
       english: [
@@ -4268,7 +4319,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/barbell-pullover.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-pullover.gif'},
     tags: ['가슴', '등', '바벨', '복합운동', '중급자'],
     tips: {
       english: [
@@ -4361,7 +4413,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/cable-pull-through.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pull-through.gif'},
     tags: ['다리', '둔근', '케이블', '복합운동', '초급자'],
     tips: {
       english: [
@@ -4446,7 +4499,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/weighted-step-up.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/step-ups.gif'},
     tags: ['다리', '자중', '복합운동', '초급자', '단측운동'],
     tips: {
       english: [
@@ -4531,7 +4585,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/sled-push-muscles.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sled-push.gif'},
     tags: ['전신', '기능적', '복합운동', '중급자', '컨디셔닝'],
     tips: {
       english: [
@@ -4614,7 +4669,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/overhead-cable-curl.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/high-pulley-cable-curl.gif'},
     tags: ['팔', '케이블', '고립운동', '초급자', '이두근'],
     tips: {
       english: [
@@ -4695,7 +4751,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/pistol-squat-muscles.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pistol-squat.gif'},
     tags: ['다리', '자중', '복합운동', '고급자', '단측운동'],
     tips: {
       english: [
@@ -4780,7 +4837,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/knee-extension.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-knee-extension.gif'},
     tags: ['다리', '의자', '고립운동', '초급자', '대퇴사두근'],
     tips: {
       english: [
@@ -4861,7 +4919,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/dead-hang.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dead-hang.gif'},
     tags: ['팔', '코어', '등척성', '초급자', '그립'],
     tips: {
       english: [
@@ -4942,7 +5001,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/plyometric-push-ups.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/plyometric-push-up.gif'},
     tags: ['가슴', '팔', '자중', '복합운동', '고급자', '플라이오메트릭'],
     tips: {
       english: [
@@ -5027,7 +5087,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/cable-face-pull.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/face-pull.gif'},
     tags: ['어깨', '등', '케이블', '복합운동', '중급자', '자세개선'],
     tips: {
       english: [
@@ -5112,7 +5173,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-tricep-kickback.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-tricep-kickback.gif'},
     tags: ['팔', '덤벨', '고립운동', '초급자', '삼두근'],
     tips: {
       english: [
@@ -5201,7 +5263,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/cross-body-hammer-curl.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossbody-hammer-curl.gif'},
     tags: ['팔', '덤벨', '고립운동', '초급자', '이두근'],
     tips: {
       english: [
@@ -5284,7 +5347,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/barbell-shrug-muscles.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-shrug.gif'},
     tags: ['어깨', '등', '바벨', '고립운동', '초급자', '승모근'],
     tips: {
       english: [
@@ -5367,7 +5431,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/knee-push-ups.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-push-up.gif'},
     tags: ['가슴', '팔', '자중', '복합운동', '초급자', '수정운동'],
     tips: {
       english: [
@@ -5452,7 +5517,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/sphinx-push-up.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sphinx-push-up.gif'},
     tags: ['팔', '가슴', '자중', '복합운동', '고급자', '삼두근'],
     tips: {
       english: [
@@ -5539,7 +5605,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/front-squat.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/front-squat.gif'},
     tags: ['다리', '바벨', '복합운동', '중급자', '대퇴사두근'],
     tips: {
       english: [
@@ -5709,7 +5776,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/muscle-ups-movement.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/muscle-up.gif'},
     tags: ['등', '가슴', '팔', '자중', '복합운동', '고급자', '폭발적'],
     tips: {
       english: [
@@ -5794,7 +5862,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/handstand-pushup.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/handstand-push-up.gif'},
     tags: ['어깨', '팔', '코어', '자중', '복합운동', '고급자', '역립'],
     tips: {
       english: [
@@ -5875,7 +5944,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/barbell-cheat-curl.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-cheat-curl.gif'},
     tags: ['팔', '바벨', '복합운동', '고급자', '이두근', '치트'],
     tips: {
       english: [
@@ -5958,7 +6028,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/wide-grip-barbell-curls.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-barbell-curl.gif'},
     tags: ['팔', '바벨', '고립운동', '초급자', '이두근'],
     tips: {
       english: [
@@ -6039,7 +6110,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/eccentric-pull-up.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative-pull-up.gif'},
     tags: ['등', '팔', '자중', '복합운동', '초급자', '편심성'],
     tips: {
       english: [
@@ -6119,7 +6191,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/chin-ups.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chin-up.gif'},
     tags: ['등', '팔', '풀업바', '복합운동', '중급자'],
     tips: {
       english: [
@@ -6207,7 +6280,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/push-press.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-push-press.gif'},
     tags: ['어깨', '전신', '폭발력', '복합운동', '중급자'],
     tips: {
       english: [
@@ -6289,7 +6363,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/tricep-overhead-extension.gif'
-    },
+    ,
+      gifUnavailable: true,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tricep-overhead-extension.gif'},
     tags: ['팔', '삼두근', '고립운동', '초급자'],
     tips: {
       english: [
@@ -6371,7 +6447,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/leg-extension.gif'
-    },
+    ,
+      gifUnavailable: true,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/leg-extension.gif'},
     tags: ['다리', '대퇴사두근', '머신', '고립운동', '초급자'],
     tips: {
       english: [
@@ -6453,7 +6531,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/resistance-band-push-ups.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-push-up.gif'},
     tags: ['가슴', '저항밴드', '복합운동', '중급자'],
     tips: {
       english: [
@@ -6539,7 +6618,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/smith-machine-squat.gif'
-    },
+    ,
+      gifUnavailable: true,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-squat.gif'},
     tags: ['다리', '스미스머신', '복합운동', '중급자'],
     tips: {
       english: [
@@ -6627,7 +6708,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/pause-deadlift.gif'
-    },
+    ,
+      gifUnavailable: true,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pause-deadlift.gif'},
     tags: ['등', '다리', '바벨', '복합운동', '고급자'],
     tips: {
       english: [
@@ -6709,7 +6792,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/incline-dumbbell-curl.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-dumbbell-curl.gif'},
     tags: ['팔', '이두근', '덤벨', '고립운동', '초급자'],
     tips: {
       english: [
@@ -6791,7 +6875,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/close-grip-pull-up.gif'
-    },
+    ,
+      gifUnavailable: true},
     tags: ['등', '팔', '풀업바', '복합운동', '고급자'],
     tips: {
       english: [
@@ -6871,7 +6956,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-seated-zottman-curl.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zottman-curl.gif'},
     tags: ['팔', '이두근', '전완', '덤벨', '중급자'],
     tips: {
       english: [
@@ -6953,7 +7039,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/incline-push-up-bench.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-push-up.gif'},
     tags: ['가슴', '맨몸', '초급자', '복합운동'],
     tips: {
       english: [
@@ -7035,7 +7122,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-bicep-curl.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-bicep-curl.gif'},
     tags: ['팔', '이두근', '덤벨', '고립운동', '초급자'],
     tips: {
       english: [
@@ -7117,7 +7205,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/forearm-push-up.gif'
-    },
+    ,
+      gifUnavailable: true},
     tags: ['팔', '삼두근', '맨몸', '복합운동', '중급자'],
     tips: {
       english: [
@@ -7195,7 +7284,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/full-wrist-push-up.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wrist-push-up.gif'},
     tags: ['가슴', '손목', '무술', '고급자', '맨몸'],
     tips: {
       english: [
@@ -7279,7 +7369,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/assisted-push-up.gif'
-    },
+    ,
+      gifUnavailable: true},
     tags: ['가슴', '초급자', '보조운동', '복합운동'],
     tips: {
       english: [
@@ -7361,7 +7452,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/barbell-reverse-wrist-curl.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-reverse-wrist-curl.gif'},
     tags: ['팔', '전완', '손목', '바벨', '고립운동'],
     tips: {
       english: [
@@ -7441,7 +7533,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/scapular-pull-up.gif'
-    },
+    ,
+      gifUnavailable: true},
     tags: ['등', '어깨', '견갑골', '풀업바', '초급자'],
     tips: {
       english: [
@@ -7527,7 +7620,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/power-clean.gif'
-    },
+    ,
+      gifUnavailable: true},
     tags: ['전신', '폭발력', '바벨', '복합운동', '고급자'],
     tips: {
       english: [
@@ -7611,7 +7705,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/neutral-grip-pull-ups-shoulder-width.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-pull-up.gif'},
     tags: ['등', '팔', '중립그립', '풀업바', '초급자'],
     tips: {
       english: [
@@ -7697,7 +7792,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/clapping-push-up.gif'
-    },
+    ,
+      gifUnavailable: true,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clapping-push-up.gif'},
     tags: ['가슴', '폭발력', '플라이오메트릭', '고급자', '맨몸'],
     tips: {
       english: [
@@ -7779,7 +7876,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/weighted-push-up.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-push-up.gif'},
     tags: ['가슴', '웨이트', '복합운동', '중급자'],
     tips: {
       english: [
@@ -7863,7 +7961,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/t-bar-row.gif'
-    },
+    ,
+      gifUnavailable: true,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/t-bar-row.gif'},
     tags: ['등', 'T바', '복합운동', '초급자'],
     tips: {
       english: [
@@ -7947,7 +8047,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/donkey-calf-raise.gif'
-    },
+    ,
+      gifUnavailable: true},
     tags: ['다리', '종아리', '맨몸', '고립운동', '중급자'],
     tips: {
       english: [
@@ -8031,7 +8132,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/svend-press.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/svend-press.gif'},
     tags: ['가슴', '등척성', '원판', '고립운동', '초급자'],
     tips: {
       english: [
@@ -8115,7 +8217,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/dumbbell-sumo-deadlift.gif'
-    },
+    ,
+      gifUnavailable: true},
     tags: ['다리', '등', '덤벨', '복합운동', '중급자'],
     tips: {
       english: [
@@ -8197,7 +8300,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-pushdown.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps-pushdown.gif'},
     tags: ['팔', '삼두근', '케이블', '고립운동', '초급자'],
     tips: {
       english: [
@@ -8281,7 +8385,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/band-reverse-squat.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse-squat.gif'},
     tags: ['다리', '엉덩이', '저항밴드', '재활운동', '초급자'],
     tips: {
       english: [
@@ -8359,7 +8464,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/seated-calf-raise.gif'
-    },
+    ,
+      gifUnavailable: true,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-calf-raise.gif'},
     tags: ['다리', '종아리', '가자미근', '고립운동', '초급자'],
     tips: {
       english: [
@@ -8445,7 +8552,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/dumbbell-hip-thrust.gif'
-    },
+    ,
+      gifUnavailable: true},
     tags: ['엉덩이', '둔근', '덤벨', '복합운동', '중급자'],
     tips: {
       english: [
@@ -8523,7 +8631,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/leg-press-calf-raise.gif'
-    },
+    ,
+      gifUnavailable: true},
     tags: ['다리', '종아리', '레그프레스', '고립운동', '초급자'],
     tips: {
       english: [
@@ -8605,7 +8714,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/barbell-sumo-squat.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-sumo-squat.gif'},
     tags: ['다리', '엉덩이', '바벨', '복합운동', '중급자'],
     tips: {
       english: [
@@ -8689,7 +8799,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/hang-clean.gif'
-    },
+    ,
+      gifUnavailable: true,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hang-clean.gif'},
     tags: ['전신', '폭발력', '바벨', '올림픽리프팅', '중급자'],
     tips: {
       english: [
@@ -8769,7 +8881,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/negative-push-up.gif'
-    },
+    ,
+      gifUnavailable: true},
     tags: ['가슴', '편심성', '맨몸', '초급자'],
     tips: {
       english: [
@@ -8849,7 +8962,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/reverse-curl.gif'
-    },
+    ,
+      gifUnavailable: true},
     tags: ['팔', '이두근', '전완', '고립운동', '초급자'],
     tips: {
       english: [
@@ -8933,7 +9047,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/pike-push-up.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pike-push-up.gif'},
     tags: ['어깨', '삼두근', '맨몸', '복합운동', '중급자'],
     tips: {
       english: [
@@ -9017,7 +9132,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/barbell-clean-and-press-muscles.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clean-and-press.gif'},
     tags: ['전신', '올림픽', '폭발적', '근력', '고급'],
     tips: {
       english: [
@@ -9108,7 +9224,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/kettlebell-sumo-deadlift.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-sumo-deadlift.gif'},
     tags: ['다리', '케틀벨', '데드리프트', '둔부', '중급'],
     tips: {
       english: [
@@ -9197,7 +9314,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/half-knee-bend-squat.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/half-knee-bends.gif'},
     tags: ['초급자', '맨몸', '재활', '다리', '기초'],
     tips: {
       english: [
@@ -9282,7 +9400,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/dumbbell-hammer-curl.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hammer-curls.gif'},
     tags: ['팔', '이두근', '덤벨', '초급자', '고립'],
     tips: {
       english: [
@@ -9377,7 +9496,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/frog-hip-thrust.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/frog-hip-thrust.gif'},
     tags: ['둔부', '힙 스러스트', '내전근', '중급', '변형'],
     tips: {
       english: [
@@ -9466,7 +9586,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/dumbbell-incline-hammer-curl.gif'
-    },
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-hammer-curls.gif'},
     tags: ['팔', '이두근', '인클라인', '덤벨', '초급자'],
     tips: {
       english: [
@@ -9497,9 +9618,8923 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       ]
     },
     alternatives: ['hammer-curls', 'preacher-hammer-curls', 'cable-hammer-curls', 'concentration-curls']
+  },
+
+  // Page 39 exercises
+  {
+    id: 'preacher-curls',
+    name: {
+      english: 'Preacher Curls',
+      korean: '프리처 컬',
+      romanization: 'peuricheo keol'
+    },
+    description: {
+      english: 'A variation of the standard bicep curl that makes use of a preacher bench so as to maximize biceps recruitment and minimize the chance of the lifter cheating during the repetition',
+      korean: '프리처 벤치를 사용하여 이두근 활성화를 극대화하고 반복 중 부정행위 가능성을 최소화하는 표준 이두 컬의 변형'
+    },
+    targetMuscles: {
+      primary: ['상완이두근'],
+      secondary: ['전완 굴근', '상완근'],
+      stabilizers: ['코어', '어깨 안정근']
+    },
+    equipment: ['프리처 벤치', 'EZ바', '덤벨', '케틀벨', '바벨'],
+    category: 'isolation',
+    bodyParts: ['팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Sit behind a preacher bench with armpits in contact with the pad',
+        'Grip weight with an underhand grip',
+        'Keep upper arms firmly against the bench',
+        'Curl weight upward until parallel with shoulders',
+        'Pause briefly at the top',
+        'Slowly lower weight back to starting position'
+      ],
+      korean: [
+        '프리처 벤치 뒤에 앉아 겨드랑이가 패드에 닿게 하기',
+        '언더핸드 그립으로 중량 잡기',
+        '상완을 벤치에 단단히 대고 유지',
+        '어깨와 평행할 때까지 중량을 위로 컬',
+        '최고점에서 잠시 멈추기',
+        '천천히 중량을 시작 자세로 내리기'
+      ]
+    },
+    sets: {
+      recommended: '2-3세트',
+      beginner: '2세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '10-12회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/ez-bar-preacher-curl.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/preacher-curls.gif'},
+    tags: ['팔', '이두근', '프리처', '중급', '고립'],
+    tips: {
+      english: [
+        'Maintain slow, controlled movements',
+        'Focus on full range of motion',
+        'Keep wrist in neutral position',
+        'Use lighter weight to maintain proper form'
+      ],
+      korean: [
+        '느리고 통제된 움직임 유지',
+        '전체 가동 범위에 집중',
+        '손목을 중립 위치에 유지',
+        '올바른 폼 유지를 위해 가벼운 중량 사용'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Shortening range of motion',
+        'Performing repetitions too quickly',
+        'Poor wrist positioning'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '가동 범위 단축',
+        '너무 빠르게 반복 수행',
+        '잘못된 손목 위치'
+      ]
+    },
+    alternatives: ['bicep-curls', 'hammer-curls', 'concentration-curls', 'cable-curls']
+  },
+
+  // Page 40 exercises
+  {
+    id: 'weighted-pull-up',
+    name: {
+      english: 'Weighted Pull-Up',
+      korean: '웨이티드 풀업',
+      romanization: 'weitideu pureop'
+    },
+    description: {
+      english: 'A closed kinetic chain free weight compound exercise of high intensity performed by adding external weight to the standard pull-up movement',
+      korean: '표준 풀업 동작에 외부 중량을 추가하여 수행하는 고강도의 폐쇄 운동 연쇄 자유 중량 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '상완이두근', '승모근', '삼각근', '능형근'],
+      secondary: ['흉근', '코어', '척추기립근', '상완요골근'],
+      stabilizers: ['전완근', '어깨 안정근']
+    },
+    equipment: ['풀업바', '딥 벨트', '웨이트 플레이트', '덤벨'],
+    category: 'compound',
+    bodyParts: ['등', '팔'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Place hands wider than shoulder-width on pull-up bar',
+        'Face upwards and contract core',
+        'Pull body upward by contracting latissimus dorsi',
+        'Raise until head clears the bar',
+        'Slowly lower back to starting position with controlled movement'
+      ],
+      korean: [
+        '풀업바에 어깨 너비보다 넓게 손 놓기',
+        '위를 향하고 코어 수축',
+        '광배근을 수축하여 몸을 위로 당기기',
+        '머리가 바를 넘을 때까지 올리기',
+        '통제된 움직임으로 천천히 시작 자세로 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '3-8회',
+      beginner: '5-8회',
+      intermediate: '4-6회',
+      advanced: '3-5회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/weighted-pull-up.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-pull-up.gif'},
+    tags: ['등', '풀업', '웨이티드', '고급', '복합'],
+    tips: {
+      english: [
+        'Start with minimal additional weight',
+        'Maintain full range of motion',
+        'Avoid swinging or momentum',
+        'Keep rate of perceived exertion between 6-9'
+      ],
+      korean: [
+        '최소한의 추가 중량으로 시작',
+        '전체 가동 범위 유지',
+        '흔들림이나 반동 피하기',
+        '주관적 운동강도를 6-9 사이로 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Swinging/kipping',
+        'Incorrect hand placement',
+        'Incomplete range of motion',
+        'Using excessive weight'
+      ],
+      korean: [
+        '흔들림/키핑',
+        '잘못된 손 위치',
+        '불완전한 가동 범위',
+        '과도한 중량 사용'
+      ]
+    },
+    alternatives: ['pull-up', 'chin-up', 'lat-pulldown', 'assisted-pull-up']
+  },
+
+  {
+    id: 'kettlebell-clean-and-jerk',
+    name: {
+      english: 'Kettlebell Clean and Jerk',
+      korean: '케틀벨 클린 앤 저크',
+      romanization: 'keteuelbel keullin aen jeokeu'
+    },
+    description: {
+      english: 'A compound resistance movement that combines explosive full-body movements using a kettlebell, primarily seen in Crossfit and athletic training programs',
+      korean: '케틀벨을 사용한 폭발적인 전신 동작을 결합한 복합 저항 운동으로 주로 크로스핏과 운동 훈련 프로그램에서 볼 수 있음'
+    },
+    targetMuscles: {
+      primary: ['햄스트링', '둔근', '대퇴사두근', '상완삼두근', '상부 등', '삼각근'],
+      secondary: ['코어', '소흉근', '척추기립근', '종아리', '전방 고관절 굴근'],
+      stabilizers: ['전완근', '어깨 안정근', '발목 안정근']
+    },
+    equipment: ['케틀벨'],
+    category: 'compound',
+    bodyParts: ['전신', '어깨', '다리', '등'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Start in a squatting stance with kettlebell on ground parallel to ankle',
+        'Grip curved part of kettlebell handle',
+        'Clean phase: Pull kettlebell upward, thrusting hips forward',
+        'Bring kettlebell to chest shelf or rack position',
+        'Jerk phase: Dip knees, generate momentum',
+        'Push kettlebell overhead by extending knees and arm simultaneously',
+        'Catch kettlebell overhead with fully extended arm'
+      ],
+      korean: [
+        '케틀벨을 발목과 평행하게 바닥에 두고 스쿼트 자세로 시작',
+        '케틀벨 핸들의 곡선 부분 잡기',
+        '클린 단계: 엉덩이를 앞으로 밀며 케틀벨을 위로 당기기',
+        '케틀벨을 가슴 선반 또는 랙 위치로 가져오기',
+        '저크 단계: 무릎을 살짝 굽혀 추진력 생성',
+        '무릎과 팔을 동시에 펴며 케틀벨을 머리 위로 밀기',
+        '팔을 완전히 펴고 머리 위에서 케틀벨 받기'
+      ]
+    },
+    sets: {
+      recommended: '2-3세트',
+      beginner: '2세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '6-8회',
+      beginner: '8-10회',
+      intermediate: '6-8회',
+      advanced: '4-6회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/kettlebell-clean-and-jerk.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['전신', '케틀벨', '올림픽', '폭발적', '고급'],
+    tips: {
+      english: [
+        'Start with low weight',
+        'Focus on technique',
+        'Condition central nervous system',
+        'Cushion kettlebell impact with knees and hips'
+      ],
+      korean: [
+        '낮은 중량으로 시작',
+        '기술에 집중',
+        '중추신경계 컨디셔닝',
+        '무릎과 엉덩이로 케틀벨 충격 완충'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Gripping center of kettlebell handle',
+        'Improper rack positioning',
+        'Over-involving pelvis',
+        'Generating jerk force from shoulders',
+        'Failing to cushion kettlebell movement'
+      ],
+      korean: [
+        '케틀벨 핸들 중앙 잡기',
+        '잘못된 랙 위치',
+        '골반 과도한 개입',
+        '어깨에서 저크 힘 생성',
+        '케틀벨 움직임 완충 실패'
+      ]
+    },
+    alternatives: ['clean-and-press', 'kettlebell-swing', 'overhead-press', 'snatch']
+  },
+
+  {
+    id: 'dips',
+    name: {
+      english: 'Dips',
+      korean: '딥스',
+      romanization: 'dipseu'
+    },
+    description: {
+      english: 'A bodyweight compound exercise that targets the triceps, chest, and shoulders using parallel bars or dip station',
+      korean: '평행봉이나 딥 스테이션을 사용하여 삼두근, 가슴, 어깨를 타겟하는 자중 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['상완삼두근', '흉근', '삼각근'],
+      secondary: ['광배근', '상완이두근', '전거근', '승모근'],
+      stabilizers: ['코어', '전완근']
+    },
+    equipment: ['평행봉', '딥 스테이션', '의자', '벤치'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔', '어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Grip bars firmly',
+        'Lift body off ground with arms extended',
+        'Lower body by bending elbows',
+        'Lower until upper arms are parallel to ground',
+        'Push back up to starting position'
+      ],
+      korean: [
+        '바를 단단히 잡기',
+        '팔을 펴고 몸을 바닥에서 들어올리기',
+        '팔꿈치를 굽혀 몸을 내리기',
+        '상완이 바닥과 평행할 때까지 내리기',
+        '시작 자세로 다시 밀어올리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '5-8회',
+      intermediate: '8-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/01/chest-dip-movement.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dips.gif'},
+    tags: ['가슴', '삼두근', '딥스', '자중', '중급'],
+    tips: {
+      english: [
+        'Start with assisted or bench dips for beginners',
+        'Maintain proper form to avoid injury',
+        'Modify difficulty as strength improves',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '초급자는 보조 딥스나 벤치 딥스로 시작',
+        '부상 방지를 위해 올바른 폼 유지',
+        '근력 향상에 따라 난이도 조정',
+        '전체적으로 코어 긴장 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Improper body positioning',
+        'Flaring elbows incorrectly',
+        'Rushing repetitions',
+        'Going too deep too quickly'
+      ],
+      korean: [
+        '잘못된 신체 위치',
+        '팔꿈치 잘못 벌리기',
+        '급하게 반복하기',
+        '너무 빠르게 깊이 내려가기'
+      ]
+    },
+    alternatives: ['push-ups', 'tricep-pushdown', 'bench-press', 'assisted-dips']
+  },
+
+  {
+    id: 'banded-face-pull',
+    name: {
+      english: 'Banded Face Pull',
+      korean: '밴드 페이스 풀',
+      romanization: 'baendeu peiseu pul'
+    },
+    description: {
+      english: 'A resistance exercise targeting the shoulders and upper back muscles using a resistance band anchored to a stationary object',
+      korean: '고정된 물체에 고정된 저항 밴드를 사용하여 어깨와 상부 등 근육을 타겟하는 저항 운동'
+    },
+    targetMuscles: {
+      primary: ['승모근', '능형근', '삼각근', '회전근개'],
+      secondary: ['상완이두근'],
+      stabilizers: ['코어', '전완근']
+    },
+    equipment: ['저항밴드', '고정점'],
+    category: 'isolation',
+    bodyParts: ['어깨', '등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Choose appropriate resistance band',
+        'Stand with feet shoulder-width apart',
+        'Hold band with overhand grip, arms extended in front',
+        'Pull band towards sides of face, keeping elbows at shoulder height',
+        'Slowly return to starting position',
+        'Repeat for 8-12 repetitions'
+      ],
+      korean: [
+        '적절한 저항 밴드 선택',
+        '발을 어깨 너비로 벌리고 서기',
+        '오버핸드 그립으로 밴드를 잡고 팔을 앞으로 펴기',
+        '팔꿈치를 어깨 높이에 유지하며 밴드를 얼굴 옆으로 당기기',
+        '천천히 시작 자세로 돌아가기',
+        '8-12회 반복'
+      ]
+    },
+    sets: {
+      recommended: '2-3세트',
+      beginner: '2세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/banded-face-pull.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/banded-face-pull.gif'},
+    tags: ['어깨', '등', '밴드', '초급', '자세교정'],
+    tips: {
+      english: [
+        'Maintain proper form',
+        'Keep core engaged',
+        'Shoulders should remain down',
+        'Control movement throughout',
+        'Perform slowly and deliberately'
+      ],
+      korean: [
+        '올바른 폼 유지',
+        '코어 긴장 유지',
+        '어깨를 아래로 유지',
+        '전체적으로 움직임 통제',
+        '느리고 의도적으로 수행'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Improper form',
+        'Pulling too hard',
+        'Using insufficient resistance',
+        'Not keeping band taut',
+        'Rushing through exercise'
+      ],
+      korean: [
+        '잘못된 폼',
+        '너무 세게 당기기',
+        '불충분한 저항 사용',
+        '밴드를 팽팽하게 유지하지 않음',
+        '운동을 급하게 수행'
+      ]
+    },
+    alternatives: ['rear-delt-fly', 'reverse-fly', 'cable-face-pull', 'band-pull-apart']
+  },
+
+  // Page 41 exercises
+  {
+    id: 'push-ups-with-rotation',
+    name: {
+      english: 'Push-ups with Rotation',
+      korean: '로테이션 푸시업',
+      romanization: 'roteisyeon pusieop'
+    },
+    description: {
+      english: 'A compound exercise that combines a traditional push-up with a rotational movement, adding complexity to the standard push-up by incorporating a side rotation during the movement',
+      korean: '전통적인 푸시업에 회전 동작을 결합한 복합 운동으로, 동작 중 옆으로 회전을 포함하여 표준 푸시업에 복잡성을 추가'
+    },
+    targetMuscles: {
+      primary: ['흉근', '상완삼두근', '삼각근', '회전근개'],
+      secondary: ['코어', '대퇴사두근', '둔근', '햄스트링'],
+      stabilizers: ['복직근', '복사근', '복횡근']
+    },
+    equipment: ['맨몸'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔', '어깨', '코어'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Start in a plank position with hands slightly wider than shoulder-width apart',
+        'Perform a standard push-up',
+        'At the top of the push-up, rotate the body to one side',
+        'Lift one hand towards the sky',
+        'Lower hand back to ground',
+        'Repeat on opposite side, alternating with each repetition'
+      ],
+      korean: [
+        '손을 어깨 너비보다 약간 넓게 하여 플랭크 자세로 시작',
+        '표준 푸시업 수행',
+        '푸시업 최고점에서 몸을 한쪽으로 회전',
+        '한 손을 하늘로 들어올리기',
+        '손을 다시 바닥으로 내리기',
+        '각 반복마다 반대쪽으로 번갈아 반복'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-12회 (각 방향)',
+      beginner: '6-8회 (각 방향)',
+      intermediate: '8-12회 (각 방향)',
+      advanced: '12-15회 (각 방향)'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/push-up-with-rotation.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/push-ups-with-rotation.gif'},
+    tags: ['가슴', '푸시업', '로테이션', '중급', '코어'],
+    tips: {
+      english: [
+        'Maintain a stable plank position',
+        'Engage core muscles',
+        'Rotate fully to each side',
+        'Control the movement'
+      ],
+      korean: [
+        '안정적인 플랭크 자세 유지',
+        '코어 근육 긴장',
+        '각 방향으로 완전히 회전',
+        '움직임 통제'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Not maintaining a stable plank position',
+        'Rushing through the exercise',
+        'Insufficient rotation',
+        'Placing hands too close together'
+      ],
+      korean: [
+        '안정적인 플랭크 자세 유지하지 않음',
+        '운동을 급하게 수행',
+        '불충분한 회전',
+        '손을 너무 가깝게 놓기'
+      ]
+    },
+    alternatives: ['t-push-up', 'standard-push-up', 'side-plank', 'mountain-climbers']
+  },
+
+  {
+    id: 'crossfit-cluster',
+    name: {
+      english: 'CrossFit Cluster',
+      korean: '크로스핏 클러스터',
+      romanization: 'keuroseupit keulreoseuteo'
+    },
+    description: {
+      english: 'A compound exercise that combines the clean and thruster movements into a single, high-intensity workout that requires strength, power, and endurance',
+      korean: '클린과 스러스터 동작을 하나의 고강도 운동으로 결합한 복합 운동으로 근력, 파워, 지구력이 필요'
+    },
+    targetMuscles: {
+      primary: ['전신', '다리', '어깨', '코어', '상부 등'],
+      secondary: ['둔근', '햄스트링', '대퇴사두근', '삼각근', '승모근'],
+      stabilizers: ['전완근', '어깨 안정근', '발목 안정근']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Start with barbell on ground in deadlift position',
+        'Grip barbell slightly wider than shoulder-width',
+        'Lift barbell from ground to hip level',
+        'Explosively extend hips and knees',
+        'Perform a clean, bringing bar to shoulder rack position',
+        'Execute a thruster by driving the bar overhead using leg power',
+        'Lower bar back to starting position',
+        'Repeat for desired repetitions'
+      ],
+      korean: [
+        '데드리프트 자세로 바벨을 바닥에 두고 시작',
+        '어깨 너비보다 약간 넓게 바벨 잡기',
+        '바벨을 바닥에서 엉덩이 높이까지 들어올리기',
+        '폭발적으로 엉덩이와 무릎 펴기',
+        '클린을 수행하여 바를 어깨 랙 위치로 가져오기',
+        '다리 힘을 사용하여 바를 머리 위로 밀어 스러스터 실행',
+        '바를 시작 자세로 내리기',
+        '원하는 반복 횟수만큼 반복'
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '5세트'
+    },
+    reps: {
+      recommended: '5-10회',
+      beginner: '5-8회',
+      intermediate: '8-10회',
+      advanced: '10-12회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/crossfit-cluster.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossfit-cluster.gif'},
+    tags: ['전신', '크로스핏', '클러스터', '고급', '폭발적'],
+    tips: {
+      english: [
+        'Maintain proper form and technique',
+        'Start with lighter weights',
+        'Warm up thoroughly before attempting',
+        'Seek guidance from a qualified trainer'
+      ],
+      korean: [
+        '올바른 폼과 기술 유지',
+        '가벼운 중량으로 시작',
+        '시도하기 전에 충분히 워밍업',
+        '자격을 갖춘 트레이너의 지도 받기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Improper form and technique',
+        'Using excessive weight',
+        'Neglecting to warm up',
+        'Poor core engagement'
+      ],
+      korean: [
+        '잘못된 폼과 기술',
+        '과도한 중량 사용',
+        '워밍업 소홀',
+        '부족한 코어 긴장'
+      ]
+    },
+    alternatives: ['clean-and-press', 'thruster', 'front-squat', 'overhead-press']
+  },
+
+  // Page 42 exercises
+  {
+    id: 'inner-biceps-curl',
+    name: {
+      english: 'Inner Biceps Curl',
+      korean: '이너 바이셉 컬',
+      romanization: 'ineo baisep keol'
+    },
+    description: {
+      english: 'An isolation exercise intended to target the short head of the biceps with a focus on external shoulder rotation and forearm supination',
+      korean: '외부 어깨 회전과 전완 회외에 중점을 두고 이두근의 단두를 타겟하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['상완이두근 단두'],
+      secondary: ['전완근'],
+      stabilizers: ['코어', '어깨 안정근']
+    },
+    equipment: ['덤벨'],
+    category: 'isolation',
+    bodyParts: ['팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Stand with feet hip-width apart',
+        'Hold dumbbells at sides with underhand grip',
+        'Externally rotate shoulders',
+        'Curl weights towards shoulders while keeping upper arms stationary',
+        'Squeeze biceps at top of movement',
+        'Slowly return to starting position',
+        'Maintain external shoulder rotation throughout'
+      ],
+      korean: [
+        '발을 엉덩이 너비로 벌리고 서기',
+        '언더핸드 그립으로 덤벨을 옆에서 잡기',
+        '어깨를 외회전시키기',
+        '상완을 고정한 채 덤벨을 어깨 쪽으로 컬',
+        '운동 최고점에서 이두근 수축',
+        '천천히 시작 자세로 돌아가기',
+        '전체적으로 어깨 외회전 유지'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '5-10회',
+      beginner: '8-12회',
+      intermediate: '6-10회',
+      advanced: '5-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/inner-bicep-curl.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inner-biceps-curl.gif'},
+    tags: ['팔', '이두근', '이너', '중급', '고립'],
+    tips: {
+      english: [
+        'Focus on controlled, fluid motion',
+        'Prioritize form over weight lifted',
+        'Gradually increase weight as strength improves',
+        'Keep elbows close to body'
+      ],
+      korean: [
+        '통제된, 유연한 움직임에 집중',
+        '들어올리는 중량보다 폼 우선',
+        '근력 향상에 따라 점진적으로 중량 증가',
+        '팔꿈치를 몸 가까이 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too heavy a weight',
+        'Swaying body during movement',
+        'Not maintaining elbow position close to body',
+        'Losing proper form'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '움직임 중 몸 흔들기',
+        '팔꿈치 위치를 몸 가까이 유지하지 않음',
+        '올바른 폼 상실'
+      ]
+    },
+    alternatives: ['hammer-curls', 'concentration-curls', 'preacher-curls', 'cable-curls']
+  },
+
+  {
+    id: 'tuck-crunch',
+    name: {
+      english: 'Tuck Crunch',
+      korean: '턱 크런치',
+      romanization: 'teok keureonchi'
+    },
+    description: {
+      english: 'A crunch variation performed on any flat surface using a repetitive crunching motion that focuses on flexing the spine and engaging the abdominal muscles',
+      korean: '척추 굴곡과 복부 근육 활성화에 중점을 둔 반복적인 크런치 동작을 사용하여 평평한 표면에서 수행하는 크런치 변형'
+    },
+    targetMuscles: {
+      primary: ['복직근', '상부 복근'],
+      secondary: ['복횡근', '내복사근', '외복사근'],
+      stabilizers: ['코어', '척추 안정근']
+    },
+    equipment: ['매트', '평평한 표면'],
+    category: 'isolation',
+    bodyParts: ['코어'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Lie supine on the floor/mat',
+        'Bend knees at 90-degree angle',
+        'Lift thighs until perpendicular to floor',
+        'Place hands across chest',
+        'Inhale through nose',
+        'Exhale and engage core',
+        'Lift upper back off mat, bringing chest toward knees',
+        'Return to starting position'
+      ],
+      korean: [
+        '바닥/매트에 등을 대고 누워서',
+        '무릎을 90도 각도로 굽히기',
+        '허벅지를 바닥에 수직이 될 때까지 들어올리기',
+        '가슴에 손 놓기',
+        '코로 숨 들이마시기',
+        '숨을 내쉬며 코어 긴장',
+        '가슴을 무릎 쪽으로 가져오며 상체를 매트에서 들어올리기',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '10-15회',
+      beginner: '8-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/tuck-crunch.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tuck-crunch.gif'},
+    tags: ['코어', '복근', '크런치', '중급', '매트'],
+    tips: {
+      english: [
+        'Exhale during muscle contraction',
+        'Focus on upper ab engagement',
+        'Modify hand placement for resistance variation',
+        'Control the movement'
+      ],
+      korean: [
+        '근육 수축 시 숨 내쉬기',
+        '상부 복근 활성화에 집중',
+        '저항 변형을 위해 손 위치 조정',
+        '움직임 통제'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Potential excessive spinal flexion',
+        'Not maintaining proper breathing technique',
+        'Using momentum instead of muscle control',
+        'Pulling on neck'
+      ],
+      korean: [
+        '과도한 척추 굴곡 가능성',
+        '올바른 호흡 기법 유지하지 않음',
+        '근육 통제 대신 반동 사용',
+        '목 당기기'
+      ]
+    },
+    alternatives: ['regular-crunch', 'reverse-crunch', 'bicycle-crunch', 'russian-twist']
+  },
+
+  {
+    id: 'resistance-band-glute-bridge',
+    name: {
+      english: 'Resistance Band Glute Bridge',
+      korean: '밴드 글루트 브리지',
+      romanization: 'baendeu geulluteu beurijeu'
+    },
+    description: {
+      english: 'A simple yet effective way to increase core stability, build glute strength, and help with form and function in the execution of other exercises',
+      korean: '코어 안정성을 높이고 둔근 강화를 구축하며 다른 운동 수행의 폼과 기능에 도움이 되는 간단하지만 효과적인 방법'
+    },
+    targetMuscles: {
+      primary: ['둔근', '햄스트링'],
+      secondary: ['허리', '코어', '둔근 중'],
+      stabilizers: ['복횡근', '골반저근']
+    },
+    equipment: ['저항밴드', '운동 매트'],
+    category: 'isolation',
+    bodyParts: ['둔부', '다리'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Lie on back with knees bent',
+        'Place resistance band just above knees',
+        'Position feet hip-width apart',
+        'Engage core, pressing lower back to floor',
+        'Push through heels, lift hips until nearly aligned with knees',
+        'Squeeze glutes at movements peak',
+        'Slowly lower hips back to starting position'
+      ],
+      korean: [
+        '무릎을 굽히고 등을 대고 누워서',
+        '무릎 바로 위에 저항밴드 놓기',
+        '발을 엉덩이 너비로 위치',
+        '코어 긴장하여 허리를 바닥에 누르기',
+        '발뒤꿈치로 밀어 엉덩이를 무릎과 거의 정렬될 때까지 들어올리기',
+        '동작 정점에서 둔근 수축',
+        '천천히 엉덩이를 시작 자세로 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '10-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/glute-bridge.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-glute-bridge.gif'},
+    tags: ['둔부', '밴드', '브리지', '중급', '안정성'],
+    tips: {
+      english: [
+        'Push through heels, not toes',
+        'Maintain controlled movement',
+        'Engage core throughout exercise',
+        'Keep feet approximately one foot from glutes'
+      ],
+      korean: [
+        '발가락이 아닌 발뒤꿈치로 밀기',
+        '통제된 움직임 유지',
+        '운동 전체에서 코어 긴장',
+        '발을 둔근에서 약 한 발 떨어진 거리에 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Pushing through toes',
+        'Moving too quickly',
+        'Hyperextending lumbar spine',
+        'Not engaging core',
+        'Mispositioned feet'
+      ],
+      korean: [
+        '발가락으로 밀기',
+        '너무 빠르게 움직이기',
+        '요추 과신전',
+        '코어 긴장하지 않음',
+        '잘못된 발 위치'
+      ]
+    },
+    alternatives: ['glute-bridge', 'hip-thrust', 'single-leg-glute-bridge', 'clamshells']
+  },
+
+  // Page 44 exercises
+  {
+    id: 'cable-drag-curl',
+    name: {
+      english: 'Cable Drag Curl',
+      korean: '케이블 드래그 컬',
+      romanization: 'keibeul deuraegeu keol'
+    },
+    description: {
+      english: 'An isolation exercise for the biceps brachii commonly used by bodybuilders and athletes to develop biceps strength and size',
+      korean: '이두근 힘과 크기 발달을 위해 보디빌더와 운동선수들이 일반적으로 사용하는 상완이두근 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['상완이두근'],
+      secondary: ['상완근', '상완요골근', '손목 굴근'],
+      stabilizers: ['코어', '어깨 안정근']
+    },
+    equipment: ['케이블 머신', '스트레이트 바', 'EZ바'],
+    category: 'isolation',
+    bodyParts: ['팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Attach straight/EZ bar to cable pulley',
+        'Stand facing machine, feet shoulder-width apart',
+        'Grab bar, starting at belly button level',
+        'Lift by bending elbows and pushing bar against abdomen',
+        'Pull handles to sternum',
+        'Slowly lower back to starting position'
+      ],
+      korean: [
+        '케이블 풀리에 스트레이트/EZ바 부착',
+        '머신을 향해 서고 발을 어깨 너비로 벌리기',
+        '배꼽 높이에서 시작하여 바 잡기',
+        '팔꿈치를 굽히고 바를 복부에 밀어붙이며 들어올리기',
+        '핸들을 흉골까지 당기기',
+        '천천히 시작 자세로 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/cable-drag-curl.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-drag-curl.gif'},
+    tags: ['팔', '이두근', '케이블', '중급', '고립'],
+    tips: {
+      english: [
+        'Focus on biceps contraction',
+        'Use lighter weights initially',
+        'Maintain full range of motion',
+        'Keep elbows close to body'
+      ],
+      korean: [
+        '이두근 수축에 집중',
+        '처음에는 가벼운 중량 사용',
+        '전체 가동 범위 유지',
+        '팔꿈치를 몸 가까이 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Standing too far from machine',
+        'Using weights too heavy',
+        'Flaring elbows',
+        'Using momentum',
+        'Partial range of motion'
+      ],
+      korean: [
+        '머신에서 너무 멀리 서기',
+        '너무 무거운 중량 사용',
+        '팔꿈치 벌리기',
+        '반동 사용',
+        '부분적인 가동 범위'
+      ]
+    },
+    alternatives: ['bicep-curls', 'hammer-curls', 'cable-curls', 'preacher-curls']
+  },
+
+  {
+    id: 'knee-touch-crunch',
+    name: {
+      english: 'Knee Touch Crunch',
+      korean: '무릎 터치 크런치',
+      romanization: 'mureup teochi keureonchi'
+    },
+    description: {
+      english: 'A simple and straightforward bodyweight exercise that targets the core muscles, primarily the rectus abdominis',
+      korean: '주로 복직근을 타겟하는 코어 근육을 목표로 하는 간단하고 직접적인 자중 운동'
+    },
+    targetMuscles: {
+      primary: ['복직근'],
+      secondary: ['내복사근', '외복사근', '복횡근'],
+      stabilizers: ['척추 안정근', '목 안정근']
+    },
+    equipment: ['매트', '평평한 표면'],
+    category: 'isolation',
+    bodyParts: ['코어'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Lie supine on the floor',
+        'Bend knees at 90 degrees',
+        'Plant feet firmly on ground',
+        'Extend arms forward with palms facing down',
+        'Contract abdominal muscles',
+        'Lift shoulders off floor',
+        'Move hands toward knees',
+        'Keep chin tucked',
+        'Touch palms to knees',
+        'Lower upper torso back to ground'
+      ],
+      korean: [
+        '바닥에 등을 대고 누워서',
+        '무릎을 90도로 굽히기',
+        '발을 바닥에 단단히 고정',
+        '손바닥을 아래로 향하게 팔을 앞으로 펴기',
+        '복부 근육 수축',
+        '어깨를 바닥에서 들어올리기',
+        '손을 무릎 쪽으로 움직이기',
+        '턱을 당기고 유지',
+        '손바닥으로 무릎 터치',
+        '상체를 다시 바닥으로 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '15-20회',
+      beginner: '10-15회',
+      intermediate: '15-20회',
+      advanced: '20-25회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/knee-touch-crunch.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-touch-crunch.gif'},
+    tags: ['코어', '복근', '크런치', '초급', '자중'],
+    tips: {
+      english: [
+        'Can be performed anywhere',
+        'Perform slowly and controlled',
+        'Activate core muscles before starting',
+        'Only lift upper back, not full sit-up'
+      ],
+      korean: [
+        '어디서나 수행 가능',
+        '느리고 통제된 움직임으로 수행',
+        '시작하기 전에 코어 근육 활성화',
+        '전체 싯업이 아닌 상체만 들어올리기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Jutting chin to ceiling',
+        'Not engaging core muscles',
+        'Using momentum',
+        'Arching back',
+        'Attempting full sit-up'
+      ],
+      korean: [
+        '턱을 천장으로 내밀기',
+        '코어 근육 긴장하지 않음',
+        '반동 사용',
+        '등 아치 만들기',
+        '전체 싯업 시도'
+      ]
+    },
+    alternatives: ['regular-crunch', 'tuck-crunch', 'bicycle-crunch', 'sit-ups']
+  },
+
+  {
+    id: 'low-bar-squat',
+    name: {
+      english: 'Low Bar Squat',
+      korean: '로우바 스쿼트',
+      romanization: 'rouba seukwoteu'
+    },
+    description: {
+      english: 'A variation of the barbell back squat where the barbell is positioned low on the upper back, specifically on the rear deltoids or shoulder blades',
+      korean: '바벨을 상체 뒤쪽, 특히 후방 삼각근이나 견갑골에 낮게 위치시키는 바벨 백 스쿼트의 변형'
+    },
+    targetMuscles: {
+      primary: ['둔근', '햄스트링', '척추기립근'],
+      secondary: ['대퇴사두근', '코어', '척추 신전근'],
+      stabilizers: ['종아리', '어깨 안정근', '발목 안정근']
+    },
+    equipment: ['바벨', '스쿼트 랙'],
+    category: 'compound',
+    bodyParts: ['다리', '둔부', '등'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Place barbell on rack below shoulder level',
+        'Grip bar wider than shoulder-width',
+        'Position bar just under posterior deltoids',
+        'Unrack bar by extending hips',
+        'Stand with feet slightly outside shoulder-width',
+        'Brace core',
+        'Squat down, moving hips backward',
+        'Lower until thighs are nearly parallel to ground',
+        'Drive back up by extending hips'
+      ],
+      korean: [
+        '바벨을 어깨 높이 아래 랙에 놓기',
+        '어깨 너비보다 넓게 바 잡기',
+        '후방 삼각근 바로 아래에 바 위치시키기',
+        '엉덩이를 펴서 바를 랙에서 빼기',
+        '발을 어깨 너비보다 약간 넓게 서기',
+        '코어 긴장',
+        '엉덩이를 뒤로 빼며 스쿼트 자세로 내려가기',
+        '허벅지가 바닥과 거의 평행할 때까지 내리기',
+        '엉덩이를 펴며 다시 올라가기'
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '5세트'
+    },
+    reps: {
+      recommended: '3-8회',
+      beginner: '5-8회',
+      intermediate: '4-6회',
+      advanced: '3-5회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/low-bar-squat-form.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/low-bar-squat.gif'},
+    tags: ['다리', '스쿼트', '로우바', '고급', '복합'],
+    tips: {
+      english: [
+        'Maintain neutral spine',
+        'Keep head in neutral position',
+        'Brace core for stability',
+        'Drive through heels'
+      ],
+      korean: [
+        '중립적인 척추 유지',
+        '머리를 중립 위치에 유지',
+        '안정성을 위해 코어 긴장',
+        '발뒤꿈치로 밀어올리기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Incorrect bar placement',
+        'Poor knee alignment',
+        'Excessive forward lean',
+        'Limited mobility in ankles, hips, or thoracic spine'
+      ],
+      korean: [
+        '잘못된 바 위치',
+        '무릎 정렬 불량',
+        '과도한 앞쪽 기울임',
+        '발목, 엉덩이, 또는 흉추의 제한된 가동성'
+      ]
+    },
+    alternatives: ['back-squat', 'front-squat', 'goblet-squat', 'bulgarian-split-squat']
+  },
+
+  {
+    id: 'captains-chair-leg-raise',
+    name: {
+      english: "Captain's Chair Leg Raise",
+      korean: '캡틴스 체어 레그 레이즈',
+      romanization: 'kaepteinseu cheeo regeu reijeu'
+    },
+    description: {
+      english: 'A bodyweight-dependent exercise that strengthens the core and hip flexors, enhances stability, and improves functionality',
+      korean: '코어와 고관절 굴근을 강화하고 안정성을 향상시키며 기능성을 개선하는 자중 의존 운동'
+    },
+    targetMuscles: {
+      primary: ['복직근', '외복사근'],
+      secondary: ['고관절 굴근', '승모근', '광배근', '어깨대', '흉근'],
+      stabilizers: ['전완근', '어깨 안정근', '코어']
+    },
+    equipment: ['캡틴스 체어 기구'],
+    category: 'compound',
+    bodyParts: ['코어', '다리'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Position yourself at the center of the captains chair frame',
+        'Place forearms on armrests',
+        'Ensure arms are stable to support body weight',
+        'Let legs hang in the air',
+        'Engage abdominal and hip flexor muscles',
+        'Lift legs until thighs are parallel to ground',
+        'Lower legs in a controlled manner',
+        'Maintain core muscle engagement throughout'
+      ],
+      korean: [
+        '캡틴스 체어 프레임 중앙에 위치하기',
+        '팔뚝을 팔걸이에 놓기',
+        '체중을 지탱할 수 있도록 팔을 안정화',
+        '다리를 공중에 매달리게 하기',
+        '복부와 고관절 굴근 긴장',
+        '허벅지가 바닥과 평행할 때까지 다리 들어올리기',
+        '통제된 방식으로 다리 내리기',
+        '전체적으로 코어 근육 긴장 유지'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-15회',
+      beginner: '5-10회',
+      intermediate: '10-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/captains-chair-leg-raise.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/captains-chair-leg-raise.gif'},
+    tags: ['코어', '레그레이즈', '캡틴스체어', '중급', '복합'],
+    tips: {
+      english: [
+        'Engage core muscles before executing movement',
+        'Practice proper breathing techniques',
+        'Maintain controlled movements',
+        'Start with bent knees if too difficult'
+      ],
+      korean: [
+        '동작 실행 전에 코어 근육 긴장',
+        '올바른 호흡 기법 연습',
+        '통제된 움직임 유지',
+        '너무 어려우면 무릎을 굽힌 채로 시작'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Arching the back',
+        'Holding breath',
+        'Lack of core activation',
+        'Using momentum to swing legs'
+      ],
+      korean: [
+        '등 아치 만들기',
+        '숨 참기',
+        '코어 활성화 부족',
+        '다리를 흔들기 위해 반동 사용'
+      ]
+    },
+    alternatives: ['hanging-leg-raise', 'knee-raise', 'leg-lift', 'ab-wheel-rollout']
+  },
+
+  {
+    id: 'wide-grip-lat-pulldown',
+    name: {
+      english: 'Wide Grip Lat Pulldown',
+      korean: '와이드 그립 랫 풀다운',
+      romanization: 'waideu geurip raet puldaun'
+    },
+    description: {
+      english: 'A multi-joint exercise that primarily targets the back muscles, especially the lats, performed with a wide overhand grip',
+      korean: '넓은 순손 그립으로 수행하며 주로 등 근육, 특히 광배근을 타겟하는 다관절 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근'],
+      secondary: ['승모근', '능형근', '대원근', '소원근', '극하근', '허리'],
+      stabilizers: ['상완이두근', '전완근', '코어']
+    },
+    equipment: ['케이블 머신', '와이드 그립 케이블 바', '무릎 패드가 있는 벤치'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Attach wide-grip cable bar to machine',
+        'Sit facing the bar',
+        'Adjust knee pad to 90-degree angle',
+        'Grab bar with pronated (overhand) grip',
+        'Keep back straight, chest out, core engaged',
+        'Slightly lean back',
+        'Pull bar towards chest',
+        'Squeeze lats at bottom of movement',
+        'Slowly return to starting position'
+      ],
+      korean: [
+        '와이드 그립 케이블 바를 머신에 부착',
+        '바를 향해 앉기',
+        '무릎 패드를 90도 각도로 조정',
+        '순손(오버핸드) 그립으로 바 잡기',
+        '등을 곧게 펴고 가슴을 내밀며 코어 긴장',
+        '약간 뒤로 기울이기',
+        '바를 가슴 쪽으로 당기기',
+        '동작 최하단에서 광배근 수축',
+        '천천히 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '5-10회',
+      beginner: '8-12회',
+      intermediate: '6-10회',
+      advanced: '5-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/wide-grip-lat-pulldown.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-lat-pulldown.gif'},
+    tags: ['등', '랫풀다운', '와이드그립', '중급', '복합'],
+    tips: {
+      english: [
+        'Use comfortable weight',
+        'Maintain controlled, smooth motion',
+        'Focus on lat muscle engagement',
+        'Avoid using body momentum'
+      ],
+      korean: [
+        '편안한 중량 사용',
+        '통제되고 부드러운 움직임 유지',
+        '광배근 활성화에 집중',
+        '몸의 반동 사용 피하기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Leaning back too far',
+        'Using momentum to lift weight',
+        'Bouncing bar off chest',
+        'Gripping too wide'
+      ],
+      korean: [
+        '너무 뒤로 기울이기',
+        '중량을 들기 위해 반동 사용',
+        '바를 가슴에서 튕기기',
+        '너무 넓게 잡기'
+      ]
+    },
+    alternatives: ['lat-pulldown', 'pull-ups', 'cable-row', 'bent-over-row']
+  },
+
+  // Additional exercises from informational articles
+  {
+    id: 'alternate-heel-touches',
+    name: {
+      english: 'Alternate Heel Touches',
+      korean: '교대 발뒤꿈치 터치',
+      romanization: 'gyodae baldwikkumchi teochi'
+    },
+    description: {
+      english: 'A calisthenics-based exercise that concentrates on the abdominal and obliques muscles',
+      korean: '복부와 복사근 근육에 집중하는 맨몸 체조 기반 운동'
+    },
+    targetMuscles: {
+      primary: ['복사근', '복직근', '복횡근'],
+      secondary: ['코어'],
+      stabilizers: ['척추 안정근', '목 안정근']
+    },
+    equipment: ['매트', '평평한 표면'],
+    category: 'isolation',
+    bodyParts: ['코어'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Lie on floor with knees bent at 90 degrees',
+        'Feet flat on floor, shoulder-width apart',
+        'Arms at sides of body',
+        'Lift head and upper back off floor',
+        'Reach alternately to each heel by bending to the sides',
+        'Exhale when reaching for heels',
+        'Inhale when returning to starting position'
+      ],
+      korean: [
+        '무릎을 90도로 굽히고 바닥에 누워서',
+        '발을 바닥에 평평하게 하고 어깨 너비로 벌리기',
+        '팔을 몸 옆에 두기',
+        '머리와 상체를 바닥에서 들어올리기',
+        '옆으로 굽혀 각 발뒤꿈치에 교대로 손 뻗기',
+        '발뒤꿈치에 손을 뻗을 때 숨 내쉬기',
+        '시작 자세로 돌아갈 때 숨 들이마시기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '8-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/alternate-heel-touchers.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/alternate-heel-touches.gif'},
+    tags: ['코어', '복사근', '교대', '중급', '자중'],
+    tips: {
+      english: [
+        'Can add resistance with bands',
+        'Slow down repetitions for increased difficulty',
+        'Can perform on a decline bench for added challenge',
+        'Focus on side-to-side movement'
+      ],
+      korean: [
+        '밴드를 사용하여 저항 추가 가능',
+        '난이도 증가를 위해 반복 속도 늦추기',
+        '추가 도전을 위해 디클라인 벤치에서 수행 가능',
+        '좌우 움직임에 집중'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Not maintaining proper form',
+        'Using momentum instead of muscle control',
+        'Not engaging core muscles',
+        'Lifting too high off the ground'
+      ],
+      korean: [
+        '올바른 폼 유지하지 않음',
+        '근육 통제 대신 반동 사용',
+        '코어 근육 긴장하지 않음',
+        '바닥에서 너무 높이 들어올리기'
+      ]
+    },
+    alternatives: ['oblique-crunch', 'side-crunch', 'russian-twist', 'bicycle-crunch']
+  },
+
+  {
+    id: 'duck-walk',
+    name: {
+      english: 'Duck Walk',
+      korean: '덕 워크',
+      romanization: 'deok wokeu'
+    },
+    description: {
+      english: 'A bodyweight compound exercise most often utilized by athletic or home-based training programs for the purposes of improving the entire lower body',
+      korean: '전체 하체 개선을 목적으로 운동선수나 홈 기반 훈련 프로그램에서 가장 자주 활용되는 자중 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근', '종아리', '고관절 굴근'],
+      secondary: ['복근', '햄스트링', '척추기립근'],
+      stabilizers: ['발목 안정근', '코어', '발가락 굴근']
+    },
+    equipment: ['맨몸'],
+    category: 'compound',
+    bodyParts: ['다리', '둔부', '코어'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Stand with feet shoulder-width apart',
+        'Squat down until hip crease is below knee level',
+        'Maintain squatting position',
+        'Step forward with one foot, keeping foot flat',
+        'Alternate stepping forward while maintaining low squat'
+      ],
+      korean: [
+        '발을 어깨 너비로 벌리고 서기',
+        '엉덩이 주름이 무릎 높이 아래까지 쪼그려 앉기',
+        '쪼그린 자세 유지',
+        '발을 평평하게 유지하며 한 발로 앞으로 걷기',
+        '낮은 쪼그린 자세를 유지하며 교대로 앞으로 걷기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '20-30초',
+      beginner: '15-20초',
+      intermediate: '20-30초',
+      advanced: '30-45초'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/duck-walk.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/duck-walk.gif'},
+    tags: ['다리', '둔부', '자중', '초급', '운동성'],
+    tips: {
+      english: [
+        'Perform dynamic mobility warm-up first',
+        'Maintain proper squat form',
+        'Control movement speed',
+        'Keep chest up and core engaged'
+      ],
+      korean: [
+        '먼저 동적 가동성 워밍업 수행',
+        '올바른 스쿼트 폼 유지',
+        '움직임 속도 조절',
+        '가슴을 펴고 코어 긴장 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Not maintaining low squat position',
+        'Moving too quickly',
+        'Improper foot placement',
+        'Rising up during movement'
+      ],
+      korean: [
+        '낮은 쪼그린 자세 유지하지 않음',
+        '너무 빠르게 움직이기',
+        '잘못된 발 위치',
+        '움직임 중 일어서기'
+      ]
+    },
+    alternatives: ['squat-walk', 'crab-walk', 'bear-crawl', 'lateral-squat-walk']
+  },
+
+  {
+    id: 'overhead-squat',
+    name: {
+      english: 'Overhead Squat',
+      korean: '오버헤드 스쿼트',
+      romanization: 'obeohedeu seukwoteu'
+    },
+    description: {
+      english: 'An advanced resistance exercise that requires work from almost all muscles of the body and needs ankle and hip mobility to perform correctly',
+      korean: '거의 모든 신체 근육의 작업이 필요하고 발목과 고관절 가동성이 올바른 수행을 위해 필요한 고급 저항 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근', '햄스트링', '고관절 굴근', '코어'],
+      secondary: ['승모근', '능형근', '광배근', '상완삼두근', '삼각근'],
+      stabilizers: ['척추기립근', '어깨 안정근', '발목 안정근']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['다리', '코어', '어깨'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Stand with feet shoulder-width apart',
+        'Grip barbell wide outside shoulder-width',
+        'Lift barbell overhead with explosive push',
+        'Position barbell on palms with slight wrist extension',
+        'Keep hands above head, chin tucked',
+        'Lower hips back and down below knee level',
+        'Maintain knee alignment (not tracking over toes)',
+        'Extend hips and knees to return to starting position'
+      ],
+      korean: [
+        '어깨너비로 발을 벌리고 서기',
+        '어깨너비 밖으로 넓게 바벨 잡기',
+        '폭발적인 밀기로 바벨을 머리 위로 들어올리기',
+        '손목을 약간 신전하여 손바닥에 바벨 위치시키기',
+        '손을 머리 위에 유지하고 턱 당기기',
+        '엉덩이를 뒤와 아래로 무릎 아래 수준까지 내리기',
+        '무릎 정렬 유지 (발가락 위로 추적하지 않기)',
+        '엉덩이와 무릎을 펴서 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트 (빈 바벨로 시작)',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '5-8회',
+      beginner: '3-5회',
+      intermediate: '5-8회',
+      advanced: '8-12회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/overhead-squat.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-squat.gif'},
+    tags: ['다리', '바벨', '복합운동', '고급자', '올림픽 리프팅'],
+    tips: {
+      english: [
+        'Engage core throughout movement',
+        'Keep upper back firm',
+        'Maintain balance and stability',
+        'Stay within mobility limits'
+      ],
+      korean: [
+        '운동 전반에 걸쳐 코어에 힘주기',
+        '상체 등을 단단히 유지',
+        '균형과 안정성 유지',
+        '가동성 한계 내에서 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Excessive forward lean',
+        'Arching lower back',
+        'Inward knee caving',
+        'Poor overhead mobility'
+      ],
+      korean: [
+        '과도한 앞쪽 기울임',
+        '하부 허리 아치',
+        '안쪽 무릎 굴복',
+        '오버헤드 가동성 부족'
+      ]
+    },
+    alternatives: ['front-squat', 'goblet-squat', 'back-squat', 'overhead-press']
+  },
+
+  {
+    id: 'dumbbell-close-grip-press',
+    name: {
+      english: 'Dumbbell Close Grip Press',
+      korean: '덤벨 클로즈 그립 프레스',
+      romanization: 'deombeol keullojeu geurib peuleseu'
+    },
+    description: {
+      english: 'A compound resistance exercise that provides a more focused activation of the triceps brachii muscle with an emphasis on inner chest muscles',
+      korean: '상완삼두근의 더 집중적인 활성화를 제공하고 내측 흉근에 중점을 두는 복합 저항 운동'
+    },
+    targetMuscles: {
+      primary: ['흉근 (내측)', '상완삼두근'],
+      secondary: ['전면 삼각근', '회전근개'],
+      stabilizers: ['코어', '어깨 안정근']
+    },
+    equipment: ['덤벨', '평 벤치'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Lie on a flat bench with dumbbells',
+        'Hold dumbbells close together near chest',
+        'Press dumbbells upward until elbows are fully extended',
+        'Hold briefly at top of movement',
+        'Slowly lower dumbbells back to chest',
+        'Keep dumbbells in contact throughout movement'
+      ],
+      korean: [
+        '덤벨을 들고 평 벤치에 누우기',
+        '가슴 근처에서 덤벨을 가깝게 잡기',
+        '팔꿈치가 완전히 펴질 때까지 덤벨을 위로 밀기',
+        '운동의 정점에서 잠시 유지',
+        '천천히 덤벨을 가슴으로 다시 내리기',
+        '운동 전반에 걸쳐 덤벨 접촉 유지'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '8-10회',
+      intermediate: '10-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/dumbbell-close-grip-press.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-close-grip-press.gif'},
+    tags: ['가슴', '덤벨', '복합운동', '중급자', '상완삼두근'],
+    tips: {
+      english: [
+        'Squeeze the weights together',
+        'Maintain dumbbells in contact during entire exercise',
+        'Focus on chest muscle contraction',
+        'Can use lighter weights due to increased muscle activation'
+      ],
+      korean: [
+        '웨이트들을 함께 압착하기',
+        '전체 운동 동안 덤벨 접촉 유지',
+        '흉근 수축에 집중',
+        '증가된 근육 활성화로 인해 더 가벼운 무게 사용 가능'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Losing dumbbell contact',
+        'Using too heavy weights',
+        'Poor elbow control',
+        'Excessive arch in back'
+      ],
+      korean: [
+        '덤벨 접촉 잃기',
+        '너무 무거운 무게 사용',
+        '잘못된 팔꿈치 제어',
+        '등의 과도한 아치'
+      ]
+    },
+    alternatives: ['diamond-push-ups', 'close-grip-bench-press', 'tricep-dips', 'overhead-tricep-extension']
+  },
+
+  {
+    id: 'dumbbell-push-press',
+    name: {
+      english: 'Dumbbell Push Press',
+      korean: '덤벨 푸시 프레스',
+      romanization: 'deombeol pusi peuleseu'
+    },
+    description: {
+      english: 'A full-body compound exercise that involves pressing dumbbells overhead using leg drive and upper body strength',
+      korean: '다리 구동력과 상체 힘을 사용하여 덤벨을 머리 위로 누르는 전신 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['삼각근', '상완삼두근', '승모근', '대퇴사두근', '둔근'],
+      secondary: ['햄스트링', '코어'],
+      stabilizers: ['어깨 안정근', '척추기립근']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['어깨', '다리', '코어'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Start with dumbbells at shoulder height, palms facing each other',
+        'Perform a slight dip/knee bend to generate momentum',
+        'Explosively extend hips and knees while simultaneously pressing dumbbells overhead',
+        'Fully extend arms overhead',
+        'Lower dumbbells back to shoulder height and repeat'
+      ],
+      korean: [
+        '어깨 높이에서 덤벨을 시작하고 손바닥이 서로 마주보게',
+        '추진력을 만들기 위해 약간의 딥/무릎 굽힘 수행',
+        '엉덩이와 무릎을 폭발적으로 펴면서 동시에 덤벨을 머리 위로 누르기',
+        '팔을 머리 위로 완전히 펴기',
+        '덤벨을 어깨 높이로 다시 내리고 반복'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '6-8회',
+      intermediate: '8-10회',
+      advanced: '10-12회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-push-press.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-push-press.gif'},
+    tags: ['어깨', '덤벨', '복합운동', '중급자', '폭발력'],
+    tips: {
+      english: [
+        'Keep core tight',
+        'Maintain neutral wrist position',
+        'Generate most force from legs',
+        'Perform warm-up exercises before attempting'
+      ],
+      korean: [
+        '코어를 단단히 유지',
+        '중립 손목 위치 유지',
+        '다리에서 대부분의 힘 생성',
+        '시도 전에 워밍업 운동 수행'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Placing dumbbells too far in front',
+        'Arching lower back',
+        'Skipping warm-up',
+        'Hyperextending wrists'
+      ],
+      korean: [
+        '덤벨을 너무 앞쪽에 위치시키기',
+        '하부 허리 아치',
+        '워밍업 건너뛰기',
+        '손목 과신전'
+      ]
+    },
+    alternatives: ['overhead-press', 'push-press', 'dumbbell-shoulder-press', 'arnold-press']
+  },
+
+  {
+    id: 'cable-rear-delt-row',
+    name: {
+      english: 'Cable Rear Delt Row',
+      korean: '케이블 후면 삼각근 로우',
+      romanization: 'keibeul humyeon samgakgeun lou'
+    },
+    description: {
+      english: 'An upper-body compound exercise primarily targeting the posterior deltoids using a cable machine, designed to build shoulder muscle size and definition',
+      korean: '케이블 머신을 사용하여 주로 후면 삼각근을 목표로 하는 상체 복합 운동으로 어깨 근육 크기와 정의를 구축하도록 설계됨'
+    },
+    targetMuscles: {
+      primary: ['후면 삼각근'],
+      secondary: ['극하근', '소원근', '측면 삼각근', '중간 및 하부 승모근', '능형근'],
+      stabilizers: ['상완이두근', '회전근개', '손가락 굴근', '손목 신근']
+    },
+    equipment: ['케이블 머신'],
+    category: 'compound',
+    bodyParts: ['어깨', '등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set cable machine at chest height',
+        'Grab handles with overhand grip',
+        'Step back to create tension in cables',
+        'Keep elbows slightly bent',
+        'Pull handles back by squeezing shoulder blades',
+        'Focus on rear delt contraction',
+        'Slowly return to starting position'
+      ],
+      korean: [
+        '케이블 머신을 가슴 높이에 설정',
+        '오버핸드 그립으로 핸들 잡기',
+        '뒤로 물러나 케이블에 긴장 만들기',
+        '팔꿈치를 약간 굽힌 상태 유지',
+        '어깨뼈를 조이며 핸들을 뒤로 당기기',
+        '후면 삼각근 수축에 집중',
+        '천천히 시작 위치로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '10-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-rear-delt-row.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-rear-delt-row.gif'},
+    tags: ['어깨', '케이블', '복합운동', '초급자', '후면 삼각근'],
+    tips: {
+      english: [
+        'Focus on squeezing shoulder blades',
+        'Keep elbows slightly bent',
+        'Control the movement',
+        'Maintain good posture'
+      ],
+      korean: [
+        '어깨뼈 조이기에 집중',
+        '팔꿈치를 약간 굽힌 상태 유지',
+        '움직임 제어',
+        '좋은 자세 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Swinging the body',
+        'Poor shoulder blade engagement',
+        'Incorrect cable height'
+      ],
+      korean: [
+        '너무 무거운 무게 사용',
+        '몸을 흔들기',
+        '잘못된 어깨뼈 활용',
+        '부정확한 케이블 높이'
+      ]
+    },
+    alternatives: ['bent-over-reverse-fly', 'face-pulls', 'reverse-pec-deck', 'band-pull-aparts']
+  },
+
+  {
+    id: 'kettlebell-upright-row',
+    name: {
+      english: 'Kettlebell Upright Row',
+      korean: '케틀벨 업라이트 로우',
+      romanization: 'keteubeol eobeuraiteu lou'
+    },
+    description: {
+      english: 'A compound upper body exercise targeting the shoulders, traps, and biceps, primarily used to develop vertical pulling strength and assist in weightlifting movements',
+      korean: '어깨, 승모근, 이두근을 목표로 하는 복합 상체 운동으로 주로 수직 끌어당기기 힘을 개발하고 웨이트리프팅 움직임을 돕는 데 사용됨'
+    },
+    targetMuscles: {
+      primary: ['중간 삼각근', '승모근', '상완이두근'],
+      secondary: ['전면 삼각근', '후면 삼각근'],
+      stabilizers: ['코어', '전완근', '그립 근육']
+    },
+    equipment: ['케틀벨'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Stand with feet shoulder-width apart, knees slightly bent',
+        'Grip kettlebell on the rounded corners of the handle with an overhand grip',
+        'Engage core, maintain straight back, chest out',
+        'Pull weight up using elbows, keeping weight close to body',
+        'Stop when upper arms are almost parallel to floor',
+        'Lower weight back to starting position without fully extending arms'
+      ],
+      korean: [
+        '어깨너비로 발을 벌리고 서고 무릎을 약간 굽히기',
+        '오버핸드 그립으로 케틀벨 핸들의 둥근 모서리를 잡기',
+        '코어에 힘주고 등을 곧게 유지하며 가슴을 내밀기',
+        '팔꿈치를 사용하여 무게를 올리고 무게를 몸에 가깝게 유지',
+        '상완이 바닥과 거의 평행할 때까지 멈추기',
+        '팔을 완전히 펴지 않고 시작 위치로 무게를 다시 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '5-10회',
+      beginner: '5-8회',
+      intermediate: '8-10회',
+      advanced: '10-12회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/kettlebell-upright-row.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-upright-row.gif'},
+    tags: ['어깨', '케틀벨', '복합운동', '중급자', '승모근'],
+    tips: {
+      english: [
+        'Pull with elbows, not wrists',
+        'Keep weight close to body',
+        'Avoid lifting weight above shoulder height',
+        'Use lighter weights to maintain proper form'
+      ],
+      korean: [
+        '손목이 아닌 팔꿈치로 당기기',
+        '무게를 몸에 가깝게 유지',
+        '어깨 높이 위로 무게 들지 않기',
+        '적절한 폼 유지를 위해 가벼운 무게 사용'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much resistance',
+        'Excessive range of motion',
+        'Holding weight too far from body',
+        'Pulling with wrists',
+        'Jerking movements'
+      ],
+      korean: [
+        '너무 많은 저항 사용',
+        '과도한 가동 범위',
+        '무게를 몸에서 너무 멀리 잡기',
+        '손목으로 당기기',
+        '급작스러운 움직임'
+      ]
+    },
+    alternatives: ['barbell-upright-row', 'dumbbell-upright-row', 'cable-upright-row', 'lateral-raises']
+  },
+
+  {
+    id: 'straight-leg-deadlift',
+    name: {
+      english: 'Straight Leg Deadlift',
+      korean: '스트레이트 레그 데드리프트',
+      romanization: 'seuteuleiteu regeu dedeuripeuteu'
+    },
+    description: {
+      english: 'A deadlift variation that focuses on keeping the knees in a fixed position throughout the movement with an emphasis on hamstring engagement and hip hinge mechanics',
+      korean: '운동 전반에 걸쳐 무릎을 고정된 위치에 유지하는 데 중점을 두고 햄스트링 참여와 고관절 힌지 메커니즘을 강조하는 데드리프트 변형'
+    },
+    targetMuscles: {
+      primary: ['햄스트링 (대퇴이두근, 반건양근, 반막양근)'],
+      secondary: ['척추기립근', '둔근', '코어', '내전근 대근'],
+      stabilizers: ['승모근', '능형근', '광배근', '그립 근육']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['다리', '등', '코어'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Stand with feet hip-width apart',
+        'Position bar across tops of shoes',
+        'Hinge forward, pushing hips back',
+        'Grab bar with overhand grip, shoulder-width apart',
+        'Maintain neutral spine position',
+        'Keep shins vertical, hips at shoulder height',
+        'Lift by driving through legs and pushing floor',
+        'Maintain straight bar path while extending hips',
+        'Return to starting position by pushing hips back'
+      ],
+      korean: [
+        '엉덩이 너비로 발을 벌리고 서기',
+        '신발 윗부분에 바를 위치시키기',
+        '앞으로 힌지하며 엉덩이를 뒤로 밀기',
+        '어깨너비로 오버핸드 그립으로 바 잡기',
+        '중립 척추 위치 유지',
+        '정강이를 수직으로 유지하고 엉덩이를 어깨 높이에',
+        '다리로 밀어내고 바닥을 밀며 들어올리기',
+        '엉덩이를 펴면서 직선 바 경로 유지',
+        '엉덩이를 뒤로 밀어 시작 위치로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '6-8회',
+      intermediate: '8-10회',
+      advanced: '10-12회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/straight-leg-deadlift.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/straight-leg-deadlift.gif'},
+    tags: ['다리', '바벨', '복합운동', '중급자', '햄스트링'],
+    tips: {
+      english: [
+        'Maintain a neutral spine',
+        'Keep knees mostly straight with minimal bend',
+        'Focus on hip hinge movement',
+        'Feel stretch in hamstrings'
+      ],
+      korean: [
+        '중립 척추 유지',
+        '무릎을 최소한의 굽힘으로 대부분 곧게 유지',
+        '고관절 힌지 움직임에 집중',
+        '햄스트링의 스트레칭 느끼기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Rounding the back',
+        'Bending knees too much',
+        'Not engaging hamstrings',
+        'Incorrect bar path'
+      ],
+      korean: [
+        '등을 둥글게 하기',
+        '무릎을 너무 많이 굽히기',
+        '햄스트링을 활용하지 않기',
+        '잘못된 바 경로'
+      ]
+    },
+    alternatives: ['romanian-deadlift', 'good-mornings', 'hip-hinge', 'single-leg-rdl']
+  },
+
+  {
+    id: 'hang-clean-and-jerk',
+    name: {
+      english: 'Hang Clean and Jerk',
+      korean: '행 클린 앤 저크',
+      romanization: 'haeng keullin aen jeokeu'
+    },
+    description: {
+      english: 'A complex, full-body compound exercise that combines multiple movements into one dynamic lift, requiring significant coordination and explosive power',
+      korean: '여러 움직임을 하나의 역동적인 리프트로 결합하는 복잡한 전신 복합 운동으로 상당한 조정력과 폭발적인 힘이 필요함'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근', '햄스트링', '종아리', '어깨', '상완삼두근'],
+      secondary: ['코어', '상부 등', '승모근'],
+      stabilizers: ['회전근개', '척추기립근', '복사근']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Start with feet hip-width apart, barbell at thigh level',
+        'Bend hips and knees, maintaining straight back',
+        'Explosively extend hips and knees to generate momentum',
+        'Shrug upper back and traps',
+        'Rotate elbows forward, catch bar at shoulders in a front squat position',
+        'Stand up from front squat',
+        'Perform a jerk by dipping knees and explosively pushing bar overhead',
+        'Catch bar in a split or squat stance with arms extended'
+      ],
+      korean: [
+        '엉덩이 너비로 발을 벌리고 서고 바벨을 허벅지 수준에',
+        '등을 곧게 유지하며 엉덩이와 무릎 굽히기',
+        '추진력을 만들기 위해 엉덩이와 무릎을 폭발적으로 펴기',
+        '상부 등과 승모근을 으쓱하기',
+        '팔꿈치를 앞으로 회전시켜 프론트 스쿼트 자세로 어깨에서 바 잡기',
+        '프론트 스쿼트에서 일어서기',
+        '무릎을 딥하고 바를 폭발적으로 머리 위로 밀어 저크 수행',
+        '팔을 펴고 스플릿 또는 스쿼트 자세로 바 잡기'
+      ]
+    },
+    sets: {
+      recommended: '2-3세트',
+      beginner: '2세트 (가벼운 무게)',
+      intermediate: '2-3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '1-5회',
+      beginner: '1-3회',
+      intermediate: '3-5회',
+      advanced: '1-5회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/hang-clean-and-jerk.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['전신', '바벨', '복합운동', '고급자', '올림픽 리프팅', '폭발력'],
+    tips: {
+      english: [
+        'Start with lighter weights to master technique',
+        'Focus on explosive hip and leg extension',
+        'Maintain core engagement throughout movement',
+        'Practice each component separately first'
+      ],
+      korean: [
+        '기술 숙달을 위해 가벼운 무게로 시작',
+        '폭발적인 엉덩이와 다리 신전에 집중',
+        '운동 전반에 걸쳐 코어 참여 유지',
+        '먼저 각 구성 요소를 별도로 연습'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Poor coordination between body segments',
+        'Insufficient explosive power',
+        'Incorrect bar path',
+        'Weak core stabilization'
+      ],
+      korean: [
+        '신체 부분 간의 잘못된 조정',
+        '불충분한 폭발적 힘',
+        '잘못된 바 경로',
+        '약한 코어 안정화'
+      ]
+    },
+    alternatives: ['power-clean', 'clean-and-press', 'snatch', 'kettlebell-clean-and-jerk']
+  },
+
+  {
+    id: 'push-jerk',
+    name: {
+      english: 'Push Jerk',
+      korean: '푸시 저크',
+      romanization: 'pusi jeokeu'
+    },
+    description: {
+      english: 'A compound exercise that requires a weighted barbell to be lifted overhead in an explosive manner, aided by a sudden dip in the lower body',
+      korean: '하체의 갑작스러운 딥으로 도움을 받아 가중 바벨을 폭발적인 방식으로 머리 위로 들어올리는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['햄스트링', '대둔근', '대퇴사두근', '삼각근', '상완삼두근'],
+      secondary: ['흉근 소근 및 대근', '코어', '척추기립근'],
+      stabilizers: ['회전근개', '전완근', '발목 안정근']
+    },
+    equipment: ['바벨', '선택적: 파워 랙 또는 스쿼트 랙'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Set barbell at shoulder height',
+        'Grip bar slightly wider than shoulder-width',
+        'Rest bar on upper chest, in front of shoulders',
+        'Perform a slight dip by flexing hips and knees',
+        'Explosively extend hips and legs',
+        'Simultaneously push bar overhead',
+        'Catch bar in partial squat with locked elbows',
+        'Stand tall with bar overhead'
+      ],
+      korean: [
+        '어깨 높이에 바벨 설정',
+        '어깨너비보다 약간 넓게 바 잡기',
+        '어깨 앞 상체 가슴에 바 놓기',
+        '엉덩이와 무릎을 굽혀 약간의 딥 수행',
+        '엉덩이와 다리를 폭발적으로 펴기',
+        '동시에 바를 머리 위로 밀기',
+        '팔꿈치를 잠근 부분 스쿼트로 바 잡기',
+        '바를 머리 위에 두고 똑바로 서기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트 (가벼운 무게)',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '3-6회',
+      beginner: '3-5회',
+      intermediate: '4-6회',
+      advanced: '3-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/barbell-push-jerk-muscles.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/push-jerk.gif'},
+    tags: ['전신', '바벨', '복합운동', '고급자', '올림픽 리프팅', '폭발력'],
+    tips: {
+      english: [
+        'Keep core and glutes engaged',
+        'Look straight ahead',
+        'Maintain upright posture',
+        'Use leg momentum to drive bar up'
+      ],
+      korean: [
+        '코어와 둔근에 힘주기',
+        '똑바로 앞을 보기',
+        '똑바른 자세 유지',
+        '다리 추진력으로 바를 위로 밀기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Poor timing between dip and drive',
+        'Pressing too early',
+        'Insufficient leg drive',
+        'Poor overhead position'
+      ],
+      korean: [
+        '딥과 드라이브 간의 잘못된 타이밍',
+        '너무 일찍 누르기',
+        '불충분한 다리 추진력',
+        '잘못된 오버헤드 위치'
+      ]
+    },
+    alternatives: ['split-jerk', 'overhead-press', 'push-press', 'clean-and-jerk']
+  },
+
+  {
+    id: 'dive-bomber-push-ups',
+    name: {
+      english: 'Dive Bomber Push-Ups',
+      korean: '다이브 바머 푸시업',
+      romanization: 'daibeu bameo pusieopeu'
+    },
+    description: {
+      english: 'A dynamic bodyweight exercise combining elements of yoga and calisthenics, involving a fluid movement between downward dog and upward dog positions',
+      korean: '요가와 체조의 요소를 결합한 역동적인 자중 운동으로 다운워드 독과 업워드 독 자세 사이의 유동적인 움직임을 포함'
+    },
+    targetMuscles: {
+      primary: ['흉근', '상완삼두근', '전면 삼각근'],
+      secondary: ['중간 삼각근', '둔근', '척추기립근', '전거근', '복근'],
+      stabilizers: ['코어', '전완근', '후면 삼각근']
+    },
+    equipment: ['맨몸', '선택적: 요가 매트'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔', '코어', '어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Start in downward dog position, forming an inverted "V" shape',
+        'Bend elbows, lowering chest toward floor',
+        'Transition into push-up position',
+        'Push through palms to extend into upward dog pose',
+        'Reverse movement back to starting position'
+      ],
+      korean: [
+        '역 "V" 모양을 만드는 다운워드 독 자세로 시작',
+        '팔꿈치를 굽혀 가슴을 바닥으로 내리기',
+        '푸시업 자세로 전환',
+        '손바닥으로 밀어 업워드 독 자세로 확장',
+        '시작 위치로 역방향 움직임'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '5-8회',
+      intermediate: '8-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dive-bomber-push-up.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dive-bomber-push-ups.gif'},
+    tags: ['가슴', '맨몸', '복합운동', '중급자', '요가', '체조'],
+    tips: {
+      english: [
+        'Move slowly and controlled',
+        'Maintain straight legs',
+        'Avoid rounding lower back',
+        'Complete full range of motion'
+      ],
+      korean: [
+        '천천히 제어된 움직임',
+        '다리를 곧게 유지',
+        '하부 허리 둥글게 하지 않기',
+        '전체 가동 범위 완성'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Descending too quickly',
+        'Rounding lower back',
+        'Incomplete upward dog position',
+        'Poor hip flexibility'
+      ],
+      korean: [
+        '너무 빠르게 내려가기',
+        '하부 허리 둥글게 하기',
+        '불완전한 업워드 독 자세',
+        '잘못된 고관절 유연성'
+      ]
+    },
+    alternatives: ['regular-push-ups', 'hindu-push-ups', 'yoga-flow', 'downward-dog']
+  },
+
+  {
+    id: 'dumbbell-glute-bridge',
+    name: {
+      english: 'Dumbbell Glute Bridge',
+      korean: '덤벨 글루트 브릿지',
+      romanization: 'deombeol geulluteu beurijeu'
+    },
+    description: {
+      english: 'A weighted variation of the glute bridge that strengthens the gluteal muscles with low impact and can be performed almost anywhere',
+      korean: '둔근을 강화하는 글루트 브릿지의 가중 변형으로 저충격이며 거의 모든 곳에서 수행할 수 있음'
+    },
+    targetMuscles: {
+      primary: ['대둔근'],
+      secondary: ['중둔근', '소둔근'],
+      stabilizers: ['코어', '햄스트링', '대퇴사두근']
+    },
+    equipment: ['덤벨'],
+    category: 'isolation',
+    bodyParts: ['둔부', '코어'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Lie on back with knees bent, feet hip-width apart',
+        'Place dumbbell on hip joints',
+        'Hold dumbbell end plates with hands',
+        'Engage the glutes and core, and push the heels into the ground to lift the hips',
+        'Lift hips until knees, hips, and chest are in a straight line',
+        'Pause briefly at the top',
+        'Slowly lower hips back to ground'
+      ],
+      korean: [
+        '무릎을 굽히고 등을 대고 누워 발을 엉덩이 너비로 벌리기',
+        '엉덩이 관절에 덤벨 위치시키기',
+        '손으로 덤벨 끝판 잡기',
+        '둔근과 코어에 힘주고 발꿈치를 바닥에 밀어 엉덩이 들어올리기',
+        '무릎, 엉덩이, 가슴이 일직선이 될 때까지 엉덩이 들기',
+        '정점에서 잠시 멈추기',
+        '천천히 엉덩이를 바닥으로 다시 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-15회',
+      beginner: '8-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-glute-bridge.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-glute-bridge.gif'},
+    tags: ['둔부', '덤벨', '고립운동', '초급자', '저충격'],
+    tips: {
+      english: [
+        'Resist the urge to arch the lower back',
+        'Maintain neutral spine throughout movement',
+        'Focus on controlled, deliberate movements',
+        'Squeeze glutes at the top'
+      ],
+      korean: [
+        '하부 허리를 아치하려는 충동 억제',
+        '운동 전반에 걸쳐 중립 척추 유지',
+        '제어되고 의도적인 움직임에 집중',
+        '정점에서 둔근 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too heavy weight',
+        'Arching lower back excessively',
+        'Not engaging core properly',
+        'Rushing through the movement'
+      ],
+      korean: [
+        '너무 무거운 무게 사용',
+        '하부 허리를 과도하게 아치',
+        '코어를 제대로 활용하지 않음',
+        '움직임을 서두르기'
+      ]
+    },
+    alternatives: ['bodyweight-glute-bridge', 'single-leg-glute-bridge', 'hip-thrust', 'clamshells']
+  },
+
+  {
+    id: 'resistance-band-lunge',
+    name: {
+      english: 'Resistance Band Lunge',
+      korean: '저항 밴드 런지',
+      romanization: 'jeohang baendeu reonjeu'
+    },
+    description: {
+      english: 'A lower body exercise that resembles many of the movements and muscle-activation patterns of daily activities, such as walking, running, and ascending or descending stairs',
+      korean: '걷기, 뛰기, 계단 오르내리기와 같은 일상 활동의 많은 움직임과 근육 활성화 패턴을 닮은 하체 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근', '햄스트링', '고관절 내전근'],
+      secondary: ['종아리근', '코어'],
+      stabilizers: ['발목 안정근', '척추기립근']
+    },
+    equipment: ['저항 밴드'],
+    category: 'compound',
+    bodyParts: ['다리', '둔부'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Step on center of band with one foot',
+        'Feet at hip-width distance',
+        'Retract shoulders, engage core',
+        'Step back foot behind torso',
+        'Lower body by bending posterior knee',
+        'Hover back knee just above ground',
+        'Drive through front heel to return to start'
+      ],
+      korean: [
+        '한 발로 밴드 중앙을 밟기',
+        '발을 엉덩이 너비로 벌리기',
+        '어깨를 뒤로 당기고 코어에 힘주기',
+        '뒷발을 몸통 뒤로 스텝하기',
+        '뒷무릎을 굽혀 몸을 낮추기',
+        '뒷무릎을 바닥 바로 위에 유지',
+        '앞 발꿈치로 밀어 시작점으로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '10-15회 (각 다리)',
+      beginner: '8-12회 (각 다리)',
+      intermediate: '12-15회 (각 다리)',
+      advanced: '15-20회 (각 다리)'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/resistance-band-lunge.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-lunge.gif'},
+    tags: ['다리', '저항 밴드', '복합운동', '초급자', '기능성'],
+    tips: {
+      english: [
+        'Move slowly and with control',
+        'Hold lunge position 1-2 seconds',
+        'Distribute weight evenly',
+        'Focus on proper form'
+      ],
+      korean: [
+        '천천히 제어된 움직임',
+        '런지 자세를 1-2초간 유지',
+        '무게를 고르게 분배',
+        '적절한 폼에 집중'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Leaning forward excessively',
+        'Knee going over toes',
+        'Not engaging core',
+        'Using too much band tension'
+      ],
+      korean: [
+        '과도하게 앞으로 기울이기',
+        '무릎이 발가락 위로 나가기',
+        '코어를 활용하지 않기',
+        '너무 많은 밴드 장력 사용'
+      ]
+    },
+    alternatives: ['bodyweight-lunge', 'dumbbell-lunge', 'walking-lunge', 'reverse-lunge']
+  },
+
+  {
+    id: 'barbell-pendlay-row',
+    name: {
+      english: 'Barbell Pendlay Row',
+      korean: '바벨 펜들레이 로우',
+      romanization: 'babeol pendeullei lou'
+    },
+    description: {
+      english: 'A barbell row variation where each repetition starts from a dead-stop position on the floor, requiring explosive strength and minimizing momentum',
+      korean: '각 반복이 바닥의 데드스톱 위치에서 시작되는 바벨 로우 변형으로 폭발적인 힘이 필요하고 추진력을 최소화함'
+    },
+    targetMuscles: {
+      primary: ['광배근', '능형근', '승모근', '대원근 및 소원근'],
+      secondary: ['상완이두근', '후면 삼각근', '코어'],
+      stabilizers: ['척추기립근', '전완근', '그립 근육']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['등', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Stand with feet hip-width apart, toes under the barbell',
+        'Bend at hips, keeping back flat and parallel to floor',
+        'Grip bar with overhand grip, slightly wider than shoulder-width',
+        'Explosively pull bar toward lower chest',
+        'Lower bar back to floor for each repetition'
+      ],
+      korean: [
+        '엉덩이 너비로 발을 벌리고 서고 발가락을 바벨 아래에',
+        '엉덩이에서 굽혀 등을 평평하게 유지하고 바닥과 평행하게',
+        '어깨너비보다 약간 넓게 오버핸드 그립으로 바 잡기',
+        '폭발적으로 바를 하체 가슴 쪽으로 당기기',
+        '각 반복마다 바를 바닥으로 다시 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '5-8회',
+      beginner: '5-6회',
+      intermediate: '6-8회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/pendlay-row.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-pendlay-row.gif'},
+    tags: ['등', '바벨', '복합운동', '중급자', '폭발력'],
+    tips: {
+      english: [
+        'Maintain parallel body position throughout movement',
+        'Use explosive force to lift bar',
+        'Keep elbows at approximately 45-degree angle from body',
+        'Engage core muscles immediately at lifts start'
+      ],
+      korean: [
+        '운동 전반에 걸쳐 평행한 몸 위치 유지',
+        '폭발적인 힘으로 바 들어올리기',
+        '팔꿈치를 몸에서 약 45도 각도로 유지',
+        '리프트 시작 즉시 코어 근육 활용'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Changing trunk alignment',
+        'Flaring elbows too wide',
+        'Using too heavy weight before mastering form'
+      ],
+      korean: [
+        '추진력 사용',
+        '몸통 정렬 변경',
+        '팔꿈치를 너무 넓게 벌리기',
+        '폼을 숙달하기 전에 너무 무거운 무게 사용'
+      ]
+    },
+    alternatives: ['bent-over-barbell-row', 'dumbbell-row', 'cable-row', 'inverted-row']
+  },
+
+  {
+    id: 'tire-flip',
+    name: {
+      english: 'Tire Flip',
+      korean: '타이어 플립',
+      romanization: 'taieop peullib'
+    },
+    description: {
+      english: 'A full-body strength and conditioning exercise popularized in strongman competitions, involving lifting and flipping a large tire',
+      korean: '스트롱맨 경기에서 인기를 얻은 전신 근력 및 컨디셔닝 운동으로 큰 타이어를 들어올리고 뒤집는 것을 포함'
+    },
+    targetMuscles: {
+      primary: ['햄스트링', '둔근', '대퇴사두근', '척추기립근', '광배근', '승모근', '능형근'],
+      secondary: ['상완삼두근', '흉근', '상완이두근', '어깨 근육', '내전근'],
+      stabilizers: ['코어', '전완근', '그립 근육']
+    },
+    equipment: ['큰 타이어'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Stand in front of the tire with feet shoulder-width apart',
+        'Squat down and grab the bottom of the tire',
+        'Keep torso upright, arms slightly bent and wider than shoulder-width',
+        'Engage core',
+        'Drive legs through the ground',
+        'Extend ankles, knees, and hips while lifting the tire',
+        'Push tire over to complete the flip'
+      ],
+      korean: [
+        '어깨너비로 발을 벌리고 타이어 앞에 서기',
+        '스쿼트 자세로 내려가 타이어 바닥 잡기',
+        '상체를 똑바로 유지하고 팔을 약간 굽혀 어깨너비보다 넓게',
+        '코어에 힘주기',
+        '다리로 바닥을 밀어내기',
+        '타이어를 들어올리며 발목, 무릎, 엉덩이 펴기',
+        '타이어를 밀어 넘겨 뒤집기 완성'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '5-10회',
+      beginner: '3-5회',
+      intermediate: '5-8회',
+      advanced: '8-12회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/tire-flip.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tire-flip.gif'},
+    tags: ['전신', '타이어', '복합운동', '고급자', '스트롱맨', '기능성'],
+    tips: {
+      english: [
+        'Power to flip the tire should be generated from the legs',
+        'Maintain wide grip to prevent bicep strain',
+        'Apply even force with both arms',
+        'Avoid setting hips too high'
+      ],
+      korean: [
+        '타이어를 뒤집는 힘은 다리에서 생성되어야 함',
+        '이두근 부상 방지를 위해 넓은 그립 유지',
+        '양팔로 균등한 힘 적용',
+        '엉덩이를 너무 높게 설정하지 않기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using arms instead of legs to lift',
+        'Applying uneven force on the tire',
+        'Using a narrow grip',
+        'Setting hips too high'
+      ],
+      korean: [
+        '다리 대신 팔로 들어올리기',
+        '타이어에 불균등한 힘 적용',
+        '좁은 그립 사용',
+        '엉덩이를 너무 높게 설정'
+      ]
+    },
+    alternatives: ['deadlift', 'farmers-walk', 'sled-push', 'atlas-stone-lift']
+  },
+
+  {
+    id: 'body-saw-plank',
+    name: {
+      english: 'Body Saw Plank',
+      korean: '바디 쏘 플랭크',
+      romanization: 'badi sso peullaengkeu'
+    },
+    description: {
+      english: 'A dynamic plank variation that involves rocking the body back and forth while maintaining a rigid core position, which requires more strength and burns more calories compared to a traditional plank',
+      korean: '경직된 코어 위치를 유지하면서 몸을 앞뒤로 흔드는 역동적인 플랭크 변형으로 전통적인 플랭크에 비해 더 많은 힘이 필요하고 더 많은 칼로리를 소모함'
+    },
+    targetMuscles: {
+      primary: ['외복사근 및 내복사근', '복직근', '복횡근'],
+      secondary: ['대퇴사두근', '둔근', '척추기립근', '어깨 근육', '상완 근육', '종아리근'],
+      stabilizers: ['코어', '어깨 안정근', '발목 안정근']
+    },
+    equipment: ['맨몸'],
+    category: 'isolation',
+    bodyParts: ['코어'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Start in a standard plank position',
+        'Elbows directly under shoulders',
+        'Hands planted on floor',
+        'Feet and legs close together',
+        'Engage core to maintain straight body alignment',
+        'Rock body back and forth using elbows and shoulders',
+        'Move only as far as ankle flexibility allows'
+      ],
+      korean: [
+        '표준 플랭크 자세로 시작',
+        '팔꿈치를 어깨 바로 아래에',
+        '손을 바닥에 고정',
+        '발과 다리를 가깝게 모으기',
+        '직선 몸 정렬을 유지하기 위해 코어에 힘주기',
+        '팔꿈치와 어깨를 사용하여 몸을 앞뒤로 흔들기',
+        '발목 유연성이 허용하는 범위까지만 움직이기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '30-60초',
+      beginner: '20-30초',
+      intermediate: '30-45초',
+      advanced: '45-90초'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/body-saw-plank.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/body-saw-plank.gif'},
+    tags: ['코어', '맨몸', '고립운동', '중급자', '플랭크'],
+    tips: {
+      english: [
+        'Move at a pace that maintains proper form',
+        'Synchronize rocking motion with breathing',
+        'Practice in front of a mirror to check back alignment',
+        'Keep movements controlled'
+      ],
+      korean: [
+        '적절한 폼을 유지하는 속도로 움직이기',
+        '흔들기 동작을 호흡과 동기화',
+        '등 정렬 확인을 위해 거울 앞에서 연습',
+        '제어된 움직임 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Holding plank for too long with poor form',
+        'Moving rocking motion too quickly',
+        'Arching or hunching back',
+        'Not engaging core muscles properly'
+      ],
+      korean: [
+        '잘못된 폼으로 플랭크를 너무 오래 유지',
+        '흔들기 동작을 너무 빠르게 움직이기',
+        '등을 아치하거나 구부리기',
+        '코어 근육을 제대로 활용하지 않기'
+      ]
+    },
+    alternatives: ['standard-plank', 'mountain-climbers', 'plank-to-push-up', 'bear-crawl']
+  },
+
+  {
+    id: 'cable-pushdown',
+    name: {
+      english: 'Cable Pushdown',
+      korean: '케이블 푸시다운',
+      romanization: 'keibeol pusidaun'
+    },
+    description: {
+      english: 'A single-joint isolation exercise targeting the triceps muscles, performed using a cable machine',
+      korean: '케이블 머신을 사용하여 수행하는 상완삼두근을 목표로 하는 단일 관절 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['상완삼두근 (장두, 외측두, 내측두)'],
+      secondary: ['어깨', '코어', '등 근육'],
+      stabilizers: ['전완근', '그립 근육', '어깨 안정근']
+    },
+    equipment: ['케이블 머신', '핸들 어태치먼트 (로프, 스트레이트 바, EZ 바, 또는 V-바)'],
+    category: 'isolation',
+    bodyParts: ['팔'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set pulley to highest placement',
+        'Stand shoulder-width apart, feet slightly apart from machine',
+        'Grip handle with neutral grip',
+        'Position upper arms perpendicular to floor',
+        'Forearms at approximately 105° angle',
+        'Push handle down until elbows are almost straight',
+        'Maintain elbow position throughout movement',
+        'Return to starting position in a controlled manner'
+      ],
+      korean: [
+        '풀리를 가장 높은 위치에 설정',
+        '어깨너비로 서고 발을 머신에서 약간 떨어뜨리기',
+        '중립 그립으로 핸들 잡기',
+        '상완을 바닥과 수직으로 위치',
+        '전완을 약 105° 각도로',
+        '팔꿈치가 거의 곧을 때까지 핸들을 아래로 밀기',
+        '운동 전반에 걸쳐 팔꿈치 위치 유지',
+        '제어된 방식으로 시작 위치로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-15회',
+      beginner: '8-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-pushdown.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pushdown.gif'},
+    tags: ['팔', '케이블', '고립운동', '초급자', '상완삼두근'],
+    tips: {
+      english: [
+        'Keep wrists straight and aligned with forearms',
+        'Maintain neutral spine',
+        'Keep elbows tucked',
+        'Use moderate weight progression'
+      ],
+      korean: [
+        '손목을 곧게 유지하고 전완과 정렬',
+        '중립 척추 유지',
+        '팔꿈치를 모아서 유지',
+        '적당한 무게 진행 사용'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Bending wrists',
+        'Incorrect posture',
+        'Elbow instability',
+        'Overexertion',
+        'Using rowing motion instead of pure elbow extension'
+      ],
+      korean: [
+        '손목 굽히기',
+        '잘못된 자세',
+        '팔꿈치 불안정',
+        '과도한 노력',
+        '순수한 팔꿈치 신전 대신 로잉 동작 사용'
+      ]
+    },
+    alternatives: ['overhead-tricep-extension', 'tricep-dips', 'close-grip-push-ups', 'diamond-push-ups']
+  },
+
+  {
+    id: 'barbell-row',
+    name: {
+      english: 'Barbell Row',
+      korean: '바벨 로우',
+      romanization: 'babeol lou'
+    },
+    description: {
+      english: 'The barbell row is a free weight compound resistance exercise with a closed kinetic chain type movement and a particular focus on the muscles of the back and biceps',
+      korean: '바벨 로우는 닫힌 운동사슬 형태의 움직임을 가진 자유 중량 복합 저항 운동으로 등과 이두근에 특별히 집중함'
+    },
+    targetMuscles: {
+      primary: ['광배근', '승모근', '능형근'],
+      secondary: ['상완이두근', '상완요골근', '삼각근'],
+      stabilizers: ['복근', '척추기립근', '햄스트링']
+    },
+    equipment: ['바벨', '원판', '선택적: 범퍼 플레이트'],
+    category: 'compound',
+    bodyParts: ['등', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Load barbell with moderate weight',
+        'Bend at hips and knees, hands shoulder-width apart',
+        'Flex core and maintain neutral lower back',
+        'Lift barbell to knee height',
+        'Draw elbows behind back, pulling barbell to diaphragm',
+        'Contract shoulder blades',
+        'Slowly lower barbell back to starting position'
+      ],
+      korean: [
+        '적당한 무게로 바벨 로드',
+        '엉덩이와 무릎에서 굽히고 손을 어깨너비로',
+        '코어에 힘주고 중립 하부 허리 유지',
+        '바벨을 무릎 높이까지 들어올리기',
+        '팔꿈치를 등 뒤로 당기며 바벨을 횡격막 쪽으로 당기기',
+        '어깨뼈 수축',
+        '천천히 바벨을 시작 위치로 다시 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '6-8회',
+      intermediate: '8-10회',
+      advanced: '10-12회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/barbell-bent-over-row.gif'
+    },
+    tags: ['등', '바벨', '복합운동', '중급자', '자유 중량'],
+    tips: {
+      english: [
+        'Maintain angled torso',
+        'Control movement slowly',
+        'Focus on scapular retraction',
+        'Keep core tight throughout'
+      ],
+      korean: [
+        '각진 상체 유지',
+        '천천히 제어된 움직임',
+        '견갑골 수축에 집중',
+        '전반에 걸쳐 코어를 단단히 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Dropping chest',
+        'Rounding back',
+        'Jerking the barbell',
+        'Using momentum'
+      ],
+      korean: [
+        '가슴 떨어뜨리기',
+        '등 둥글게 하기',
+        '바벨을 급작스럽게 당기기',
+        '추진력 사용'
+      ]
+    },
+    alternatives: ['dumbbell-row', 'cable-row', 'pendlay-row', 'inverted-row']
+  },
+
+  {
+    id: 'cobra-push-up',
+    name: {
+      english: 'Cobra Push-Up',
+      korean: '코브라 푸시업',
+      romanization: 'kobeula pusieopeu'
+    },
+    description: {
+      english: 'A challenging bodyweight exercise that combines stretching and strengthening, targeting multiple muscle groups with a focus on spinal extension and flexibility',
+      korean: '스트레칭과 강화를 결합한 도전적인 자중 운동으로 척추 신전과 유연성에 중점을 두어 여러 근육군을 목표로 함'
+    },
+    targetMuscles: {
+      primary: ['상완삼두근', '하부 등근육 (척추 신근)', '둔근', '코어'],
+      secondary: ['흉근', '대퇴사두근', '복근', '발목 배굴근', '고관절 굴근'],
+      stabilizers: ['어깨 안정근', '척추기립근']
+    },
+    equipment: ['맨몸'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔', '코어', '등'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Lie prone on the ground with torso and thighs flat',
+        'Place palms on the ground beneath shoulders',
+        'Push torso upwards while keeping hips close to the ground',
+        'Raise head and shoulders, push chest out',
+        'Extend elbows fully',
+        'Pause at the top for 5 seconds',
+        'Lower back to starting position',
+        'Repeat for desired number of repetitions'
+      ],
+      korean: [
+        '몸통과 허벅지를 평평하게 하고 엎드려 누우기',
+        '어깨 아래 바닥에 손바닥 놓기',
+        '엉덩이를 바닥에 가깝게 유지하며 상체를 위로 밀기',
+        '머리와 어깨를 들고 가슴을 내밀기',
+        '팔꿈치를 완전히 펴기',
+        '정점에서 5초간 멈추기',
+        '시작 위치로 다시 내리기',
+        '원하는 횟수만큼 반복'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '5-8회',
+      intermediate: '8-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cobra-push-up.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cobra-push-up.gif'},
+    tags: ['가슴', '맨몸', '복합운동', '중급자', '유연성', '척추'],
+    tips: {
+      english: [
+        'Keep hips close to ground',
+        'Focus on spinal extension',
+        'Control the movement',
+        'Hold position for 5 seconds'
+      ],
+      korean: [
+        '엉덩이를 바닥에 가깝게 유지',
+        '척추 신전에 집중',
+        '움직임 제어',
+        '자세를 5초간 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Incorrect hand placement',
+        'Lifting hips off the ground',
+        'Locking elbows',
+        'Incorrect leg width',
+        'Overextending neck'
+      ],
+      korean: [
+        '잘못된 손 위치',
+        '엉덩이를 바닥에서 들어올리기',
+        '팔꿈치 잠그기',
+        '잘못된 다리 너비',
+        '목 과신전'
+      ]
+    },
+    alternatives: ['upward-dog', 'seal-stretch', 'back-extension', 'superman']
+  },
+
+  {
+    id: 'shrimp-squat',
+    name: {
+      english: 'Shrimp Squat',
+      korean: '쉬림프 스쿼트',
+      romanization: 'swilimpeu seukwoteu'
+    },
+    description: {
+      english: 'A challenging single-leg bodyweight squat that requires significant balance, strength, and mobility, intensely working the leg muscles while improving stability',
+      korean: '상당한 균형, 힘, 가동성이 필요한 도전적인 단일 다리 자중 스쿼트로 안정성을 향상시키면서 다리 근육을 집중적으로 운동함'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근', '햄스트링', '종아리'],
+      secondary: ['복근', '등근육', '고관절 외전근', '고관절 내전근'],
+      stabilizers: ['코어', '발목 안정근', '어깨 안정근']
+    },
+    equipment: ['요가 매트 (무릎 보호용 권장)', '선택적: 서스펜션 트레이너 또는 평행봉'],
+    category: 'compound',
+    bodyParts: ['다리', '코어'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Stand with feet together, knees slightly bent',
+        'Shift weight to one foot',
+        'Flex opposite leg, grabbing top of foot with both hands',
+        'Keep back straight, core tight, shoulders retracted',
+        'Slowly lower body by bending supporting legs hip, knee, and ankle',
+        'Lower until suspended legs knee touches mat behind heel',
+        'Push back up to starting position',
+        'Repeat, then switch legs'
+      ],
+      korean: [
+        '발을 모으고 서서 무릎을 약간 굽히기',
+        '한 발로 무게 이동',
+        '반대 다리를 굽혀 양손으로 발등 잡기',
+        '등을 곧게 유지하고 코어에 힘주며 어깨를 뒤로 당기기',
+        '지지하는 다리의 엉덩이, 무릎, 발목을 굽혀 천천히 몸을 낮추기',
+        '매달린 다리의 무릎이 발꿈치 뒤 매트에 닿을 때까지 내리기',
+        '시작 위치로 다시 밀어올리기',
+        '반복 후 다리 교체'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2세트 (보조 사용)',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '3-8회 (각 다리)',
+      beginner: '3-5회 (각 다리)',
+      intermediate: '5-8회 (각 다리)',
+      advanced: '8-12회 (각 다리)'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/shrimp-squat.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/shrimp-squat.gif'},
+    tags: ['다리', '맨몸', '복합운동', '고급자', '단측운동', '균형'],
+    tips: {
+      english: [
+        'Start with easier variations',
+        'Use knee pads/cushioned mat',
+        'Stop if experiencing pain',
+        'Progress gradually through stages'
+      ],
+      korean: [
+        '쉬운 변형으로 시작',
+        '무릎 패드/쿠션 매트 사용',
+        '통증 시 중단',
+        '단계적으로 점진적 진행'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Rushing the movement',
+        'Poor balance control',
+        'Insufficient mobility',
+        'Not using proper progression'
+      ],
+      korean: [
+        '움직임을 서두르기',
+        '잘못된 균형 제어',
+        '불충분한 가동성',
+        '적절한 진행 단계 사용하지 않음'
+      ]
+    },
+    alternatives: ['pistol-squat', 'single-leg-squat', 'bulgarian-split-squat', 'assisted-pistol-squat']
+  },
+
+  {
+    id: 'frog-squat',
+    name: {
+      english: 'Frog Squat',
+      korean: '프로그 스쿼트',
+      romanization: 'peulogeu seukwoteu'
+    },
+    description: {
+      english: 'A functional bodyweight squat variation that helps improve squat depth, knee and ankle mobility, and lower body strength with reduced lower back injury risk',
+      korean: '스쿼트 깊이, 무릎과 발목 가동성, 하체 근력을 향상시키고 하부 허리 부상 위험을 줄이는 기능적 자중 스쿼트 변형'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근'],
+      secondary: ['햄스트링', '종아리', '고관절 내전근', '고관절 굴근'],
+      stabilizers: ['복근', '등근육', '코어']
+    },
+    equipment: ['맨몸'],
+    category: 'compound',
+    bodyParts: ['다리', '둔부'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Stand with feet wider than shoulder-width apart',
+        'Rotate feet outward 10-30 degrees',
+        'Slowly lower into a full squat position',
+        'Extend arms forward, bringing elbows inside knees',
+        'Bring hands together in a praying pose',
+        'Push through heels, raise hips until body is parallel to floor',
+        'Maintain slight knee bend throughout movement',
+        'Return to starting position'
+      ],
+      korean: [
+        '발을 어깨너비보다 넓게 벌리고 서기',
+        '발을 10-30도 바깥쪽으로 회전',
+        '천천히 완전한 스쿼트 자세로 내려가기',
+        '팔을 앞으로 펴고 팔꿈치를 무릎 안쪽에',
+        '기도하는 자세로 손을 모으기',
+        '발꿈치로 밀어 몸이 바닥과 평행할 때까지 엉덩이 올리기',
+        '운동 전반에 걸쳐 약간의 무릎 굽힘 유지',
+        '시작 위치로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '10-15회',
+      beginner: '8-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/frog-squat.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/frog-squat.gif'},
+    tags: ['다리', '맨몸', '복합운동', '초급자', '가동성', '기능성'],
+    tips: {
+      english: [
+        'Only go down as low as your ankles permit without pain',
+        'Use a mirror to check form',
+        'Progressively train to increase squat depth',
+        'Keep heels on ground'
+      ],
+      korean: [
+        '통증 없이 발목이 허용하는 범위까지만 내려가기',
+        '폼 확인을 위해 거울 사용',
+        '스쿼트 깊이 증가를 위해 점진적 훈련',
+        '발꿈치를 바닥에 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Lifting heels',
+        'Inward buckling of knees',
+        'Arching back',
+        'Fully extending knees at top of movement'
+      ],
+      korean: [
+        '발꿈치 들어올리기',
+        '무릎이 안쪽으로 굽히기',
+        '등 아치하기',
+        '움직임 정점에서 무릎을 완전히 펴기'
+      ]
+    },
+    alternatives: ['goblet-squat', 'sumo-squat', 'deep-squat', 'plie-squat']
+  },
+
+  {
+    id: 'single-arm-cable-lateral-raises',
+    name: {
+      english: 'Single Arm Cable Lateral Raises',
+      korean: '케이블 원암 레터럴 레이즈',
+      romanization: 'keibeul wonam reteorel reijeu'
+    },
+    description: {
+      english: 'An isolation exercise targeting the medial deltoid muscles, performed using a cable machine to provide constant tension throughout the movement',
+      korean: '중간 삼각근을 목표로 하는 고립 운동으로 케이블 머신을 사용하여 운동 전반에 걸쳐 지속적인 장력을 제공함'
+    },
+    targetMuscles: {
+      primary: ['중간 삼각근'],
+      secondary: ['전면 삼각근'],
+      stabilizers: ['코어', '어깨 안정근']
+    },
+    equipment: ['케이블 머신', 'D-핸들 또는 손목 랩 어태치먼트'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Adjust pulley to lowest setting',
+        'Attach single-grip handle',
+        'Stand sideways to cable machine',
+        'Grip handle at front of hip/quad',
+        'Raise arm straight out to side',
+        'Lift until arm is just shy of shoulder height',
+        'Slowly lower back to starting position'
+      ],
+      korean: [
+        '풀리를 가장 낮은 설정으로 조정',
+        '단일 그립 핸들 부착',
+        '케이블 머신 옆으로 서기',
+        '엉덩이/대퇴부 앞에서 핸들 잡기',
+        '팔을 옆으로 곧게 들어올리기',
+        '팔이 어깨 높이에 거의 닿을 때까지 들기',
+        '천천히 시작 위치로 다시 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '10-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/cable-one-arm-lateral-raise.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-cable-lateral-raises.gif'},
+    tags: ['어깨', '케이블', '고립운동', '초급자', '삼각근'],
+    tips: {
+      english: [
+        'Perform with slow, controlled movement',
+        'Keep elbow slightly bent',
+        'Maintain upright torso',
+        'Face forward throughout exercise',
+        'Use mirror to check form'
+      ],
+      korean: [
+        '천천히 제어된 움직임으로 수행',
+        '팔꿈치를 약간 굽힌 상태 유지',
+        '똑바른 상체 유지',
+        '운동 전반에 걸쳐 앞을 향하기',
+        '폼 확인을 위해 거울 사용'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Insufficient range of motion',
+        'Raising arm too high',
+        'Jutting head forward',
+        'Fully locking out elbows',
+        'Moving too quickly',
+        'Bending torso'
+      ],
+      korean: [
+        '불충분한 가동 범위',
+        '팔을 너무 높이 들기',
+        '머리를 앞으로 내밀기',
+        '팔꿈치를 완전히 잠그기',
+        '너무 빠르게 움직이기',
+        '상체 굽히기'
+      ]
+    },
+    alternatives: ['dumbbell-lateral-raises', 'cable-lateral-raises', 'machine-lateral-raises', 'resistance-band-lateral-raises']
+  },
+
+  {
+    id: 'prone-y-raises',
+    name: {
+      english: 'Prone Y Raises',
+      korean: '프론 Y 레이즈',
+      romanization: 'peulon Y reijeu'
+    },
+    description: {
+      english: 'A low-impact exercise targeting upper back muscles, performed by lying face down and raising arms in a "Y" shape',
+      korean: '엎드려 누워 팔을 "Y" 모양으로 들어올려 상부 등근육을 목표로 하는 저충격 운동'
+    },
+    targetMuscles: {
+      primary: ['상부 승모근', '하부 승모근', '후면 삼각근'],
+      secondary: ['견갑거근', '전거근', '중간 삼각근', '회전근개', '대원근', '능형근 대근', '극상근'],
+      stabilizers: ['코어', '척추기립근']
+    },
+    equipment: ['맨몸', '선택적: 가벼운 덤벨'],
+    category: 'isolation',
+    bodyParts: ['어깨', '등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Lie flat on stomach with legs straightened',
+        'Extend arms out at 45-degree angles, forming a "Y" shape',
+        'Pull shoulder blades together',
+        'Raise arms off the floor while maintaining "Y" position',
+        'Slowly lower arms back to starting position'
+      ],
+      korean: [
+        '다리를 펴고 배를 대고 평평하게 누우기',
+        '팔을 45도 각도로 펴서 "Y" 모양 만들기',
+        '어깨뼈를 함께 당기기',
+        '"Y" 자세를 유지하며 팔을 바닥에서 들어올리기',
+        '천천히 팔을 시작 위치로 다시 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '8-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/prone-y-raise-movement.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/prone-y-raises.gif'},
+    tags: ['어깨', '등', '맨몸', '고립운동', '초급자', '자세 교정'],
+    tips: {
+      english: [
+        'Perform each repetition over 2-3 seconds',
+        'Imagine pinching a small ball behind the back to retract shoulder blades',
+        'Keep lower back and pelvis in neutral position',
+        'Focus on quality over quantity'
+      ],
+      korean: [
+        '각 반복을 2-3초에 걸쳐 수행',
+        '어깨뼈 수축을 위해 등 뒤에서 작은 공을 집는다고 상상',
+        '하부 허리와 골반을 중립 위치에 유지',
+        '양보다 질에 집중'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Insufficient range of motion',
+        'Performing exercise too quickly',
+        'Arching lower back',
+        'Failing to retract shoulder blades'
+      ],
+      korean: [
+        '불충분한 가동 범위',
+        '운동을 너무 빠르게 수행',
+        '하부 허리 아치하기',
+        '어깨뼈 수축 실패'
+      ]
+    },
+    alternatives: ['reverse-fly', 'face-pulls', 'band-pull-aparts', 'rear-delt-fly']
+  },
+
+  {
+    id: 'band-pull-aparts',
+    name: {
+      english: 'Resistance Band Pull Aparts',
+      korean: '저항 밴드 풀 어파트',
+      romanization: 'jeohang baendeu pul apateu'
+    },
+    description: {
+      english: 'A compound exercise targeting shoulder and upper back muscles using a resistance band, focusing on arm abduction, scapular retraction, and external shoulder rotation',
+      korean: '저항 밴드를 사용하여 어깨와 상부 등근육을 목표로 하는 복합 운동으로 팔 외전, 견갑골 수축, 외부 어깨 회전에 집중함'
+    },
+    targetMuscles: {
+      primary: ['후면 삼각근', '중간 승모근', '능형근', '소원근 및 대원근', '극하근'],
+      secondary: ['흉근', '전면 및 측면 삼각근', '팔꿈치 굴근'],
+      stabilizers: ['코어', '어깨 안정근']
+    },
+    equipment: ['저항 밴드'],
+    category: 'compound',
+    bodyParts: ['어깨', '등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Hold resistance band at chest height, shoulder-width apart',
+        'Grip can be pronated or neutral',
+        'Chest up, torso upright',
+        'Pull band apart by stretching arms to sides',
+        'Pull until band touches chest and arms are parallel to torso',
+        'Retract shoulder blades, pinching them together',
+        'Slowly return to starting position'
+      ],
+      korean: [
+        '가슴 높이에서 어깨너비로 저항 밴드 잡기',
+        '회전 또는 중립 그립 가능',
+        '가슴을 내밀고 상체를 똑바로',
+        '팔을 옆으로 펴며 밴드를 당겨 떨어뜨리기',
+        '밴드가 가슴에 닿고 팔이 몸통과 평행할 때까지 당기기',
+        '어깨뼈를 수축시켜 함께 조이기',
+        '천천히 시작 위치로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '2-3세트',
+      beginner: '2세트',
+      intermediate: '2-3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '10-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/band-pull-apart.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/band-pull-aparts.gif'},
+    tags: ['어깨', '등', '저항 밴드', '복합운동', '초급자', '자세 교정'],
+    tips: {
+      english: [
+        'Maintain slight elbow flexion',
+        'Avoid internally rotating shoulders',
+        'Do not hunch shoulders',
+        'Focus on time under tension'
+      ],
+      korean: [
+        '약간의 팔꿈치 굽힘 유지',
+        '어깨 내회전 피하기',
+        '어깨를 움츠리지 않기',
+        '긴장 시간에 집중'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Fully extending elbows',
+        'Internally rotating shoulders',
+        'Hunching/elevating scapula',
+        'Using momentum'
+      ],
+      korean: [
+        '팔꿈치를 완전히 펴기',
+        '어깨를 내회전시키기',
+        '견갑골 움츠리기/들어올리기',
+        '추진력 사용'
+      ]
+    },
+    alternatives: ['reverse-fly', 'face-pulls', 'cable-rear-delt-row', 'bent-over-reverse-fly']
+  },
+
+  {
+    id: 'nordic-curl',
+    name: {
+      english: 'Nordic Curl',
+      korean: '노르딕 컬',
+      romanization: 'noleu dik keol'
+    },
+    description: {
+      english: 'Nordic curls are a traditionally bodyweight isolation exercise primarily targeting the hamstrings through eccentric contraction',
+      korean: '노르딕 컬은 편심 수축을 통해 주로 햄스트링을 목표로 하는 전통적인 자중 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['햄스트링 (반건양근, 대퇴이두근 단두)'],
+      secondary: ['코어', '둔근', '척추 신근'],
+      stabilizers: ['발목 안정근', '무릎 안정근']
+    },
+    equipment: ['파트너/발목 고정', '선택적: 무릎 패드/베개', '선택적: 저항 밴드'],
+    category: 'isolation',
+    bodyParts: ['다리'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Kneel with feet/calves secured',
+        'Form a vertical line from knees to head',
+        'Slowly rotate torso forward at knees',
+        'Contract hamstrings to control descent',
+        'Stop before touching ground',
+        'Either use hands to push back up or use hamstring strength to pull back up'
+      ],
+      korean: [
+        '발/종아리를 고정하고 무릎 꿇기',
+        '무릎에서 머리까지 수직선 형성',
+        '무릎에서 상체를 천천히 앞으로 회전',
+        '하강을 제어하기 위해 햄스트링 수축',
+        '바닥에 닿기 전에 멈추기',
+        '손으로 밀어올리거나 햄스트링 힘으로 당겨올리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2세트 (보조 사용)',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '5-8회',
+      beginner: '3-5회',
+      intermediate: '5-8회',
+      advanced: '8-12회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/nordic-hamstring-curl-movement.gif'
+    },
+    tags: ['다리', '맨몸', '고립운동', '고급자', '햄스트링', '편심운동'],
+    tips: {
+      english: [
+        'Maintain straight body alignment',
+        'Control eccentric (lowering) phase',
+        'Focus on hamstring contraction',
+        'Progressively increase range of motion'
+      ],
+      korean: [
+        '직선 몸 정렬 유지',
+        '편심(낮추는) 단계 제어',
+        '햄스트링 수축에 집중',
+        '점진적으로 가동 범위 증가'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Rapid eccentric phase',
+        'Failing to contract hamstrings',
+        'Insufficient range of motion',
+        'Bending at lower back/hips',
+        'Not progressively challenging exercise'
+      ],
+      korean: [
+        '빠른 편심 단계',
+        '햄스트링 수축 실패',
+        '불충분한 가동 범위',
+        '하부 허리/엉덩이에서 굽히기',
+        '점진적 도전 없음'
+      ]
+    },
+    alternatives: ['hamstring-curls', 'good-mornings', 'romanian-deadlift', 'glute-ham-raise']
+  },
+
+  {
+    id: 'banded-hip-thrust',
+    name: {
+      english: 'Banded Hip Thrust',
+      korean: '밴드 힙 쓰러스트',
+      romanization: 'baendeu hip sseuleoseteu'
+    },
+    description: {
+      english: 'A glute-focused compound movement involving hip extension while in a semi-lying position, primarily targeting the gluteal muscles',
+      korean: '반누운 자세에서 고관절 신전을 포함하는 둔근 중심의 복합 운동으로 주로 둔근을 목표로 함'
+    },
+    targetMuscles: {
+      primary: ['대둔근'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어', '중둔근', '소둔근']
+    },
+    equipment: ['저항 밴드', '벤치 또는 높은 표면'],
+    category: 'compound',
+    bodyParts: ['둔부', '다리'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Place one end of resistance band beneath heels',
+        'Lie with upper back on a bench',
+        'Bend knees, keeping hips flexed',
+        'Loop band around hip crease',
+        'Contract core and glutes',
+        'Push hips upward until parallel to stomach',
+        'Hold position briefly',
+        'Slowly lower hips back down'
+      ],
+      korean: [
+        '저항 밴드의 한쪽 끝을 발꿈치 아래에 두기',
+        '상부 등을 벤치에 대고 누우기',
+        '무릎을 굽히고 엉덩이를 굽힌 상태 유지',
+        '엉덩이 주름 주위에 밴드 루프',
+        '코어와 둔근에 힘주기',
+        '배와 평행할 때까지 엉덩이를 위로 밀기',
+        '자세를 잠시 유지',
+        '천천히 엉덩이를 다시 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-20회',
+      beginner: '8-12회',
+      intermediate: '12-16회',
+      advanced: '16-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/resistance-band-hip-thrust.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/banded-hip-thrust.gif'},
+    tags: ['둔부', '저항 밴드', '복합운동', '초급자', '고볼륨'],
+    tips: {
+      english: [
+        'Maintain full range of motion',
+        'Perform at a controlled tempo',
+        'Engage core throughout movement',
+        'Avoid driving through heels'
+      ],
+      korean: [
+        '전체 가동 범위 유지',
+        '제어된 속도로 수행',
+        '운동 전반에 걸쳐 코어 활용',
+        '발꿈치로 밀어내기 피하기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Incomplete range of motion',
+        'Excessively fast tempo',
+        'Anterior pelvic tilt',
+        'Arching lower back',
+        'Hyperextending hips'
+      ],
+      korean: [
+        '불완전한 가동 범위',
+        '과도하게 빠른 속도',
+        '전방 골반 기울임',
+        '하부 허리 아치',
+        '엉덩이 과신전'
+      ]
+    },
+    alternatives: ['bodyweight-hip-thrust', 'barbell-hip-thrust', 'single-leg-hip-thrust', 'glute-bridge']
+  },
+
+  {
+    id: 'shoulder-push-up',
+    name: {
+      english: 'Shoulder Push-Up',
+      korean: '숄더 푸시업',
+      romanization: 'syoldeop pusieopeu'
+    },
+    description: {
+      english: 'Shoulder push-ups are essentially a conventional push-up performed with the hips raised higher than the torso, forming a triangular shape with the entire body',
+      korean: '숄더 푸시업은 본질적으로 엉덩이를 상체보다 높게 올려 전신으로 삼각형 모양을 만들며 수행하는 기존 푸시업'
+    },
+    targetMuscles: {
+      primary: ['전면 삼각근', '상완삼두근', '상부 흉근'],
+      secondary: ['광배근', '후면/중간 삼각근', '복근', '복사근', '척추기립근'],
+      stabilizers: ['코어', '어깨 안정근']
+    },
+    equipment: ['맨몸'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔', '가슴'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Start in standard push-up stance',
+        'Hands slightly wider than shoulder-width',
+        'Hinge at hips and raise them, creating a triangle shape',
+        'Lower head toward ground without touching',
+        'Push back up to starting pike position'
+      ],
+      korean: [
+        '표준 푸시업 자세로 시작',
+        '손을 어깨너비보다 약간 넓게',
+        '엉덩이에서 힌지하여 올리고 삼각형 모양 만들기',
+        '머리를 바닥 쪽으로 닿지 않게 내리기',
+        '시작 파이크 위치로 다시 밀어올리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '5-8회',
+      intermediate: '8-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/shoulder-push-up.gif'
+    },
+    tags: ['어깨', '맨몸', '복합운동', '중급자', '핸드스탠드 준비'],
+    tips: {
+      english: [
+        'Slow down eccentric (lowering) portion',
+        'Maintain flat, neutral lower back',
+        'Focus on time under tension',
+        'Breathe consistently'
+      ],
+      korean: [
+        '편심(낮추는) 부분을 천천히',
+        '평평하고 중립적인 하부 허리 유지',
+        '긴장 시간에 집중',
+        '일관된 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Descending too rapidly',
+        'Hands placed too wide',
+        'Rounding lower back',
+        'Pressing head into floor',
+        'Improper breathing technique'
+      ],
+      korean: [
+        '너무 빠르게 내려가기',
+        '손을 너무 넓게 놓기',
+        '하부 허리 둥글게 하기',
+        '머리를 바닥에 누르기',
+        '부적절한 호흡 기술'
+      ]
+    },
+    alternatives: ['handstand-push-ups', 'pike-push-ups', 'regular-push-ups', 'overhead-press']
+  },
+
+  {
+    id: 'dumbbell-hack-squat',
+    name: {
+      english: 'Dumbbell Hack Squat',
+      korean: '덤벨 핵 스쿼트',
+      romanization: 'deombeol haek seukwoteu'
+    },
+    description: {
+      english: 'A lower body compound exercise that emphasizes quadriceps development, performed with dumbbells and heel elevation',
+      korean: '대퇴사두근 발달을 강조하는 하체 복합 운동으로 덤벨과 발꿈치 높임을 사용하여 수행'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근'],
+      secondary: ['햄스트링', '둔근'],
+      stabilizers: ['척추기립근', '복근', '종아리', '복사근', '전완근']
+    },
+    equipment: ['덤벨', '발꿈치 높임 플랫폼/물체 (1-2인치 높이)'],
+    category: 'compound',
+    bodyParts: ['다리'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Place heel elevation object on ground',
+        'Hold dumbbells at sides or in goblet grip',
+        'Stand with feet slightly elevated, toes pointing outward',
+        'Brace core, keep spine neutral',
+        'Push pelvis back and bend knees',
+        'Descend until hamstrings nearly touch calves',
+        'Drive through heels to return to standing position'
+      ],
+      korean: [
+        '발꿈치 높임 물체를 바닥에 놓기',
+        '덤벨을 옆에 들거나 고블릿 그립으로',
+        '발을 약간 높이고 서서 발가락을 바깥쪽으로',
+        '코어에 힘주고 척추를 중립으로 유지',
+        '골반을 뒤로 밀고 무릎 굽히기',
+        '햄스트링이 종아리에 거의 닿을 때까지 내려가기',
+        '발꿈치로 밀어 서 있는 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '8-10회',
+      intermediate: '10-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/dumbbell-hack-squat.gif'
+    },
+    tags: ['다리', '덤벨', '복합운동', '중급자', '대퇴사두근'],
+    tips: {
+      english: [
+        'Keep torso vertical',
+        'Distribute weight through heels',
+        'Maintain proper knee tracking',
+        'Achieve full range of motion'
+      ],
+      korean: [
+        '상체를 수직으로 유지',
+        '발꿈치를 통해 무게 분배',
+        '적절한 무릎 추적 유지',
+        '전체 가동 범위 달성'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Shifting weight too far forward',
+        'Excessive knee tracking',
+        'Knees caving inwards',
+        'Curving upper back',
+        'Insufficient range of motion'
+      ],
+      korean: [
+        '무게를 너무 앞으로 이동',
+        '과도한 무릎 추적',
+        '무릎이 안쪽으로 굽히기',
+        '상부 등 굽히기',
+        '불충분한 가동 범위'
+      ]
+    },
+    alternatives: ['goblet-squat', 'front-squat', 'hack-squat-machine', 'bulgarian-split-squat']
+  },
+
+  {
+    id: 'chest-press-machine',
+    name: {
+      english: 'Chest Press Machine',
+      korean: '체스트 프레스 머신',
+      romanization: 'cheseuteu peuleseu meosin'
+    },
+    description: {
+      english: 'The machine chest press is a compound pushing exercise performed so as to target the triceps, anterior deltoids and the pectoral muscles in a safe and effective manner',
+      korean: '머신 체스트 프레스는 상완삼두근, 전면 삼각근, 흉근을 안전하고 효과적인 방식으로 목표로 수행하는 복합 밀기 운동'
+    },
+    targetMuscles: {
+      primary: ['흉근', '상완삼두근', '전면 삼각근'],
+      secondary: ['중간 및 후면 삼각근'],
+      stabilizers: ['코어', '어깨 안정근']
+    },
+    equipment: ['체스트 프레스 머신'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔', '어깨'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Adjust machine so handles align with middle of chest',
+        'Sit with feet touching ground',
+        'Place hands slightly wider than shoulder-width',
+        'Retract shoulder blades against bench',
+        'Push handles away from torso until arms are fully extended',
+        'Slowly return handles to starting position'
+      ],
+      korean: [
+        '핸들이 가슴 중앙과 정렬되도록 머신 조정',
+        '발이 바닥에 닿게 앉기',
+        '손을 어깨너비보다 약간 넓게 놓기',
+        '벤치에 대해 어깨뼈 수축',
+        '팔이 완전히 펴질 때까지 핸들을 몸통에서 밀기',
+        '천천히 핸들을 시작 위치로 돌리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '6-18회',
+      beginner: '8-12회',
+      intermediate: '10-15회',
+      advanced: '12-18회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/chest-press-machine.gif'
+    },
+    tags: ['가슴', '머신', '복합운동', '초급자', '안전'],
+    tips: {
+      english: [
+        'Keep upper back against bench',
+        'Maintain full range of motion',
+        'Retract scapula to prevent injury',
+        'Use controlled movements'
+      ],
+      korean: [
+        '상부 등을 벤치에 대고 유지',
+        '전체 가동 범위 유지',
+        '부상 방지를 위해 견갑골 수축',
+        '제어된 움직임 사용'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Incorrect machine adjustment',
+        'Poor range of motion',
+        'Winged scapula',
+        'Leaning torso forward'
+      ],
+      korean: [
+        '잘못된 머신 조정',
+        '잘못된 가동 범위',
+        '날개 견갑골',
+        '상체를 앞으로 기울이기'
+      ]
+    },
+    alternatives: ['bench-press', 'dumbbell-press', 'push-ups', 'incline-press']
+  },
+
+  {
+    id: 'underhand-tricep-pushdown',
+    name: {
+      english: 'Underhand Tricep Pushdown',
+      korean: '언더핸드 삼두근 푸시다운',
+      romanization: 'eondeohaendeu samdugeun pusidaun'
+    },
+    description: {
+      english: 'A cable machine isolation exercise targeting the triceps, performed with a supinated (underhand) grip to emphasize the medial head of the triceps',
+      korean: '상완삼두근의 내측두를 강조하기 위해 회외(언더핸드) 그립으로 수행하는 상완삼두근을 목표로 하는 케이블 머신 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['상완삼두근 (내측두 및 외측두)'],
+      secondary: [],
+      stabilizers: ['전완근', '어깨 안정근', '코어']
+    },
+    equipment: ['케이블 머신', '케이블 바 어태치먼트 또는 핸들'],
+    category: 'isolation',
+    bodyParts: ['팔'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set pulley slightly overhead',
+        'Grip bar with underhand grip, hands shoulder-width apart',
+        'Lean torso forward 30-40 degrees',
+        'Keep elbows pinned to sides',
+        'Push bar downward by extending elbows',
+        'Slowly return to starting position, maintaining elbow position'
+      ],
+      korean: [
+        '풀리를 약간 머리 위에 설정',
+        '언더핸드 그립으로 바를 잡고 손을 어깨너비로',
+        '상체를 30-40도 앞으로 기울이기',
+        '팔꿈치를 옆에 고정',
+        '팔꿈치를 펴서 바를 아래로 밀기',
+        '팔꿈치 위치를 유지하며 천천히 시작 위치로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '10-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/cable-reverse-grip-pushdown.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/underhand-tricep-pushdown.gif'},
+    tags: ['팔', '케이블', '고립운동', '초급자', '상완삼두근'],
+    tips: {
+      english: [
+        'Keep biceps relaxed',
+        'Maintain neutral wrist position',
+        'Focus on squeezing triceps',
+        'Keep elbows stationary throughout movement'
+      ],
+      korean: [
+        '이두근을 이완된 상태로 유지',
+        '중립 손목 위치 유지',
+        '삼두근 조이기에 집중',
+        '운동 전반에 걸쳐 팔꿈치를 고정'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Contracting biceps',
+        'Curling/bending wrists',
+        'Moving elbows',
+        'Excessive forward lean',
+        'Flaring elbows'
+      ],
+      korean: [
+        '이두근 수축',
+        '손목 굽히기/구부리기',
+        '팔꿈치 움직이기',
+        '과도한 앞쪽 기울임',
+        '팔꿈치 벌리기'
+      ]
+    },
+    alternatives: ['overhead-tricep-extension', 'tricep-dips', 'regular-tricep-pushdown', 'close-grip-push-ups']
+  },
+
+  {
+    id: 'landmine-squat',
+    name: {
+      english: 'Landmine Squat',
+      korean: '랜드마인 스쿼트',
+      romanization: 'raendeumain seukwoteu'
+    },
+    description: {
+      english: 'A compound lower body exercise primarily featuring hip and knee flexion while in a wide squatting stance performed with a barbell inserted into a landmine apparatus',
+      korean: '랜드마인 장치에 삽입된 바벨로 수행하는 넓은 스쿼트 자세에서 주로 고관절과 무릎 굽힘을 특징으로 하는 복합 하체 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근', '햄스트링'],
+      secondary: ['삼각근', '흉근', '전완근'],
+      stabilizers: ['척추기립근', '복근', '복사근', '코어']
+    },
+    equipment: ['바벨', '랜드마인 장치', '원판'],
+    category: 'compound',
+    bodyParts: ['다리', '코어'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Insert barbell into landmine apparatus',
+        'Load opposite end with moderate weight',
+        'Grip loaded end with both hands at chest height',
+        'Stand with feet shoulder-width apart, toes pointing forward',
+        'Brace core, maintain neutral spine',
+        'Push pelvis back and bend knees simultaneously',
+        'Lower until thighs are parallel to floor',
+        'Push through heels to return to standing position'
+      ],
+      korean: [
+        '바벨을 랜드마인 장치에 삽입',
+        '반대편 끝에 적당한 무게 로드',
+        '가슴 높이에서 양손으로 로드된 끝 잡기',
+        '발을 어깨너비로 벌리고 서고 발가락을 앞쪽으로',
+        '코어에 힘주고 중립 척추 유지',
+        '골반을 뒤로 밀고 동시에 무릎 굽히기',
+        '허벅지가 바닥과 평행할 때까지 내려가기',
+        '발꿈치로 밀어 서 있는 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '8-10회',
+      intermediate: '10-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/landmine-squat.gif'
+    },
+    tags: ['다리', '랜드마인', '복합운동', '중급자', '기능성'],
+    tips: {
+      english: [
+        'Keep stance wide enough for proper depth',
+        'Maintain proper torso positioning',
+        'Focus on functional movement pattern',
+        'Use less mobility than traditional squats'
+      ],
+      korean: [
+        '적절한 깊이를 위해 충분히 넓은 자세 유지',
+        '적절한 상체 위치 유지',
+        '기능적 움직임 패턴에 집중',
+        '전통적인 스쿼트보다 적은 가동성 사용'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Stance too narrow',
+        'Insufficient range of motion',
+        'Leaning into bar',
+        'Curving upper back',
+        'Knees tracking too far over toes'
+      ],
+      korean: [
+        '너무 좁은 자세',
+        '불충분한 가동 범위',
+        '바에 기대기',
+        '상부 등 굽히기',
+        '무릎이 발가락 위로 너무 멀리 추적'
+      ]
+    },
+    alternatives: ['goblet-squat', 'front-squat', 'back-squat', 'sumo-squat']
+  },
+
+  {
+    id: 'deficit-deadlift',
+    name: {
+      english: 'Deficit Deadlift',
+      korean: '데피싯 데드리프트',
+      romanization: 'depissit dedeuripeuteu'
+    },
+    description: {
+      english: 'A variation of the traditional deadlift performed while standing on an elevated platform, which increases the range of motion and challenges the lifter more intensely',
+      korean: '높은 플랫폼에 서서 수행하는 전통적인 데드리프트의 변형으로 가동 범위를 증가시키고 리프터에게 더 강한 도전을 제공함'
+    },
+    targetMuscles: {
+      primary: ['둔근', '햄스트링', '대퇴사두근'],
+      secondary: ['광배근', '승모근', '척추기립근'],
+      stabilizers: ['코어', '고관절 굴근', '척추기립근']
+    },
+    equipment: ['바벨', '높은 플랫폼/원판 (1-3인치 높이)'],
+    category: 'compound',
+    bodyParts: ['다리', '등', '코어'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Stand on an elevated platform with a loaded barbell in front of you',
+        'Lower hips slightly lower than a traditional deadlift',
+        'Grip the bar with a neutral spine',
+        'Brace core and keep chest pushed out',
+        'Drive through heels, pulling bar upward against body',
+        'Straighten knees and pelvis as bar rises',
+        'Stand erect, then lower bar back to starting position'
+      ],
+      korean: [
+        '앞에 로드된 바벨과 함께 높은 플랫폼에 서기',
+        '전통적인 데드리프트보다 엉덩이를 약간 더 낮게',
+        '중립 척추로 바 잡기',
+        '코어에 힘주고 가슴을 내밀기',
+        '발꿈치로 밀며 바를 몸에 대해 위로 당기기',
+        '바가 올라갈 때 무릎과 골반을 펴기',
+        '똑바로 서고 바를 시작 위치로 다시 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트 (가벼운 무게)',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '5-8회',
+      beginner: '5-6회',
+      intermediate: '6-8회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/deficit-deadlift.gif'
+    },
+    tags: ['다리', '등', '바벨', '복합운동', '고급자', '가동범위'],
+    tips: {
+      english: [
+        'Use 60-70% of traditional deadlift 1-rep max',
+        'Start with 1-inch elevation for beginners',
+        'Focus on technique over weight',
+        'Maintain proper spinal curvature'
+      ],
+      korean: [
+        '전통적인 데드리프트 1RM의 60-70% 사용',
+        '초보자는 1인치 높임으로 시작',
+        '무게보다 기술에 집중',
+        '적절한 척추 곡률 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Keeping hips too high',
+        'Using same weight as traditional deadlifts',
+        'Incorrect platform elevation',
+        'Excessive bracing or improper breathing'
+      ],
+      korean: [
+        '엉덩이를 너무 높게 유지',
+        '전통적인 데드리프트와 같은 무게 사용',
+        '잘못된 플랫폼 높이',
+        '과도한 브레이싱 또는 부적절한 호흡'
+      ]
+    },
+    alternatives: ['conventional-deadlift', 'romanian-deadlift', 'sumo-deadlift', 'trap-bar-deadlift']
+  },
+
+  {
+    id: 'upright-row',
+    name: {
+      english: 'Upright Row',
+      korean: '업라이트 로우',
+      romanization: 'eobeuraiteu lou'
+    },
+    description: {
+      english: 'A vertical pulling movement that targets the traps and deltoids through elbow flexion, shoulder abduction and scapular elevation',
+      korean: '팔꿈치 굽힘, 어깨 외전, 견갑골 상승을 통해 승모근과 삼각근을 목표로 하는 수직 당기기 움직임'
+    },
+    targetMuscles: {
+      primary: ['전면 삼각근', '중간 삼각근', '상부 승모근'],
+      secondary: ['후면 삼각근', '상완이두근'],
+      stabilizers: ['코어', '전완근', '그립 근육']
+    },
+    equipment: ['EZ-컬 바 (권장)', '바벨', '덤벨', '케틀벨'],
+    category: 'compound',
+    bodyParts: ['어깨', '등'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Stand with feet shoulder-width apart',
+        'Grip bar with double-overhand grip at front of torso',
+        'Keep torso vertical, knees locked',
+        'Pull bar towards chin, elbows pointing outwards',
+        'Raise until upper arms are above shoulders',
+        'Slowly lower bar back to starting position'
+      ],
+      korean: [
+        '발을 어깨너비로 벌리고 서기',
+        '상체 앞에서 더블 오버핸드 그립으로 바 잡기',
+        '상체를 수직으로 유지하고 무릎 잠그기',
+        '팔꿈치를 바깥쪽으로 향하며 바를 턱 쪽으로 당기기',
+        '상완이 어깨 위에 올 때까지 올리기',
+        '천천히 바를 시작 위치로 다시 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-15회',
+      beginner: '8-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/barbell-upright-row-standing.gif'
+    },
+    tags: ['어깨', '등', '바벨', '복합운동', '중급자', '승모근'],
+    tips: {
+      english: [
+        'Keep elbows pointing outwards',
+        'Maintain neutral spine',
+        'Avoid excessive shoulder internal rotation',
+        'Control the movement throughout'
+      ],
+      korean: [
+        '팔꿈치를 바깥쪽으로 향하게 유지',
+        '중립 척추 유지',
+        '과도한 어깨 내회전 피하기',
+        '전반에 걸쳐 움직임 제어'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Pointing elbows forward',
+        'Hands placed too narrow',
+        'Excessive internal shoulder rotation',
+        'Poor upper back/neck curvature'
+      ],
+      korean: [
+        '팔꿈치를 앞쪽으로 향하게',
+        '손을 너무 좁게 놓기',
+        '과도한 어깨 내회전',
+        '잘못된 상부 등/목 곡률'
+      ]
+    },
+    alternatives: ['lateral-raises', 'face-pulls', 'shrugs', 'high-pulls']
+  },
+
+  {
+    id: 'inverted-row',
+    name: {
+      english: 'Inverted Row',
+      korean: '인버티드 로우',
+      romanization: 'inbeotideu lou'
+    },
+    description: {
+      english: 'Occasionally also called a horizontal pull-up, the inverted row is a staple of calisthenics training programs for its efficiency at targeting the upper back muscles',
+      korean: '때때로 수평 풀업이라고도 불리는 인버티드 로우는 상부 등근육을 목표로 하는 효율성으로 체조 훈련 프로그램의 주요 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '대원근 및 소원근', '승모근', '능형근'],
+      secondary: ['상완이두근', '상완근', '상완요골근', '후면 삼각근'],
+      stabilizers: ['복근', '전면 및 측면 삼각근', '흉근']
+    },
+    equipment: ['스미스 머신 또는 랙된 바벨', '대안: 평행봉, 저항 밴드, 매달린 바'],
+    category: 'compound',
+    bodyParts: ['등', '팔'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Position chest beneath bar, facing upwards',
+        'Hands shoulder-width apart, pronated grip',
+        'Legs fully extended',
+        'Hang from extended arms',
+        'Contract core and back muscles',
+        'Bend elbows, pulling upper torso upwards',
+        'Pause when elbows are parallel to torso',
+        'Slowly lower back to starting position'
+      ],
+      korean: [
+        '바 아래 가슴을 위치시키고 위를 향하기',
+        '어깨너비로 손을 벌리고 회내 그립',
+        '다리를 완전히 펴기',
+        '팔을 펴고 매달리기',
+        '코어와 등근육 수축',
+        '팔꿈치를 굽혀 상체를 위로 당기기',
+        '팔꿈치가 몸통과 평행할 때 멈추기',
+        '천천히 시작 위치로 다시 내리기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '5-8회',
+      intermediate: '8-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/inverted-row.gif'
+    },
+    tags: ['등', '맨몸', '복합운동', '초급자', '체조'],
+    tips: {
+      english: [
+        'Keep legs straight for maximum back engagement',
+        'Maintain proper elbow alignment',
+        'Bar should be over chest at start of movement',
+        'Focus on squeezing shoulder blades'
+      ],
+      korean: [
+        '최대 등 참여를 위해 다리를 곧게 유지',
+        '적절한 팔꿈치 정렬 유지',
+        '움직임 시작시 바가 가슴 위에 있어야',
+        '어깨뼈 조이기에 집중'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Bending legs during exercise',
+        'Incorrect bar positioning',
+        'Incorrect grip width',
+        'Flaring elbows excessively'
+      ],
+      korean: [
+        '운동 중 다리 굽히기',
+        '잘못된 바 위치',
+        '잘못된 그립 너비',
+        '팔꿈치를 과도하게 벌리기'
+      ]
+    },
+    alternatives: ['pull-ups', 'lat-pulldown', 'bent-over-row', 'cable-row']
+  },
+
+  {
+    id: 'lunges',
+    name: {
+      english: 'Lunges',
+      korean: '런지',
+      romanization: 'reonjeu'
+    },
+    description: {
+      english: 'A dynamic, unilateral lower body compound exercise involving an exaggerated forward step and leg movement',
+      korean: '과장된 앞 발걸음과 다리 움직임을 포함하는 역동적이고 일측성의 하체 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근'],
+      secondary: ['둔근', '햄스트링'],
+      stabilizers: ['종아리', '코어']
+    },
+    equipment: ['맨몸', '선택적: 덤벨, 케틀벨, 또는 원판'],
+    category: 'compound',
+    bodyParts: ['다리'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Stand upright with feet hip-width apart',
+        'Take an exaggerated step forward',
+        'Bend front knee until thigh is parallel to ground',
+        'Back knee should nearly touch floor (without resting)',
+        'Drive through front heel to return to starting position',
+        'Alternate legs'
+      ],
+      korean: [
+        '엉덩이 너비로 발을 벌리고 똑바로 서기',
+        '과장된 앞 발걸음 하기',
+        '허벅지가 바닥과 평행할 때까지 앞 무릎 굽히기',
+        '뒷무릎은 거의 바닥에 닿아야 (쉬지 않고)',
+        '앞 발꿈치로 밀어 시작 위치로 돌아가기',
+        '다리 교대'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '6-20회 (각 다리)',
+      beginner: '6-10회 (각 다리)',
+      intermediate: '10-15회 (각 다리)',
+      advanced: '15-20회 (각 다리)'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/bodyweight-forward-lunge.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/lunges.gif'},
+    tags: ['다리', '맨몸', '복합운동', '초급자', '단측운동'],
+    tips: {
+      english: [
+        'Keep torso upright',
+        'Maintain core engagement',
+        'Align knee with toe direction',
+        'Distribute weight through front heel'
+      ],
+      korean: [
+        '상체를 똑바로 유지',
+        '코어 참여 유지',
+        '무릎을 발가락 방향과 정렬',
+        '앞 발꿈치를 통해 무게 분배'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Poor knee tracking',
+        'Overextending/underextending leg',
+        'Dropping back knee to floor',
+        'Hunching upper back',
+        'Improper stance width'
+      ],
+      korean: [
+        '잘못된 무릎 추적',
+        '다리 과신전/부족신전',
+        '뒷무릎을 바닥에 떨어뜨리기',
+        '상부 등 구부리기',
+        '부적절한 자세 너비'
+      ]
+    },
+    alternatives: ['reverse-lunge', 'walking-lunge', 'lateral-lunge', 'bulgarian-split-squat']
+  },
+
+  {
+    id: 'sissy_squat',
+    name: {
+      english: 'Sissy Squat',
+      korean: '시씨 스쿼트',
+      romanization: 'sissi seukwoteul'
+    },
+    description: {
+      english: 'A quadriceps-dominant exercise that is performed by squatting down while leaning backward and hinging on the knees, maintaining a relatively straight upper body',
+      korean: '무릎을 중심으로 하여 상체를 비교적 곧게 유지하면서 뒤로 기울여 앉는 대퇴사두근 집중 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근'],
+      secondary: ['코어', '고관절굴곡근'],
+      stabilizers: ['정강이근육', '발목안정근']
+    },
+    equipment: ['맨몸', '선택적: 시씨 스쿼트 머신, 블록'],
+    category: 'isolation',
+    bodyParts: ['다리'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        "Stand with feet shoulder-width apart",
+        "Place heels on edge of a block (optional)",
+        "Lean back while bending knees",
+        "Maintain a straight line from neck to knees",
+        "Lower as far as possible",
+        "Hold bottom position for 3 seconds",
+        "Push back to starting position"
+      ],
+      korean: [
+        "어깨 너비로 발을 벌리고 서기",
+        "발뒤꿈치를 블록 가장자리에 올리기 (선택사항)",
+        "무릎을 굽히면서 뒤로 기울이기",
+        "목에서 무릎까지 직선 유지하기",
+        "가능한 한 낮게 내려가기",
+        "바닥 자세에서 3초간 유지하기",
+        "시작 자세로 돌아가기"
+      ]
+    },
+    sets: {
+      recommended: '2-4세트',
+      beginner: '2세트',
+      intermediate: '3세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '5-15회',
+      beginner: '5-8회',
+      intermediate: '8-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/sissy-squat.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['다리', '맨몸', '고립운동', '고급자', '대퇴사두근'],
+    tips: {
+      english: [
+        "Start without weights and gradually increase difficulty",
+        "Strengthen quads and core before attempting",
+        "Use support for balance when learning",
+        "Avoid locking out knees"
+      ],
+      korean: [
+        "무게 없이 시작하여 점진적으로 난이도 증가",
+        "시도하기 전에 대퇴사두근과 코어 강화",
+        "배울 때 균형을 위해 지지대 사용",
+        "무릎을 완전히 펴지 않기"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Applying excessive stress on knees",
+        "Attempting without proper strength",
+        "Performing with incorrect form"
+      ],
+      korean: [
+        "무릎에 과도한 스트레스 가하기",
+        "적절한 근력 없이 시도하기",
+        "잘못된 자세로 수행하기"
+      ]
+    },
+    alternatives: ['bulgarian-split-squat', 'goblet-squat', 'regular-squat']
+  },
+
+  {
+    id: 'hercules_hold',
+    name: {
+      english: 'Hercules Hold',
+      korean: '헤라클레스 홀드',
+      romanization: 'herakleuseu holdeu'
+    },
+    description: {
+      english: 'An event that involves grasping handles and pulling to prevent pillars from falling, testing grip strength and muscle endurance',
+      korean: '기둥이 넘어지지 않도록 손잡이를 잡고 당기는 종목으로, 그립 힘과 근지구력을 테스트하는 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '능형근', '삼각근', '이두근'],
+      secondary: ['회전근개', '코어', '손목굴곡근'],
+      stabilizers: ['손가락굴곡근', '전완근']
+    },
+    equipment: ['케이블 크로스오버 머신', '또는 덤벨'],
+    category: 'compound',
+    bodyParts: ['등', '어깨', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Choose appropriate weight on cable machine",
+        "Set pulleys just below shoulder level",
+        "Stand in the middle of the machine",
+        "Grab one handle, then the other",
+        "Lift handles straight out from sides",
+        "Hold for 30-60 seconds"
+      ],
+      korean: [
+        "케이블 머신에서 적절한 무게 선택하기",
+        "도르래를 어깨 높이 약간 아래로 설정하기",
+        "머신 중앙에 서기",
+        "한 손잡이를 잡고, 다른 손잡이도 잡기",
+        "손잡이를 양쪽으로 곧게 들어올리기",
+        "30-60초간 유지하기"
+      ]
+    },
+    sets: {
+      recommended: '2-3세트',
+      beginner: '2세트',
+      intermediate: '3세트',
+      advanced: '3세트'
+    },
+    reps: {
+      recommended: '30-60초 홀드',
+      beginner: '30초 홀드',
+      intermediate: '45초 홀드',
+      advanced: '60초 홀드'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/hercules-hold.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['등', '어깨', '팔', '케이블', '복합운동', '중급자', '홀드'],
+    tips: {
+      english: [
+        "Progress by adding weight or extending hold time",
+        "Focus on muscle endurance",
+        "Maintain proper form and core stability",
+        "Engage core muscles throughout"
+      ],
+      korean: [
+        "무게를 늘리거나 홀드 시간을 연장하여 진행",
+        "근지구력에 집중하기",
+        "올바른 자세와 코어 안정성 유지",
+        "운동 전체에 걸쳐 코어 근육 활성화"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Not engaging core muscles",
+        "Improper shoulder positioning",
+        "Using weights too heavy to control"
+      ],
+      korean: [
+        "코어 근육을 활성화하지 않기",
+        "부적절한 어깨 위치",
+        "너무 무거운 무게 사용하기"
+      ]
+    },
+    alternatives: ['dumbbell-hercules-hold', 'cable-crossover-variations', 'lateral-raise']
+  },
+
+  {
+    id: 'knuckle_pushups',
+    name: {
+      english: 'Knuckle Push-Ups',
+      korean: '너클 푸시업',
+      romanization: 'neokeul pusieoep'
+    },
+    description: {
+      english: 'A compound bodyweight exercise similar to traditional push-ups, but performed on knuckles instead of palms for increased range of motion and hand conditioning',
+      korean: '일반적인 푸시업과 비슷하지만 손바닥 대신 주먹으로 수행하여 운동 범위를 늘리고 손을 단련하는 복합 맨몸 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴근', '삼두근', '전면삼각근'],
+      secondary: ['전거근', '코어'],
+      stabilizers: ['중간삼각근', '손목근육']
+    },
+    equipment: ['맨몸'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔', '어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Form hands into tight fists",
+        "Position fists on ground, thumbs pointing towards ribcage",
+        "Maintain standard push-up body alignment",
+        "Lower body until chest nearly touches ground",
+        "Push back up to starting position"
+      ],
+      korean: [
+        "손을 단단히 주먹 쥐기",
+        "주먹을 바닥에 대고, 엄지손가락이 갈비뼈 쪽을 향하게 하기",
+        "표준 푸시업 몸 정렬 유지하기",
+        "가슴이 거의 바닥에 닿을 때까지 몸 내리기",
+        "시작 자세로 밀어 올리기"
+      ]
+    },
+    sets: {
+      recommended: '2-4세트',
+      beginner: '2세트',
+      intermediate: '3세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '8-25회',
+      beginner: '5-8회',
+      intermediate: '8-15회',
+      advanced: '15-25회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/knuckle-push-ups.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knuckle_pushups.gif'},
+    tags: ['가슴', '팔', '어깨', '맨몸', '복합운동', '중급자', '푸시업'],
+    tips: {
+      english: [
+        "Provides larger range of motion compared to standard push-ups",
+        "Beneficial for martial artists and contact sport athletes",
+        "Can help condition hand tissues and reinforce wrist joints",
+        "Start on softer surfaces if needed"
+      ],
+      korean: [
+        "일반 푸시업보다 더 큰 운동 범위 제공",
+        "무술가와 접촉 스포츠 선수에게 유익",
+        "손 조직을 단련하고 손목 관절을 강화하는 데 도움",
+        "필요하면 부드러운 표면에서 시작하기"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Losing balance on knuckles",
+        "Applying too much pressure causing hand pain",
+        "Improper wrist alignment"
+      ],
+      korean: [
+        "주먹 위에서 균형 잃기",
+        "과도한 압력을 가해 손 통증 유발",
+        "부적절한 손목 정렬"
+      ]
+    },
+    alternatives: ['regular-pushup', 'block-pushup', 'chair-dips']
+  },
+
+  {
+    id: 'finger_pushups',
+    name: {
+      english: 'Finger Push-Ups',
+      korean: '손가락 푸시업',
+      romanization: 'songarak pusieoep'
+    },
+    description: {
+      english: 'An advanced progression of conventional push-ups performed on fingertips only, requiring exceptional stability and conditioning',
+      korean: '손가락 끝으로만 수행하는 일반 푸시업의 고급 진행 운동으로, 뛰어난 안정성과 컨디셔닝이 필요'
+    },
+    targetMuscles: {
+      primary: ['가슴근', '삼두근', '전면삼각근'],
+      secondary: ['코어', '둔근', '전체삼각근'],
+      stabilizers: ['전완근', '손가락굴곡근']
+    },
+    equipment: ['맨몸'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔', '어깨'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        "Assume a plank position with only fingertips and toes touching the ground",
+        "Bend elbows and lower body until several inches from the floor",
+        "Push through fingertips to return to starting plank position"
+      ],
+      korean: [
+        "손가락 끝과 발가락만 바닥에 닿는 플랭크 자세 취하기",
+        "팔꿈치를 굽혀 바닥에서 몇 인치 떨어질 때까지 몸 내리기",
+        "손가락 끝으로 밀어 시작 플랭크 자세로 돌아가기"
+      ]
+    },
+    sets: {
+      recommended: '1-3세트',
+      beginner: '추천하지 않음',
+      intermediate: '1-2세트',
+      advanced: '2-3세트'
+    },
+    reps: {
+      recommended: '1-8회',
+      beginner: '추천하지 않음',
+      intermediate: '1-3회',
+      advanced: '3-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/finger-push-up.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/finger_pushups.gif'},
+    tags: ['가슴', '팔', '어깨', '맨몸', '복합운동', '전문가', '푸시업'],
+    tips: {
+      english: [
+        "Work your way up to fingertip push-ups by conditioning your hands and muscles over time",
+        "Perform mobility routine beforehand",
+        "Use extreme caution due to high injury potential",
+        "Only attempt after mastering regular push-ups"
+      ],
+      korean: [
+        "시간을 두고 손과 근육을 단련하여 손가락 푸시업에 도달하기",
+        "사전에 가동성 루틴 수행하기",
+        "높은 부상 위험으로 인해 극도의 주의 사용",
+        "일반 푸시업을 완전히 익힌 후에만 시도하기"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Performing without proper hand/muscle conditioning",
+        "Incorrect form leading to finger/hand injuries",
+        "Attempting without gradual progression"
+      ],
+      korean: [
+        "적절한 손/근육 컨디셔닝 없이 수행",
+        "잘못된 자세로 인한 손가락/손 부상",
+        "점진적 진행 없이 바로 시도"
+      ]
+    },
+    alternatives: ['regular-pushup', 'knuckle-pushup', 'incline-pushup']
+  },
+
+  {
+    id: 'decline_cable_fly',
+    name: {
+      english: 'Decline Cable Fly',
+      korean: '디클라인 케이블 플라이',
+      romanization: 'deikllain keibeul peullai'
+    },
+    description: {
+      english: 'A lower chest isolation exercise using cables that provides constant tension throughout the range of motion with uniform resistance',
+      korean: '운동 범위 전체에 걸쳐 일정한 긴장과 균일한 저항을 제공하는 케이블을 이용한 하부 가슴 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['대흉근 하부'],
+      secondary: ['광배근', '능형근', '전면삼각근'],
+      stabilizers: ['이두근', '복근', '하부등근']
+    },
+    equipment: ['케이블 머신', '디클라인 벤치', 'D자 핸들'],
+    category: 'isolation',
+    bodyParts: ['가슴'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Attach handles to lowest cable pulleys",
+        "Position decline bench between cable towers",
+        "Lie on bench with handles near chest",
+        "Use neutral grip, arms spread to sides",
+        "Keep slight elbow bend and core tight",
+        "Pull handles together above lower sternum",
+        "Slowly return to starting position"
+      ],
+      korean: [
+        "가장 낮은 케이블 도르래에 핸들 연결하기",
+        "케이블 타워 사이에 디클라인 벤치 위치시키기",
+        "벤치에 누워 핸들을 가슴 근처에 두기",
+        "중립 그립 사용, 팔을 양쪽으로 벌리기",
+        "팔꿈치를 약간 굽히고 코어를 단단히 하기",
+        "핸들을 하부 흉골 위로 모으기",
+        "천천히 시작 자세로 돌아가기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '10-20회',
+      beginner: '10-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/decline-cable-fly.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['가슴', '케이블', '고립운동', '중급자', '하부가슴'],
+    tips: {
+      english: [
+        "Maintain moderate abdominal tightness",
+        "Avoid gripping handles too tightly",
+        "Don't smash hands together at contraction",
+        "Maintain scapular retraction",
+        "Keep slight elbow bend throughout movement"
+      ],
+      korean: [
+        "적당한 복부 긴장 유지하기",
+        "핸들을 너무 세게 잡지 않기",
+        "수축 시 손을 강하게 부딪치지 않기",
+        "견갑골 수축 유지하기",
+        "운동 전체에 걸쳐 팔꿈치를 약간 굽히기"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Gripping handles too tightly",
+        "Lack of scapular stability",
+        "Too fast movement speed"
+      ],
+      korean: [
+        "핸들을 너무 세게 잡기",
+        "견갑골 안정성 부족",
+        "너무 빠른 동작 속도"
+      ]
+    },
+    alternatives: ['standing-decline-cable-fly', 'seated-single-arm-decline-cable-fly', 'dumbbell-decline-fly']
+  },
+
+  {
+    id: 'negative_squat',
+    name: {
+      english: 'Negative (Eccentric) Squat',
+      korean: '네거티브 (에센트릭) 스쿼트',
+      romanization: 'negativeeu (esenteullik) seukwoteul'
+    },
+    description: {
+      english: 'A variation of the traditional back squat where the descending portion is performed slowly and deliberately, taking 4-8 seconds to lower',
+      korean: '내려가는 부분을 4-8초에 걸쳐 천천히 신중하게 수행하는 전통적인 백 스쿼트의 변형'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '햄스트링', '둔근'],
+      secondary: ['하부등근', '종아리'],
+      stabilizers: ['코어', '척추기립근']
+    },
+    equipment: ['바벨', '스쿼트 랙'],
+    category: 'compound',
+    bodyParts: ['다리'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Load barbell to approximately 70% of normal back squat weight",
+        "Unrack bar, positioning it on traps/neck",
+        "Stand with feet wider than shoulder-width",
+        "Slowly lower body over 4-8 seconds, maintaining neutral back",
+        "Descend by bending hips and knees simultaneously",
+        "Reach full squat depth",
+        "Explosively drive back up to standing position"
+      ],
+      korean: [
+        "평소 백 스쿼트 무게의 약 70%로 바벨 로드하기",
+        "바를 언랙하여 승모근/목에 위치시키기",
+        "발을 어깨보다 넓게 벌리고 서기",
+        "중립적인 등을 유지하며 4-8초에 걸쳐 천천히 몸 내리기",
+        "엉덩이와 무릎을 동시에 굽혀 하강하기",
+        "완전한 스쿼트 깊이에 도달하기",
+        "폭발적으로 밀어 서있는 자세로 돌아가기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '5-8회',
+      beginner: '5-6회',
+      intermediate: '6-8회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/negative-squat.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative_squat.gif'},
+    tags: ['다리', '바벨', '복합운동', '중급자', '에센트릭'],
+    tips: {
+      english: [
+        "Improves squat-specific strength",
+        "Helps perfect squat form",
+        "Increases muscular endurance",
+        "Start with lighter weights to master technique"
+      ],
+      korean: [
+        "스쿼트 특화 근력 향상",
+        "스쿼트 자세 완벽화에 도움",
+        "근지구력 증가",
+        "기술 익히기 위해 가벼운 무게로 시작"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Improper counting of eccentric phase",
+        "Using too much weight",
+        "Allowing knees to collapse inward"
+      ],
+      korean: [
+        "에센트릭 단계의 부적절한 카운팅",
+        "너무 많은 무게 사용",
+        "무릎이 안쪽으로 무너지도록 허용"
+      ]
+    },
+    alternatives: ['regular-squat', 'pause-squat', 'front-squat']
+  },
+
+  {
+    id: 'hex_press',
+    name: {
+      english: 'Hex Press',
+      korean: '헥스 프레스',
+      romanization: 'hekseu peuleseu'
+    },
+    description: {
+      english: 'A variation of dumbbell bench press where both dumbbells remain in contact throughout the lift, targeting inner chest muscles',
+      korean: '리프트 전체에 걸쳐 두 덤벨이 접촉을 유지하여 내측 가슴 근육을 타겟하는 덤벨 벤치 프레스의 변형'
+    },
+    targetMuscles: {
+      primary: ['대흉근', '내측가슴근'],
+      secondary: ['전면삼각근', '측면삼각근', '삼두근'],
+      stabilizers: ['전거근', '코어']
+    },
+    equipment: ['덤벨 (육각형 선호)', '플랫 또는 인클라인 벤치'],
+    category: 'isolation',
+    bodyParts: ['가슴'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Lie flat on bench with back pressed down",
+        "Grab dumbbells with neutral grip",
+        "Place dumbbells together on chest",
+        "Lift weights horizontally to shoulder level, keeping dumbbells in contact",
+        "Press dumbbells back down to chest",
+        "Repeat for desired repetitions"
+      ],
+      korean: [
+        "등을 눌러 벤치에 평평하게 누우기",
+        "중립 그립으로 덤벨 잡기",
+        "덤벨을 가슴에 함께 놓기",
+        "덤벨을 접촉 상태로 유지하며 어깨 높이까지 수평으로 들어올리기",
+        "덤벨을 가슴으로 다시 눌러 내리기",
+        "원하는 반복 횟수만큼 반복하기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '8-15회',
+      beginner: '8-10회',
+      intermediate: '10-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/dumbbell-hex-press.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hex_press.gif'},
+    tags: ['가슴', '덤벨', '고립운동', '중급자', '내측가슴'],
+    tips: {
+      english: [
+        "Perform after other chest exercises",
+        "Maintain constant contact between dumbbells",
+        "Use controlled, deliberate movements",
+        "Lower injury risk compared to traditional bench press"
+      ],
+      korean: [
+        "다른 가슴 운동 후에 수행",
+        "덤벨 간 지속적인 접촉 유지",
+        "통제되고 신중한 움직임 사용",
+        "전통적인 벤치 프레스에 비해 낮은 부상 위험"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Losing contact between dumbbells",
+        "Using too much weight",
+        "Rushing the movement"
+      ],
+      korean: [
+        "덤벨 간 접촉 잃기",
+        "너무 많은 무게 사용",
+        "동작을 서두르기"
+      ]
+    },
+    alternatives: ['dumbbell-bench-press', 'incline-hex-press', 'cable-fly']
+  },
+
+  {
+    id: 'atg_split_squat',
+    name: {
+      english: 'ATG Split Squat',
+      korean: 'ATG 스플릿 스쿼트',
+      romanization: 'ATG seupeulit seukwoteul'
+    },
+    description: {
+      english: 'Ass-to-Grass Split Squat that primarily targets the VMO muscle, emphasizing deep knee flexion and ankle mobility',
+      korean: 'VMO 근육을 주로 타겟하며 깊은 무릎 굴곡과 발목 가동성을 강조하는 엉덩이-풀밭까지 스플릿 스쿼트'
+    },
+    targetMuscles: {
+      primary: ['내측광근(VMO)', '대퇴사두근'],
+      secondary: ['둔근'],
+      stabilizers: ['종아리', '코어', '발목안정근']
+    },
+    equipment: ['맨몸', '선택적: 덤벨, 바벨, 발목 웨지'],
+    category: 'compound',
+    bodyParts: ['다리'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        "Stand with one foot forward, maintaining comfortable lunge distance",
+        "Slowly descend (4-6 seconds) with front knee tracking over toes",
+        "Lower until reaching deepest possible squat position",
+        "Keep front heel on ground (or use ankle wedge if mobility is limited)",
+        "Pause briefly at bottom",
+        "Drive through quads to return to starting position"
+      ],
+      korean: [
+        "한 발을 앞으로 내어 편안한 런지 거리 유지하기",
+        "앞 무릎이 발가락 위로 추적하며 천천히 하강하기 (4-6초)",
+        "가능한 가장 깊은 스쿼트 위치에 도달할 때까지 내리기",
+        "앞 발뒤꿈치를 바닥에 유지하기 (가동성이 제한적이면 발목 웨지 사용)",
+        "바닥에서 잠깐 멈추기",
+        "대퇴사두근으로 밀어 시작 자세로 돌아가기"
+      ]
+    },
+    sets: {
+      recommended: '4-5세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '5세트'
+    },
+    reps: {
+      recommended: '4-6회 (각 다리)',
+      beginner: '4회 (각 다리)',
+      intermediate: '5회 (각 다리)',
+      advanced: '6회 (각 다리)'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/atg-split-squat.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['다리', '맨몸', '복합운동', '고급자', 'VMO', '가동성'],
+    tips: {
+      english: [
+        "Maintain upright torso",
+        "Avoid excessive lumbar lordosis",
+        "Perform movement slowly",
+        "Prioritize quality over quantity"
+      ],
+      korean: [
+        "똑바른 상체 유지",
+        "과도한 요추 전만 피하기",
+        "천천히 동작 수행",
+        "양보다 질을 우선시"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Rushing the movement",
+        "Insufficient depth",
+        "Poor ankle mobility preparation"
+      ],
+      korean: [
+        "동작을 서두르기",
+        "부족한 깊이",
+        "발목 가동성 준비 부족"
+      ]
+    },
+    alternatives: ['bulgarian-split-squat', 'reverse-lunge', 'cossack-squat']
+  },
+
+  {
+    id: 'anderson_squat',
+    name: {
+      english: 'Anderson Squat (Bottom Up Squat)',
+      korean: '앤더슨 스쿼트 (바텀업 스쿼트)',
+      romanization: 'aendeoseun seukwoteul (bateomeoep seukwoteul)'
+    },
+    description: {
+      english: 'A squat variation where the lifter begins from the bottom position with the barbell resting on low rack pins, emphasizing the concentric phase',
+      korean: '바벨이 낮은 랙 핀에 놓인 바닥 위치에서 시작하여 동심성 단계를 강조하는 스쿼트 변형'
+    },
+    targetMuscles: {
+      primary: ['후방연쇄근육', '대퇴사두근'],
+      secondary: ['코어'],
+      stabilizers: ['고관절', '다리안정근']
+    },
+    equipment: ['바벨', '웨이트 플레이트', '파워 랙 또는 스쿼트 랙'],
+    category: 'compound',
+    bodyParts: ['다리'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        "Set safety bars at lowest squat depth",
+        "Position barbell on lowest rack pins",
+        "Squat under the bar in starting position",
+        "Explosively drive upward to full leg extension",
+        "Slowly lower barbell back to rack pins"
+      ],
+      korean: [
+        "안전바를 가장 낮은 스쿼트 깊이로 설정하기",
+        "바벨을 가장 낮은 랙 핀에 위치시키기",
+        "시작 자세에서 바 아래로 스쿼트하기",
+        "완전한 다리 신전까지 폭발적으로 밀어올리기",
+        "천천히 바벨을 랙 핀으로 다시 내리기"
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '추천하지 않음',
+      intermediate: '3세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '3-6회',
+      beginner: '추천하지 않음',
+      intermediate: '3-4회',
+      advanced: '4-6회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/anderson-squat.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/anderson_squat.gif'},
+    tags: ['다리', '바벨', '복합운동', '고급자', '폭발력'],
+    tips: {
+      english: [
+        "Maintain proper squat form",
+        "Focus on explosive concentric phase",
+        "Take a pause between repetitions",
+        "Start with lighter weights (around half of traditional back squat)"
+      ],
+      korean: [
+        "적절한 스쿼트 자세 유지",
+        "폭발적인 동심성 단계에 집중",
+        "반복 사이에 멈춤 취하기",
+        "가벼운 무게로 시작 (전통적인 백 스쿼트의 약 절반)"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Insufficient squat depth",
+        "Using excessive weight",
+        "Bouncing between repetitions"
+      ],
+      korean: [
+        "부족한 스쿼트 깊이",
+        "과도한 무게 사용",
+        "반복 간 바운싱"
+      ]
+    },
+    alternatives: ['bottom-up-front-squat', 'traditional-back-squat', 'pause-squat']
+  },
+
+  {
+    id: 'pin_squat',
+    name: {
+      english: 'Pin Squat',
+      korean: '핀 스쿼트',
+      romanization: 'pin seukwoteul'
+    },
+    description: {
+      english: 'A leg-focused compound exercise using a barbell and adjustable rack to modify traditional back squats by stopping movement at predetermined pin heights',
+      korean: '바벨과 조절 가능한 랙을 사용하여 미리 정해진 핀 높이에서 움직임을 멈춤으로써 전통적인 백 스쿼트를 수정하는 다리 중심 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근'],
+      secondary: ['햄스트링', '고관절굴곡근', '종아리'],
+      stabilizers: ['복근', '척추기립근', '하부등근']
+    },
+    equipment: ['바벨', '조절 가능한 스쿼트 랙', '안전 핀'],
+    category: 'compound',
+    bodyParts: ['다리'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Set rack pins to desired height (parallel or slightly above)",
+        "Position barbell on pins",
+        "Unrack bar with feet hip-width apart",
+        "Perform concentric (upward) movement first",
+        "Lower to pins during eccentric (downward) movement",
+        "Stop at pin height without bouncing"
+      ],
+      korean: [
+        "랙 핀을 원하는 높이로 설정 (평행 또는 약간 위)",
+        "바벨을 핀에 위치시키기",
+        "발을 골반 너비로 벌리고 바 언랙하기",
+        "동심성 (위쪽) 움직임을 먼저 수행",
+        "이심성 (아래쪽) 움직임 중 핀으로 내리기",
+        "바운싱 없이 핀 높이에서 멈추기"
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '5세트'
+    },
+    reps: {
+      recommended: '5-8회',
+      beginner: '5-6회',
+      intermediate: '6-7회',
+      advanced: '7-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/pin-squat.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['다리', '바벨', '복합운동', '중급자', '폭발력'],
+    tips: {
+      english: [
+        "Develop explosive lower body force",
+        "Remedy squat technique weaknesses",
+        "Improve bar path and squat mechanics",
+        "Load similar to conventional squat weight"
+      ],
+      korean: [
+        "폭발적인 하체 힘 개발",
+        "스쿼트 기술 약점 개선",
+        "바 경로와 스쿼트 메커니즘 향상",
+        "일반적인 스쿼트 무게와 유사하게 로드"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Bouncing off the pins",
+        "Incorrect pin height setting",
+        "Poor starting position"
+      ],
+      korean: [
+        "핀에서 바운싱",
+        "잘못된 핀 높이 설정",
+        "잘못된 시작 자세"
+      ]
+    },
+    alternatives: ['front-pin-squat', 'regular-squat', 'box-squat']
+  },
+
+  {
+    id: 'tempo_squat',
+    name: {
+      english: 'Tempo Squat',
+      korean: '템포 스쿼트',
+      romanization: 'tempo seukwoteul'
+    },
+    description: {
+      english: 'Conventional barbell back squats performed with the eccentric portion slowed down to a predetermined length of time for increased time under tension',
+      korean: '미리 정해진 시간 동안 에센트릭 부분을 늦추어 수행하여 긴장 시간을 늘린 전통적인 바벨 백 스쿼트'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '햄스트링', '둔근'],
+      secondary: ['종아리', '하부등근'],
+      stabilizers: ['코어', '척추기립근']
+    },
+    equipment: ['바벨', '스쿼트 랙'],
+    category: 'compound',
+    bodyParts: ['다리'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Set up like a conventional back squat",
+        "Perform squat with a controlled, slow descent",
+        "Maintain even movement of hips and knees simultaneously", 
+        "Follow specific tempo timing (e.g., 4010 tempo)",
+        "Avoid pausing mid-movement",
+        "Use explosive concentric phase"
+      ],
+      korean: [
+        "전통적인 백 스쿼트처럼 설정하기",
+        "통제되고 천천히 하강하는 스쿼트 수행하기",
+        "엉덩이와 무릎의 균등한 동시 움직임 유지하기",
+        "특정 템포 타이밍 따르기 (예: 4010 템포)",
+        "동작 중간에 멈추지 않기",
+        "폭발적인 동심성 단계 사용하기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '5-8회',
+      beginner: '5-6회',
+      intermediate: '6-8회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/squat-tempo-4010.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_squat.gif'},
+    tags: ['다리', '바벨', '복합운동', '중급자', '템포'],
+    tips: {
+      english: [
+        "Increased time under tension",
+        "Improved exercise mechanics",
+        "Diagnostic tool for biomechanical issues",
+        "Use timer or partner to track tempo accurately"
+      ],
+      korean: [
+        "긴장 시간 증가",
+        "운동 메커니즘 개선",
+        "생체역학적 문제 진단 도구",
+        "템포를 정확히 추적하기 위해 타이머나 파트너 사용"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Braking at the knee",
+        "Moving hips and knees independently",
+        "Failing to maintain consistent tempo"
+      ],
+      korean: [
+        "무릎에서 브레이킹",
+        "엉덩이와 무릎을 독립적으로 움직이기",
+        "일정한 템포 유지 실패"
+      ]
+    },
+    alternatives: ['pause-squat', 'regular-squat', 'front-squat']
+  },
+
+  {
+    id: 'lat_pulldown',
+    name: {
+      english: 'Lat Pulldown',
+      korean: '랫 풀다운',
+      romanization: 'laet puldaun'
+    },
+    description: {
+      english: 'One of the most common exercises for strengthening the back and shoulders, primarily targeting the latissimus dorsi muscle',
+      korean: '등과 어깨를 강화하는 가장 일반적인 운동 중 하나로, 주로 광배근을 타겟하는 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근'],
+      secondary: ['대원근', '후면삼각근', '승모근', '능형근'],
+      stabilizers: ['이두근', '상완근', '완요골근']
+    },
+    equipment: ['랫 풀다운 머신', '오버헤드 바'],
+    category: 'compound',
+    bodyParts: ['등', '어깨'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        "Sit on machine with knees under pad",
+        "Grab bar with palms facing forward",
+        "Draw in abdomen and brace core",
+        "Pull bar down to upper chest, drawing shoulders back",
+        "Squeeze back muscles at bottom of movement",
+        "Slowly return to starting position"
+      ],
+      korean: [
+        "무릎을 패드 아래 두고 머신에 앉기",
+        "손바닥이 앞을 향하게 하여 바 잡기",
+        "복부를 당기고 코어에 힘주기",
+        "어깨를 뒤로 당기며 바를 상부 가슴까지 당기기",
+        "동작 바닥에서 등 근육 조이기",
+        "천천히 시작 자세로 돌아가기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '8-10회',
+      intermediate: '10-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/lat-pulldown.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/lat_pulldown.gif'},
+    tags: ['등', '어깨', '머신', '복합운동', '초급자'],
+    tips: {
+      english: [
+        "Wide grip maximizes latissimus dorsi contraction",
+        "Narrow grip easier movement, more biceps involvement",
+        "Builds back muscle mass",
+        "Improves posture and upper body strength"
+      ],
+      korean: [
+        "와이드 그립은 광배근 수축을 최대화",
+        "내로우 그립은 쉬운 움직임, 더 많은 이두근 관여",
+        "등 근육량 증가",
+        "자세와 상체 근력 개선"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Using too much weight",
+        "Leaning back excessively",
+        "Not engaging lats properly"
+      ],
+      korean: [
+        "너무 많은 무게 사용",
+        "과도하게 뒤로 기울이기",
+        "광배근을 제대로 활성화하지 않기"
+      ]
+    },
+    alternatives: ['pull-ups', 'cable-row', 'bent-over-row']
+  },
+
+  {
+    id: 'suicide_grip_bench',
+    name: {
+      english: 'Suicide Grip Bench Press',
+      korean: '수어사이드 그립 벤치 프레스',
+      romanization: 'sueosaideu geurip benchi peuleseu'
+    },
+    description: {
+      english: 'A variation of conventional barbell bench press where the thumb is not wrapped around the bar, creating a thumb-less or false grip',
+      korean: '엄지손가락을 바 주위로 감지 않아 엄지 없는 또는 거짓 그립을 만드는 전통적인 바벨 벤치 프레스의 변형'
+    },
+    targetMuscles: {
+      primary: ['가슴근'],
+      secondary: ['삼두근', '어깨'],
+      stabilizers: ['전거근', '코어']
+    },
+    equipment: ['바벨', '벤치', '선택적: 손목 랩'],
+    category: 'compound',
+    bodyParts: ['가슴'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        "Set up like conventional bench press",
+        "Place thumb alongside fingers instead of wrapped around bar",
+        "Maintain neutral wrist positioning",
+        "Lower bar to chest with extreme control",
+        "Press back up focusing on bar stability",
+        "Use spotter for safety"
+      ],
+      korean: [
+        "전통적인 벤치 프레스처럼 설정하기",
+        "엄지손가락을 바 주위로 감는 대신 손가락 옆에 두기",
+        "중립적인 손목 위치 유지하기",
+        "극도의 통제로 바를 가슴까지 내리기",
+        "바 안정성에 집중하며 다시 밀어올리기",
+        "안전을 위해 스포터 사용하기"
+      ]
+    },
+    sets: {
+      recommended: '추천하지 않음',
+      beginner: '추천하지 않음',
+      intermediate: '극도의 주의로만',
+      advanced: '극도의 주의로만'
+    },
+    reps: {
+      recommended: '추천하지 않음',
+      beginner: '추천하지 않음',
+      intermediate: '낮은 반복',
+      advanced: '낮은 반복'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/suicide-grip-bench.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['가슴', '바벨', '복합운동', '고급자', '위험'],
+    tips: {
+      english: [
+        "Greater wrist comfort for some lifters",
+        "Reduced elbow flaring",
+        "Neutral wrist positioning",
+        "WARNING: High risk technique - not recommended"
+      ],
+      korean: [
+        "일부 리프터에게 더 큰 손목 편안함",
+        "팔꿈치 벌어짐 감소",
+        "중립적인 손목 위치",
+        "경고: 고위험 기술 - 권장하지 않음"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "High risk of dropping barbell",
+        "Reduced forearm muscle involvement",
+        "Potential for excessive elbow tucking"
+      ],
+      korean: [
+        "바벨 떨어뜨릴 높은 위험",
+        "전완근 관여 감소",
+        "과도한 팔꿈치 밀어넣기 가능성"
+      ]
+    },
+    alternatives: ['standard-grip-bench-press', 'narrow-grip-bench-press', 'dumbbell-bench-press']
+  },
+
+  {
+    id: 'reverse_nordic_curl',
+    name: {
+      english: 'Reverse Nordic Curl',
+      korean: '리버스 노르딕 컬',
+      romanization: 'ribeoseu noleudik keol'
+    },
+    description: {
+      english: 'A bodyweight exercise that utilizes knee extension, hip movement, and quadriceps contraction with core stabilization',
+      korean: '무릎 신전, 엉덩이 움직임, 대퇴사두근 수축과 코어 안정화를 활용하는 맨몸 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근 (특히 대퇴직근)'],
+      secondary: ['복부안정근', '고관절굴곡근'],
+      stabilizers: ['둔근', '코어']
+    },
+    equipment: ['맨몸'],
+    category: 'isolation',
+    bodyParts: ['다리'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Kneel on the ground with hips pushed forward",
+        "Contract core muscles and tilt pelvis backwards",
+        "Squeeze glute muscles",
+        "Slowly descend backwards towards heels by hinging at the knees",
+        "Descend to comfortable depth without compromising form",
+        "Use quadriceps to pull torso forward and return to starting position"
+      ],
+      korean: [
+        "엉덩이를 앞으로 밀고 무릎 꿇고 앉기",
+        "코어 근육을 수축하고 골반을 뒤로 기울이기",
+        "둔근 조이기",
+        "무릎에서 굽혀 발뒤꿈치 쪽으로 천천히 뒤로 하강하기",
+        "자세를 해치지 않고 편안한 깊이까지 하강하기",
+        "대퇴사두근을 사용하여 상체를 앞으로 당겨 시작 자세로 돌아가기"
+      ]
+    },
+    sets: {
+      recommended: '2-3세트',
+      beginner: '2세트',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '5-10회',
+      beginner: '5-6회',
+      intermediate: '6-8회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/reverse-nordic-curl.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse_nordic_curl.gif'},
+    tags: ['다리', '맨몸', '고립운동', '중급자', '대퇴사두근'],
+    tips: {
+      english: [
+        "Start with a comfortable range of motion",
+        "Gradually increase depth as mobility improves",
+        "Focus on controlled movement",
+        "Stop if experiencing knee pain"
+      ],
+      korean: [
+        "편안한 운동 범위로 시작하기",
+        "가동성이 향상됨에 따라 점진적으로 깊이 증가",
+        "통제된 움직임에 집중하기",
+        "무릎 통증이 있으면 중단하기"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Descending too far beyond comfortable mobility",
+        "Engaging lower back muscles inappropriately",
+        "Moving too quickly"
+      ],
+      korean: [
+        "편안한 가동성을 넘어 너무 멀리 하강",
+        "하부등근을 부적절하게 활성화",
+        "너무 빠르게 움직이기"
+      ]
+    },
+    alternatives: ['leg-extension', 'sissy-squat', 'wall-sit']
+  },
+
+  {
+    id: 'mixed_grip_deadlift',
+    name: {
+      english: 'Mixed Grip Deadlift',
+      korean: '믹스드 그립 데드리프트',
+      romanization: 'mikseudeu geurip dedeuripeuteu'
+    },
+    description: {
+      english: 'A variation of conventional deadlift where one hand uses overhand grip and one uses underhand grip to improve grip strength and lifting capacity',
+      korean: '그립 힘과 리프팅 능력을 향상시키기 위해 한 손은 오버핸드 그립, 한 손은 언더핸드 그립을 사용하는 전통적인 데드리프트의 변형'
+    },
+    targetMuscles: {
+      primary: ['둔근', '광배근'],
+      secondary: ['승모근', '중간등근'],
+      stabilizers: ['전완근', '코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['등', '다리'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Approach barbell with feet hip-width apart",
+        "Grip bar with one hand overhand, one hand underhand",
+        "Maintain straight back, chest up",
+        "Lift bar by driving through heels, extending hips and knees",
+        "Keep bar close to body throughout movement",
+        "Fully extend at top of movement",
+        "Lower bar with controlled descent"
+      ],
+      korean: [
+        "발을 골반 너비로 벌리고 바벨에 접근하기",
+        "한 손은 오버핸드, 한 손은 언더핸드로 바 잡기",
+        "등을 곧게 하고 가슴을 위로 유지하기",
+        "뒤꿈치로 밀어 엉덩이와 무릎을 신전하여 바 들어올리기",
+        "운동 전체에 걸쳐 바를 몸에 가깝게 유지하기",
+        "동작 상단에서 완전히 신전하기",
+        "통제된 하강으로 바 내리기"
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '추천하지 않음',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '3-6회',
+      beginner: '추천하지 않음',
+      intermediate: '3-5회',
+      advanced: '4-6회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/mixed-grip-deadlift.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/mixed_grip_deadlift.gif'},
+    tags: ['등', '다리', '바벨', '복합운동', '중급자', '그립'],
+    tips: {
+      english: [
+        "Keep the underhand arm straight, with elbow fully extended",
+        "Switch grip sides between sets to prevent muscular imbalances",
+        "Use with caution due to potential injury risks",
+        "Recommended for intermediate to advanced lifters"
+      ],
+      korean: [
+        "언더핸드 팔을 곧게 하고 팔꿈치를 완전히 신전하기",
+        "근육 불균형을 방지하기 위해 세트 간 그립 방향 바꾸기",
+        "잠재적 부상 위험으로 인해 주의하여 사용",
+        "중급자에서 고급자에게 권장"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Allowing bicep to contract in underhand arm",
+        "Not maintaining proper spinal alignment",
+        "Inconsistent grip switching"
+      ],
+      korean: [
+        "언더핸드 팔의 이두근 수축 허용",
+        "적절한 척추 정렬 유지하지 않기",
+        "일관성 없는 그립 전환"
+      ]
+    },
+    alternatives: ['hook-grip-deadlift', 'lifting-straps-deadlift', 'conventional-deadlift']
+  },
+
+  {
+    id: 'block_pull_deadlift',
+    name: {
+      english: 'Block Pull Deadlift',
+      korean: '블록 풀 데드리프트',
+      romanization: 'beullok pul dedeuripeuteu'
+    },
+    description: {
+      english: 'A compound exercise performed with barbell raised on blocks to approximately knee height, creating a partial range of motion deadlift variation',
+      korean: '바벨을 블록 위에 올려 약 무릎 높이로 만들어 부분적인 운동 범위의 데드리프트 변형을 만드는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['둔근', '대퇴사두근'],
+      secondary: ['승모근', '척추기립근', '하부및중간등근'],
+      stabilizers: ['코어', '전완근']
+    },
+    equipment: ['바벨', '웨이트 플레이트', '리프팅 블록'],
+    category: 'compound',
+    bodyParts: ['등', '다리'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Set up barbell on blocks at approximately knee height",
+        "Position feet hip-width apart",
+        "Grip barbell with overhand or mixed grip",
+        "Maintain straight back and engaged core",
+        "Drive through heels and extend hips and knees",
+        "Pull bar in straight vertical line",
+        "Complete extension at top of movement",
+        "Lower with control back to blocks"
+      ],
+      korean: [
+        "바벨을 약 무릎 높이의 블록 위에 설정하기",
+        "발을 골반 너비로 위치시키기",
+        "오버핸드 또는 믹스드 그립으로 바벨 잡기",
+        "곧은 등과 활성화된 코어 유지하기",
+        "뒤꿈치로 밀고 엉덩이와 무릎 신전하기",
+        "바를 곧은 수직선으로 당기기",
+        "동작 상단에서 완전한 신전 완료하기",
+        "통제하며 블록으로 다시 내리기"
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '5세트'
+    },
+    reps: {
+      recommended: '5-8회',
+      beginner: '6-8회',
+      intermediate: '5-6회',
+      advanced: '5회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/block-pull-deadlift.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/block_pull_deadlift.gif'},
+    tags: ['등', '다리', '바벨', '복합운동', '중급자', '부분범위'],
+    tips: {
+      english: [
+        "Supramaximal loading potential",
+        "High specificity of training stimulus",
+        "Lower joint stress compared to conventional deadlift",
+        "Shorter range of motion allows heavier weight"
+      ],
+      korean: [
+        "초최대 로딩 잠재력",
+        "높은 특이성 훈련 자극",
+        "전통적인 데드리프트에 비해 낮은 관절 스트레스",
+        "짧은 운동 범위로 더 무거운 무게 허용"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Incorrect block height setup",
+        "Unnecessary supramaximal loading",
+        "Poor biomechanical positioning"
+      ],
+      korean: [
+        "잘못된 블록 높이 설정",
+        "불필요한 초최대 로딩",
+        "잘못된 생체역학적 위치"
+      ]
+    },
+    alternatives: ['rack-pull', 'conventional-deadlift', 'deficit-deadlift']
+  },
+
+  {
+    id: 'hack_squat',
+    name: {
+      english: 'Hack Squat',
+      korean: '핵 스쿼트',
+      romanization: 'haek seukwoteul'
+    },
+    description: {
+      english: 'A lower body compound movement performed on a machine with highly effective focus on quadriceps and patellar joint extension',
+      korean: '대퇴사두근과 슬개골 관절 신전에 매우 효과적으로 집중하는 머신에서 수행하는 하체 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근', '햄스트링'],
+      secondary: ['종아리', '고관절굴곡근'],
+      stabilizers: ['복근', '척추기립근']
+    },
+    equipment: ['핵 스쿼트 머신'],
+    category: 'compound',
+    bodyParts: ['다리'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        "Position feet slightly narrower than shoulder-width",
+        "Place feet angled outward on machine's footrest",
+        "Position back against padded shoulder support",
+        "Bend hips and knees simultaneously",
+        "Descend until hips are parallel or below parallel to knees",
+        "Drive feet into footrest, extending knees and hips",
+        "Return to starting position"
+      ],
+      korean: [
+        "발을 어깨보다 약간 좁게 위치시키기",
+        "발을 머신의 발받침에 바깥쪽으로 각도를 두어 놓기",
+        "등을 패드가 있는 어깨 지지대에 대기",
+        "엉덩이와 무릎을 동시에 굽히기",
+        "엉덩이가 무릎과 평행하거나 아래까지 하강하기",
+        "발을 발받침으로 밀어 무릎과 엉덩이 신전하기",
+        "시작 자세로 돌아가기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '8-10회',
+      intermediate: '10-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/hack-squat.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['다리', '머신', '복합운동', '초급자', '대퇴사두근'],
+    tips: {
+      english: [
+        "Maintain neutral spine",
+        "Squeeze glutes throughout movement",
+        "Perform in slow, controlled manner",
+        "Novice-friendly with low injury risk"
+      ],
+      korean: [
+        "중립적인 척추 유지",
+        "운동 전체에 걸쳐 둔근 조이기",
+        "천천히 통제된 방식으로 수행",
+        "초보자 친화적이며 낮은 부상 위험"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Internally rotating knees and feet",
+        "Bouncing at bottom of repetition",
+        "Not maintaining proper foot position"
+      ],
+      korean: [
+        "무릎과 발을 안쪽으로 회전",
+        "반복 바닥에서 바운싱",
+        "적절한 발 위치 유지하지 않기"
+      ]
+    },
+    alternatives: ['leg-press', 'goblet-squat', 'front-squat']
+  },
+
+  {
+    id: 'romanian_deadlift',
+    name: {
+      english: 'Romanian Deadlift (RDL)',
+      korean: '루마니안 데드리프트 (RDL)',
+      romanization: 'lumania dedeuripeuteu'
+    },
+    description: {
+      english: 'A closed kinetic chain compound exercise emphasizing posterior chain muscle activation with reduced lower back strain',
+      korean: '하부등 부담을 줄이면서 후방연쇄 근육 활성화를 강조하는 폐쇄 운동사슬 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근', '햄스트링', '척추기립근'],
+      secondary: ['승모근', '능형근', '고관절굴곡근'],
+      stabilizers: ['코어', '전완근', '삼각근']
+    },
+    equipment: ['바벨', '또는 덤벨/케틀벨'],
+    category: 'compound',
+    bodyParts: ['등', '다리'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Stand with feet hip-width apart holding barbell",
+        "Maintain slight knee bend throughout movement",
+        "Hinge at hips while keeping back straight",
+        "Lower barbell while pushing hips back",
+        "Feel stretch in hamstrings",
+        "Drive hips forward to return to starting position",
+        "Squeeze glutes at top of movement"
+      ],
+      korean: [
+        "바벨을 들고 발을 골반 너비로 벌리고 서기",
+        "운동 전체에 걸쳐 무릎을 약간 굽힌 상태 유지",
+        "등을 곧게 하면서 엉덩이에서 굽히기",
+        "엉덩이를 뒤로 밀면서 바벨 내리기",
+        "햄스트링에서 늘어남 느끼기",
+        "엉덩이를 앞으로 밀어 시작 자세로 돌아가기",
+        "동작 상단에서 둔근 조이기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '8-10회',
+      intermediate: '10-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/06/barbell-romanian-deadlift-movement.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/romanian_deadlift.gif'},
+    tags: ['등', '다리', '바벨', '복합운동', '중급자', '후방연쇄'],
+    tips: {
+      english: [
+        "Reduced lower back strain compared to conventional deadlift",
+        "Improved sports-specific athletic capacity",
+        "Enhanced hip mobility",
+        "Keep latissimus dorsi engaged"
+      ],
+      korean: [
+        "전통적인 데드리프트에 비해 낮은 하부등 부담",
+        "스포츠 특화 운동 능력 향상",
+        "고관절 가동성 증진",
+        "광배근을 활성화 상태로 유지"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Excessive knee bend",
+        "Internal shoulder rounding",
+        "Insufficient knee bend"
+      ],
+      korean: [
+        "과도한 무릎 굽힘",
+        "어깨를 안쪽으로 둥글게 하기",
+        "부족한 무릎 굽힘"
+      ]
+    },
+    alternatives: ['conventional-deadlift', 'stiff-leg-deadlift', 'good-morning']
+  },
+
+  {
+    id: 'heel_elevated_squat',
+    name: {
+      english: 'Heel Elevated Squat',
+      korean: '힐 엘리베이티드 스쿼트',
+      romanization: 'hil ellibeitedeul seukwoteul'
+    },
+    description: {
+      english: 'A squat variation performed with heels elevated on a platform that alters exercise mechanics to focus more on quadriceps activation',
+      korean: '플랫폼 위에 발뒤꿈치를 올리고 수행하여 운동 메커니즘을 변경하여 대퇴사두근 활성화에 더 집중하는 스쿼트 변형'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근'],
+      secondary: ['둔근', '햄스트링', '종아리', '척추기립근'],
+      stabilizers: ['복근', '내/외복사근', '코어']
+    },
+    equipment: ['웨지 또는 플랫폼 (1-3인치)', '선택적: 바벨, 덤벨, 케틀벨'],
+    category: 'compound',
+    bodyParts: ['다리'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        "Place heels on 1-3 inch wedge or platform",
+        "Position feet shoulder-width apart",
+        "Maintain upright torso position",
+        "Lower into squat position",
+        "Descend until thighs are parallel to floor",
+        "Drive through elevated heels to return to start",
+        "Focus on quadriceps engagement"
+      ],
+      korean: [
+        "1-3인치 웨지나 플랫폼에 발뒤꿈치 올리기",
+        "발을 어깨 너비로 위치시키기",
+        "똑바른 상체 자세 유지하기",
+        "스쿼트 자세로 내려가기",
+        "허벅지가 바닥과 평행할 때까지 하강하기",
+        "높아진 발뒤꿈치로 밀어 시작점으로 돌아가기",
+        "대퇴사두근 활성화에 집중하기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '10-15회',
+      beginner: '10-12회',
+      intermediate: '12-15회',
+      advanced: '15-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/heel-elevated-squat.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['다리', '맨몸', '복합운동', '초급자', '대퇴사두근', '가동성'],
+    tips: {
+      english: [
+        "Reduced mobility and flexibility requirements",
+        "Reduced spinal column shear force and pressure",
+        "Increased effective range of motion",
+        "Good for muscular imbalance rehabilitation"
+      ],
+      korean: [
+        "감소된 가동성과 유연성 요구사항",
+        "척추 전단력과 압력 감소",
+        "증가된 효과적인 운동 범위",
+        "근육 불균형 재활에 좋음"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Internally rotating knees",
+        "Excessive heel elevation",
+        "Insufficient posterior chain muscle supplementation"
+      ],
+      korean: [
+        "무릎을 안쪽으로 회전",
+        "과도한 발뒤꿈치 높이",
+        "부족한 후방연쇄 근육 보강"
+      ]
+    },
+    alternatives: ['goblet-squat', 'front-squat', 'leg-press']
+  },
+
+  {
+    id: 'battle_ropes',
+    name: {
+      english: 'Battle Ropes',
+      korean: '배틀 로프',
+      romanization: 'baeteul lopeu'
+    },
+    description: {
+      english: 'Highly explosive and power-driven movements using thick weighted ropes that induce significant caloric expenditure and recruit multiple muscle groups',
+      korean: '상당한 칼로리 소모를 유발하고 여러 근육군을 동원하는 두꺼운 가중 로프를 사용한 매우 폭발적이고 파워 중심의 움직임'
+    },
+    targetMuscles: {
+      primary: ['코어 (복직근, 복횡근)', '광배근', '다리근육군'],
+      secondary: ['삼각근', '이두근', '삼두근', '가슴근'],
+      stabilizers: ['능형근', '승모근', '등근육']
+    },
+    equipment: ['배틀 로프 (두꺼운 가중 로프)'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Grip rubberized rope handles with neutral grip",
+        "Stand with shoulder-width stance",
+        "Brace core and align spine neutrally",
+        "Draw ropes upwards",
+        "Explosively pull handles downwards",
+        "Create a wave motion through the ropes",
+        "Repeat until fatigue or time limit reached"
+      ],
+      korean: [
+        "중립 그립으로 고무화된 로프 손잡이 잡기",
+        "어깨 너비로 서기",
+        "코어에 힘주고 척추를 중립으로 정렬하기",
+        "로프를 위로 끌어올리기",
+        "폭발적으로 손잡이를 아래로 당기기",
+        "로프를 통해 파도 동작 만들기",
+        "피로감 또는 시간 제한에 도달할 때까지 반복"
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '5세트'
+    },
+    reps: {
+      recommended: '30-60초',
+      beginner: '20-30초',
+      intermediate: '30-45초',
+      advanced: '45-60초'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/battle-ropes.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['전신', '로프', '복합운동', '중급자', '심폐지구력'],
+    tips: {
+      english: [
+        "High caloric expenditure workout",
+        "Improves cardiovascular fitness",
+        "Enhanced proprioception",
+        "Can use bilateral and unilateral movements"
+      ],
+      korean: [
+        "높은 칼로리 소모 운동",
+        "심혈관 건강 개선",
+        "향상된 고유수용감각",
+        "양측 및 편측 움직임 사용 가능"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Overloading spinal column",
+        "Using overly tight battle ropes",
+        "Creating muscular imbalances"
+      ],
+      korean: [
+        "척추에 과부하 걸기",
+        "너무 팽팽한 배틀 로프 사용",
+        "근육 불균형 만들기"
+      ]
+    },
+    alternatives: ['jumping-jacks', 'burpees', 'mountain-climbers']
+  },
+
+  {
+    id: 'military_press',
+    name: {
+      english: 'Military Press',
+      korean: '밀리터리 프레스',
+      romanization: 'milliteoli peuleseu'
+    },
+    description: {
+      english: 'A classic free weight exercise that holds an important place in upper body push training, targeting all three heads of the deltoid muscle',
+      korean: '상체 푸시 훈련에서 중요한 위치를 차지하는 고전적인 자유 중량 운동으로, 삼각근의 세 부분 모두를 타겟하는 운동'
+    },
+    targetMuscles: {
+      primary: ['삼각근 (세 부분 모두)'],
+      secondary: ['삼두근', '소흉근', '승모근'],
+      stabilizers: ['코어', '회전근개', '다리']
+    },
+    equipment: ['바벨', '스쿼트 랙 또는 파워 케이지'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Set barbell at clavicle height in rack",
+        "Grip barbell shoulder-width apart, palms facing up",
+        "Un-rack and position barbell parallel to neck/clavicles",
+        "Press barbell overhead, stopping just short of full elbow extension",
+        "Squeeze deltoids at top of movement",
+        "Slowly lower barbell back to starting position"
+      ],
+      korean: [
+        "랙에서 바벨을 쇄골 높이로 설정하기",
+        "어깨 너비로 바벨을 잡고, 손바닥이 위를 향하게 하기",
+        "바벨을 언랙하여 목/쇄골과 평행하게 위치시키기",
+        "팔꿈치 완전 신전 직전까지 바벨을 머리 위로 누르기",
+        "동작 상단에서 삼각근 조이기",
+        "천천히 바벨을 시작 자세로 다시 내리기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '6-8회',
+      intermediate: '8-10회',
+      advanced: '10-12회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/military-press.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/military_press.gif'},
+    tags: ['어깨', '팔', '바벨', '복합운동', '중급자'],
+    tips: {
+      english: [
+        "Maintain neutral spine throughout movement",
+        "Keep core tight for stability",
+        "Avoid using legs to push press",
+        "Can be performed seated or standing"
+      ],
+      korean: [
+        "운동 전체에 걸쳐 중립적인 척추 유지",
+        "안정성을 위해 코어를 단단히 유지",
+        "푸시 프레스를 위해 다리 사용 피하기",
+        "앉아서 또는 서서 수행 가능"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Using legs to generate momentum",
+        "Improper spinal posture (arching back)",
+        "Uneven barbell movement"
+      ],
+      korean: [
+        "추진력 생성을 위해 다리 사용",
+        "부적절한 척추 자세 (등 뒤로 젖히기)",
+        "불균등한 바벨 움직임"
+      ]
+    },
+    alternatives: ['overhead-press', 'dumbbell-shoulder-press', 'push-press']
+  },
+
+  {
+    id: 'trap_bar_deadlift',
+    name: {
+      english: 'Trap Bar Deadlift',
+      korean: '트랩 바 데드리프트',
+      romanization: 'teulaep ba dedeuripeuteu'
+    },
+    description: {
+      english: 'A closed kinetic chain exercise performed using a hexagonal barbell, focusing on full-body strength and power development with reduced spinal loading',
+      korean: '육각형 바벨을 사용하여 수행하는 폐쇄 운동사슬 운동으로, 척추 부하를 줄이면서 전신 근력과 파워 개발에 집중하는 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '승모근', '둔근', '대퇴사두근'],
+      secondary: ['이두근', '삼각근', '척추기립근', '고관절내/외전근'],
+      stabilizers: ['종아리', '코어', '하부등근']
+    },
+    equipment: ['트랩/헥스 바벨', '웨이트 플레이트'],
+    category: 'compound',
+    bodyParts: ['등', '다리'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        "Position feet hip-width apart inside hex barbell",
+        "Grip handles in neutral position",
+        "Brace core and maintain neutral spine",
+        "Push through legs to lift torso and barbell",
+        "Extend hips near lockout",
+        "Allow shoulders to fall back naturally",
+        "Lower weight back to starting position"
+      ],
+      korean: [
+        "헥스 바벨 안쪽에 발을 골반 너비로 위치시키기",
+        "중립 위치로 손잡이 잡기",
+        "코어에 힘주고 중립적인 척추 유지하기",
+        "다리로 밀어 상체와 바벨 들어올리기",
+        "락아웃 근처에서 엉덩이 신전하기",
+        "어깨가 자연스럽게 뒤로 떨어지도록 하기",
+        "시작 자세로 무게 다시 내리기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '3-8회',
+      beginner: '5-8회',
+      intermediate: '4-6회',
+      advanced: '3-5회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/trap-bar-deadlift.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/trap_bar_deadlift.gif'},
+    tags: ['등', '다리', '트랩바', '복합운동', '초급자', '전신'],
+    tips: {
+      english: [
+        "Improved injury prevention compared to conventional deadlift",
+        "Enhanced trapezius activation",
+        "Reduced spinal loading",
+        "Easier mechanical execution for beginners"
+      ],
+      korean: [
+        "전통적인 데드리프트에 비해 향상된 부상 예방",
+        "강화된 승모근 활성화",
+        "감소된 척추 부하",
+        "초보자를 위한 더 쉬운 메커니즘 실행"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Not maintaining neutral spine",
+        "Rushing the movement",
+        "Improper grip on handles"
+      ],
+      korean: [
+        "중립적인 척추 유지하지 않기",
+        "동작을 서두르기",
+        "손잡이를 부적절하게 잡기"
+      ]
+    },
+    alternatives: ['conventional-deadlift', 'sumo-deadlift', 'romanian-deadlift']
+  },
+
+  {
+    id: 'rack_pull',
+    name: {
+      english: 'Rack Pull',
+      korean: '랙 풀',
+      romanization: 'laek pul'
+    },
+    description: {
+      english: 'A short range of motion compound exercise using a barbell rack to train back and posterior chain muscles with higher resistance loading potential',
+      korean: '바벨 랙을 사용하여 등과 후방연쇄 근육을 훈련하는 짧은 운동 범위의 복합 운동으로, 더 높은 저항 부하 잠재력을 가짐'
+    },
+    targetMuscles: {
+      primary: ['승모근', '광배근', '능형근', '둔근', '척추기립근'],
+      secondary: ['전완근', '삼각근', '햄스트링'],
+      stabilizers: ['이두근', '복사근', '코어안정근']
+    },
+    equipment: ['바벨', '웨이트 플레이트', '파워 랙 또는 스쿼트 랙'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Position barbell 3-4 inches below hip height in rack",
+        "Load barbell to 7-9 RPE (1-5 rep range)",
+        "Grip barbell shoulder-width apart",
+        "Bend hips and knees",
+        "Lift barbell off rack pins",
+        "Push chest out, maintain neutral spine",
+        "Extend hips and knees to full position",
+        "Lower barbell by hinging at hips"
+      ],
+      korean: [
+        "랙에서 바벨을 엉덩이 높이 3-4인치 아래에 위치시키기",
+        "바벨을 7-9 RPE로 로드하기 (1-5회 범위)",
+        "어깨 너비로 바벨 잡기",
+        "엉덩이와 무릎 굽히기",
+        "랙 핀에서 바벨 들어올리기",
+        "가슴을 내밀고 중립적인 척추 유지하기",
+        "엉덩이와 무릎을 완전한 위치까지 신전하기",
+        "엉덩이에서 굽혀 바벨 내리기"
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '5세트'
+    },
+    reps: {
+      recommended: '1-5회',
+      beginner: '3-5회',
+      intermediate: '2-4회',
+      advanced: '1-3회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/rack-pull.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/rack_pull.gif'},
+    tags: ['등', '바벨', '복합운동', '중급자', '부분범위'],
+    tips: {
+      english: [
+        "Significant muscle hypertrophy potential",
+        "Lower injury risk than full deadlift",
+        "Shorter range of motion allows heavier loading",
+        "Focus on posterior chain development"
+      ],
+      korean: [
+        "상당한 근육 비대 잠재력",
+        "풀 데드리프트보다 낮은 부상 위험",
+        "짧은 운동 범위로 더 무거운 로딩 허용",
+        "후방연쇄 개발에 집중"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Setting bar too high or too low",
+        "Using excessive weight too early",
+        "Poor spinal alignment"
+      ],
+      korean: [
+        "바를 너무 높거나 낮게 설정",
+        "너무 일찍 과도한 무게 사용",
+        "잘못된 척추 정렬"
+      ]
+    },
+    alternatives: ['block-pull', 'conventional-deadlift', 'shrug']
+  },
+
+  {
+    id: 'wide_grip_bench_press',
+    name: {
+      english: 'Wide Grip Bench Press',
+      korean: '와이드 그립 벤치 프레스',
+      romanization: 'waideu geurip benchi peuleseu'
+    },
+    description: {
+      english: 'A variation of traditional bench press with hands placed wider than shoulder width, focusing on enhanced pectoral muscle activation',
+      korean: '어깨보다 넓게 손을 위치시킨 전통적인 벤치 프레스의 변형으로, 강화된 가슴근 활성화에 집중하는 운동'
+    },
+    targetMuscles: {
+      primary: ['대흉근', '소흉근'],
+      secondary: ['삼두근', '전거근', '전면삼각근'],
+      stabilizers: ['중간및후면삼각근', '이두근', '복근', '둔근']
+    },
+    equipment: ['바벨', '플랫 벤치'],
+    category: 'compound',
+    bodyParts: ['가슴'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Lie flat on bench with shoulder blades retracted",
+        "Arch back slightly while maintaining contact with bench",
+        "Place hands 1.5-2x shoulder width apart",
+        "Unrack barbell",
+        "Lower bar to mid-chest/sternum",
+        "Press bar upward until arms are nearly fully extended",
+        "Repeat for desired repetitions"
+      ],
+      korean: [
+        "견갑골을 수축하고 벤치에 평평하게 누우기",
+        "벤치와 접촉을 유지하면서 등을 약간 아치하기",
+        "어깨 너비의 1.5-2배로 손 위치시키기",
+        "바벨 언랙하기",
+        "바를 가슴 중간/흉골까지 내리기",
+        "팔이 거의 완전히 신전될 때까지 바 위로 누르기",
+        "원하는 반복 횟수만큼 반복하기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '6-8회',
+      intermediate: '8-10회',
+      advanced: '10-12회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/wide-grip-bench-press.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide_grip_bench_press.gif'},
+    tags: ['가슴', '바벨', '복합운동', '중급자', '와이드그립'],
+    tips: {
+      english: [
+        "Wider grip provides more stable base",
+        "Reduces range of motion compared to standard bench",
+        "Allows lifting slightly heavier weights",
+        "Focus on proper hand placement for optimal muscle engagement"
+      ],
+      korean: [
+        "와이드 그립이 더 안정적인 기반 제공",
+        "표준 벤치에 비해 운동 범위 감소",
+        "약간 더 무거운 무게 들기 허용",
+        "최적의 근육 활성화를 위한 적절한 손 위치에 집중"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Excessively wide grip (beyond twice shoulder width)",
+        "Using suicide grip (thumbless grip)",
+        "Poor form compromising safety"
+      ],
+      korean: [
+        "과도하게 넓은 그립 (어깨 너비의 2배 이상)",
+        "수어사이드 그립 (엄지 없는 그립) 사용",
+        "안전을 해치는 잘못된 자세"
+      ]
+    },
+    alternatives: ['standard-bench-press', 'dumbbell-bench-press', 'incline-bench-press']
+  },
+
+  {
+    id: 'dumbbell_devils_press',
+    name: {
+      english: 'Dumbbell Devil\'s Press',
+      korean: '덤벨 데빌스 프레스',
+      romanization: 'deombeol debilseu peuleseu'
+    },
+    description: {
+      english: 'An explosive full body compound exercise that activates the entirety of the exerciser\'s musculature in a single streamlined movement',
+      korean: '단일한 유선형 움직임으로 운동자의 전체 근육계를 활성화하는 폭발적인 전신 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['승모근', '광배근', '전거근', '삼각근', '가슴근'],
+      secondary: ['둔근', '대퇴사두근', '삼두근'],
+      stabilizers: ['복근', '척추기립근', '이두근']
+    },
+    equipment: ['덤벨 2개 (동일한 무게)'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        "Grip dumbbells and stand with feet shoulder-width apart",
+        "Lower into a plank/push-up position, keeping dumbbells in hand",
+        "Perform a push-up",
+        "Explosively launch back to standing position",
+        "Perform a snatch movement, launching dumbbells overhead",
+        "Lower dumbbells back to starting position in controlled manner"
+      ],
+      korean: [
+        "덤벨을 잡고 발을 어깨 너비로 벌리고 서기",
+        "덤벨을 손에 들고 플랭크/푸시업 자세로 내려가기",
+        "푸시업 수행하기",
+        "폭발적으로 서있는 자세로 돌아가기",
+        "스내치 움직임을 수행하여 덤벨을 머리 위로 발사하기",
+        "통제된 방식으로 덤벨을 시작 자세로 다시 내리기"
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '추천하지 않음',
+      intermediate: '3세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '5-10회',
+      beginner: '추천하지 않음',
+      intermediate: '5-6회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/02/dumbbell-devils-press-movement.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell_devils_press.gif'},
+    tags: ['전신', '덤벨', '복합운동', '고급자', '폭발력', '심폐지구력'],
+    tips: {
+      english: [
+        "Improved explosiveness and athletic performance",
+        "Enhanced cardiovascular improvements",
+        "Highly efficient full-body training",
+        "High-intensity exercise requiring proper conditioning"
+      ],
+      korean: [
+        "향상된 폭발력과 운동 능력",
+        "강화된 심혈관 개선",
+        "매우 효율적인 전신 훈련",
+        "적절한 컨디셔닝이 필요한 고강도 운동"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Higher injury risk due to complexity",
+        "Using excessive weight",
+        "Poor form during explosive movements"
+      ],
+      korean: [
+        "복잡성으로 인한 높은 부상 위험",
+        "과도한 무게 사용",
+        "폭발적 움직임 중 잘못된 자세"
+      ]
+    },
+    alternatives: ['burpee', 'man-maker', 'thruster']
+  },
+
+  {
+    id: 'drag_curl',
+    name: {
+      english: 'Drag Curl',
+      korean: '드래그 컬',
+      romanization: 'deulaegeu keol'
+    },
+    description: {
+      english: 'A bicep isolation exercise that maximizes mechanical tension and bicep muscle hypertrophy with a unique movement pattern',
+      korean: '독특한 움직임 패턴으로 기계적 긴장과 이두근 비대를 최대화하는 이두근 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두근 (양쪽 갈래)'],
+      secondary: ['상완근'],
+      stabilizers: ['전완근']
+    },
+    equipment: ['바벨', '덤벨', '또는 케틀벨'],
+    category: 'isolation',
+    bodyParts: ['팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Stand with feet shoulder-width apart, spine neutral",
+        "Hold weight with supinated (palms up) grip",
+        "Curl weight upward while keeping elbows behind torso",
+        "Drag bar/weights close to body, raising to sternum level",
+        "Squeeze biceps at top of movement",
+        "Slowly lower weight back to starting position"
+      ],
+      korean: [
+        "발을 어깨 너비로 벌리고 척추를 중립으로 서기",
+        "회외 (손바닥 위) 그립으로 무게 잡기",
+        "팔꿈치를 상체 뒤에 유지하면서 무게를 위로 컬하기",
+        "바/무게를 몸에 가깝게 끌어당겨 흉골 높이까지 올리기",
+        "동작 상단에서 이두근 조이기",
+        "천천히 무게를 시작 자세로 다시 내리기"
+      ]
+    },
+    sets: {
+      recommended: '3-6세트',
+      beginner: '3세트',
+      intermediate: '4-5세트',
+      advanced: '5-6세트'
+    },
+    reps: {
+      recommended: '6-20회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/drag-curl.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['팔', '바벨', '고립운동', '중급자', '이두근'],
+    tips: {
+      english: [
+        "Perform after compound exercises",
+        "Focus on controlled movement",
+        "Minimize body swing/momentum",
+        "Use approximately 50% of one-rep max barbell row weight"
+      ],
+      korean: [
+        "복합 운동 후에 수행",
+        "통제된 움직임에 집중",
+        "몸의 흔들림/반동 최소화",
+        "바벨 로우 1RM의 약 50% 무게 사용"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Using excessive weight",
+        "Swinging body to lift weight",
+        "Not maintaining proper form"
+      ],
+      korean: [
+        "과도한 무게 사용",
+        "무게를 들기 위해 몸 흔들기",
+        "적절한 자세 유지하지 않기"
+      ]
+    },
+    alternatives: ['standard-bicep-curl', 'hammer-curl', 'preacher-curl']
+  },
+
+  {
+    id: 'concentration_curl',
+    name: {
+      english: 'Concentration Curl',
+      korean: '컨센트레이션 컬',
+      romanization: 'keonseuteuleisyeon keol'
+    },
+    description: {
+      english: 'A pull type isolation exercise performed with a free weight that provides highly targeted bicep muscle activation without deltoid or pectoral involvement',
+      korean: '삼각근이나 가슴근의 개입 없이 매우 집중된 이두근 활성화를 제공하는 자유 중량으로 수행하는 당김형 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두근 (장두)', '이두근 (단두)'],
+      secondary: ['상완근'],
+      stabilizers: ['전완근']
+    },
+    equipment: ['덤벨', '선택적: EZ 컬 바'],
+    category: 'isolation',
+    bodyParts: ['팔'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        "Sit with legs spread",
+        "Lean forward",
+        "Position arm beneath torso",
+        "Curl weight slowly and controlled",
+        "Focus on bicep muscle activation",
+        "Squeeze biceps at top of movement"
+      ],
+      korean: [
+        "다리를 벌리고 앉기",
+        "앞으로 기울이기",
+        "팔을 상체 아래에 위치시키기",
+        "천천히 통제하며 무게 컬하기",
+        "이두근 활성화에 집중하기",
+        "동작 상단에서 이두근 조이기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '8-15회',
+      beginner: '8-10회',
+      intermediate: '10-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/concentration-curl.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['팔', '덤벨', '고립운동', '초급자', '이두근'],
+    tips: {
+      english: [
+        "Athletic strength improvement",
+        "Enhanced muscular hypertrophy",
+        "Improved neuromuscular connection",
+        "Eliminates arm swinging"
+      ],
+      korean: [
+        "운동 근력 향상",
+        "강화된 근육 비대",
+        "향상된 신경근육 연결",
+        "팔 흔들림 제거"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Using momentum to lift weight",
+        "Using barbell (increases wrist injury risk)",
+        "Not maintaining controlled movement"
+      ],
+      korean: [
+        "무게를 들기 위해 반동 사용",
+        "바벨 사용 (손목 부상 위험 증가)",
+        "통제된 움직임 유지하지 않기"
+      ]
+    },
+    alternatives: ['standard-bicep-curl', 'hammer-curl', 'preacher-curl']
+  },
+
+  {
+    id: 'bear_crawl',
+    name: {
+      english: 'Bear Crawl',
+      korean: '베어 크롤',
+      romanization: 'beeo keulol'
+    },
+    description: {
+      english: 'A compound calisthenic exercise favored by athletes for its lack of equipment requirements and variable training intensity, enhancing agility and core strength',
+      korean: '장비 요구사항이 없고 가변적인 훈련 강도로 운동선수들이 선호하는 복합 칼리스테닉 운동으로, 민첩성과 코어 힘을 강화'
+    },
+    targetMuscles: {
+      primary: ['복부안정근', '삼각근', '대퇴사두근', '등근육'],
+      secondary: ['둔근', '햄스트링'],
+      stabilizers: ['코어', '종아리', '전완근']
+    },
+    equipment: ['맨몸'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        "Start in a quadruped position (hands and feet on ground)",
+        "Maintain a neutral spine",
+        "Crawl forward by moving opposite arm and leg simultaneously",
+        "Keep core engaged throughout movement",
+        "Maintain low position without knees touching ground"
+      ],
+      korean: [
+        "네발 자세로 시작 (손과 발이 바닥에)",
+        "중립적인 척추 유지하기",
+        "반대편 팔과 다리를 동시에 움직여 앞으로 기어가기",
+        "운동 전체에 걸쳐 코어 활성화 유지",
+        "무릎이 바닥에 닿지 않게 낮은 자세 유지"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '15-30초 또는 10-20스텝',
+      beginner: '15-20초',
+      intermediate: '20-25초',
+      advanced: '25-30초'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/bear-crawl.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['전신', '맨몸', '복합운동', '초급자', '코어', '민첩성'],
+    tips: {
+      english: [
+        "Athletic performance improvement",
+        "Enhanced core strength development",
+        "Cardiovascular conditioning",
+        "Can be performed at varying intensities"
+      ],
+      korean: [
+        "운동 성능 향상",
+        "강화된 코어 힘 개발",
+        "심혈관 컨디셔닝",
+        "다양한 강도로 수행 가능"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Allowing knees to touch ground",
+        "Moving too fast without control",
+        "Not maintaining neutral spine"
+      ],
+      korean: [
+        "무릎이 바닥에 닿도록 허용",
+        "통제 없이 너무 빠르게 움직이기",
+        "중립적인 척추 유지하지 않기"
+      ]
+    },
+    alternatives: ['mountain-climber', 'plank', 'crab-walk']
+  },
+
+  {
+    id: 'kettlebell_single_arm_swing',
+    name: {
+      english: 'Kettlebell Single Arm Swing',
+      korean: '케틀벨 원암 스윙',
+      romanization: 'keteulbeol wonam seuwing'
+    },
+    description: {
+      english: 'A functional compound exercise involving explosive, dynamic movement targeting multiple muscle groups with unilateral training benefits',
+      korean: '편측 훈련 이점과 함께 여러 근육군을 타겟하는 폭발적이고 역동적인 움직임을 포함하는 기능적 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근', '삼각근 (전/중/후)'],
+      secondary: ['광배근', '승모근', '능형근', '복근'],
+      stabilizers: ['복사근', '전완근', '종아리', '척추기립근']
+    },
+    equipment: ['케틀벨', '선택적: 리프팅 글러브'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Place kettlebell on ground between feet",
+        "Stand with feet shoulder-width apart",
+        "Bend at hips and knees, grip kettlebell with one hand",
+        "Keep back straight, core engaged",
+        "Explosively thrust hips forward",
+        "Swing kettlebell up to chest height",
+        "Return to starting position",
+        "Alternate sides between sets"
+      ],
+      korean: [
+        "케틀벨을 발 사이 바닥에 놓기",
+        "발을 어깨 너비로 벌리고 서기",
+        "엉덩이와 무릎을 굽혀 한 손으로 케틀벨 잡기",
+        "등을 곧게 하고 코어 활성화하기",
+        "폭발적으로 엉덩이를 앞으로 밀기",
+        "케틀벨을 가슴 높이까지 스윙하기",
+        "시작 자세로 돌아가기",
+        "세트 간 양쪽 교대하기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '10-20회 (각 팔)',
+      beginner: '10-12회 (각 팔)',
+      intermediate: '12-15회 (각 팔)',
+      advanced: '15-20회 (각 팔)'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/kettlebell-single-arm-swing.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['전신', '케틀벨', '복합운동', '중급자', '폭발력', '편측'],
+    tips: {
+      english: [
+        "Improves athletic power output",
+        "Enhances muscular flexibility",
+        "Provides cardiovascular stimulation",
+        "Switch sides to prevent muscular imbalances"
+      ],
+      korean: [
+        "운동 파워 출력 향상",
+        "근육 유연성 강화",
+        "심혈관 자극 제공",
+        "근육 불균형 방지를 위해 양쪽 교대"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Using arms to lift instead of hip drive",
+        "Swinging kettlebell too high",
+        "Not maintaining core engagement"
+      ],
+      korean: [
+        "고관절 드라이브 대신 팔로 들기",
+        "케틀벨을 너무 높이 스윙",
+        "코어 활성화 유지하지 않기"
+      ]
+    },
+    alternatives: ['two-arm-kettlebell-swing', 'dumbbell-swing', 'cable-pull-through']
+  },
+
+  {
+    id: 'diamond_pushup',
+    name: {
+      english: 'Diamond Push-Up',
+      korean: '다이아몬드 푸시업',
+      romanization: 'daiamondeu pusieoep'
+    },
+    description: {
+      english: 'A more sophisticated version of traditional push-up performed with hands positioned close together in a diamond shape, targeting triceps more effectively',
+      korean: '손을 다이아몬드 모양으로 가깝게 위치시켜 수행하는 전통적인 푸시업의 더 정교한 버전으로, 삼두근을 더 효과적으로 타겟'
+    },
+    targetMuscles: {
+      primary: ['삼두근'],
+      secondary: ['가슴근', '삼각근', '전거근'],
+      stabilizers: ['코어', '둔근', '햄스트링', '대퇴사두근', '종아리']
+    },
+    equipment: ['맨몸'],
+    category: 'compound',
+    bodyParts: ['팔', '가슴'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        "Start in a high plank position with feet parallel to hips",
+        "Place hands close together under chest in diamond/triangular configuration",
+        "Keep body tight by squeezing thighs and glutes",
+        "Lower chest toward ground, keeping elbows pointing back",
+        "Pause briefly at bottom of movement",
+        "Push body back up until elbows are straight"
+      ],
+      korean: [
+        "발이 엉덩이와 평행한 하이 플랭크 자세로 시작",
+        "가슴 아래에 손을 다이아몬드/삼각형 모양으로 가깝게 놓기",
+        "허벅지와 둔근을 조여 몸을 단단히 하기",
+        "팔꿈치가 뒤를 향하게 하며 가슴을 바닥으로 내리기",
+        "동작 바닥에서 잠깐 멈추기",
+        "팔꿈치가 곧을 때까지 몸을 다시 밀어올리기"
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4세트'
+    },
+    reps: {
+      recommended: '5-15회',
+      beginner: '5-8회',
+      intermediate: '8-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/diamond-push-up.gif'
+    ,
+      gifUnavailable: true},
+    tags: ['팔', '가슴', '맨몸', '복합운동', '중급자', '삼두근'],
+    tips: {
+      english: [
+        "Best triceps exercise according to American Council on Exercise",
+        "Maintain straight body line",
+        "Keep elbows close to body",
+        "Engage core throughout movement"
+      ],
+      korean: [
+        "미국 운동 협회에 따르면 최고의 삼두근 운동",
+        "곧은 몸 라인 유지",
+        "팔꿈치를 몸에 가깝게 유지",
+        "운동 전체에 걸쳐 코어 활성화"
+      ]
+    },
+    commonMistakes: {
+      english: [
+        "Hands positioned too far forward",
+        "Elbows flaring out",
+        "Dropping hips",
+        "Progressing too quickly"
+      ],
+      korean: [
+        "손을 너무 앞으로 위치",
+        "팔꿈치 벌어지기",
+        "엉덩이 떨어뜨리기",
+        "너무 빠르게 진행"
+      ]
+    },
+    alternatives: ['regular-pushup', 'tricep-dips', 'close-grip-pushup']
+  },
+
+  // Final exercises from systematic extraction (pages 83-85)
+  {
+    id: 'wide_stance_squat',
+    name: {
+      english: 'Wide Stance Squat',
+      korean: '와이드 스탠스 스쿼트',
+      romanization: 'waideu seutaenseu seukwoteu'
+    },
+    description: {
+      english: 'A squat variation performed with feet placed 1.5 to 2 times hip width, with toes pointed slightly outward, targeting glutes and adductors more effectively',
+      korean: '발을 엉덩이 너비의 1.5-2배로 벌리고 발가락을 약간 바깥쪽으로 향하게 하여 수행하는 스쿼트 변형으로, 둔근과 내전근을 더 효과적으로 타겟'
+    },
+    targetMuscles: {
+      primary: ['둔근', '대내전근'],
+      secondary: ['대퇴사두근', '햄스트링'],
+      stabilizers: ['고관절 내전근']
+    },
+    equipment: ['맨몸', '바벨 (선택사항)'],
+    category: 'compound',
+    bodyParts: ['다리', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Position feet wider than shoulder-width',
+        'Point toes slightly outward',
+        'Maintain vertical spine',
+        'Lower body by bending knees and hips',
+        'Descend until thighs are parallel or below parallel',
+        'Drive through heels to return to starting position'
+      ],
+      korean: [
+        '발을 어깨 너비보다 넓게 위치',
+        '발가락을 약간 바깥쪽으로 향하게',
+        '척추를 수직으로 유지',
+        '무릎과 고관절을 굽혀 몸을 낮추기',
+        '허벅지가 평행하거나 그보다 낮을 때까지 내려가기',
+        '발뒤꿈치로 밀어 시작 자세로 돌아오기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '8-10회',
+      intermediate: '10-12회',
+      advanced: '12-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wide-stance-squat/'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide_stance_squat.gif'},
+    tags: ['다리', '둔근', '복합운동', '중급', '넓은스탠스'],
+    tips: {
+      english: [
+        'The ideal squat stance provides greatest range of motion without compromising form',
+        'Focus on maintaining proper form',
+        'Adjust stance based on individual biomechanics',
+        'Increased glute muscle activation compared to narrow stance'
+      ],
+      korean: [
+        '이상적인 스쿼트 자세는 폼을 손상시키지 않으면서 최대 가동범위를 제공',
+        '적절한 폼 유지에 집중',
+        '개인의 생체역학에 따라 스탠스 조정',
+        '좁은 스탠스에 비해 둔근 활성화 증가'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Knee buckling inward',
+        'Insufficient hip mobility',
+        'Poor ankle flexibility',
+        'Losing spine neutrality'
+      ],
+      korean: [
+        '무릎이 안쪽으로 굽어짐',
+        '고관절 가동성 부족',
+        '발목 유연성 부족',
+        '척추 중립성 상실'
+      ]
+    },
+    alternatives: [
+      'Goblet Squat',
+      'Sumo Squat',
+      'Regular Squat'
+    ]
+  },
+
+  {
+    id: 'tempo_bench_press',
+    name: {
+      english: 'Tempo Bench Press',
+      korean: '템포 벤치 프레스',
+      romanization: 'tempo benchi peuleseu'
+    },
+    description: {
+      english: 'A bench press variation that alters the timing of eccentric and concentric movements, typically using a 3010 tempo (3 seconds lowering, 1 second lifting) to enhance muscle activation and time under tension',
+      korean: '편심성과 동심성 움직임의 타이밍을 변화시킨 벤치 프레스 변형으로, 일반적으로 3010 템포(3초 낮추기, 1초 올리기)를 사용하여 근육 활성화와 긴장 시간을 향상'
+    },
+    targetMuscles: {
+      primary: ['가슴근', '삼두근', '삼각근'],
+      secondary: ['팔 근육', '몸통 근육'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨', '벤치'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔', '어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Lie on a bench with barbell',
+        'Lower bar to chest over 3 seconds (eccentric phase)',
+        'Pause briefly at bottom',
+        'Press bar up quickly in 1 second (concentric phase)',
+        'Repeat without pausing between reps'
+      ],
+      korean: [
+        '벤치에 누워 바벨 잡기',
+        '3초에 걸쳐 바를 가슴으로 낮추기 (편심성 단계)',
+        '바닥에서 잠깐 정지',
+        '1초에 빠르게 바를 위로 밀어 올리기 (동심성 단계)',
+        '반복 사이에 정지하지 않고 반복'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '4-12회',
+      beginner: '8-12회',
+      intermediate: '6-10회',
+      advanced: '4-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/barbell-bench-press.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_bench_press.gif'},
+    tags: ['가슴', '팔', '복합운동', '중급', '템포', '시간압박'],
+    tips: {
+      english: [
+        'Enhances muscle activation through controlled movement',
+        'Increases time under tension for muscle growth',
+        'Improves bar control and stability',
+        'Tempo appears as four consecutive numbers: eccentric, rest, concentric, pause'
+      ],
+      korean: [
+        '통제된 움직임을 통해 근육 활성화 향상',
+        '근육 성장을 위한 긴장 시간 증가',
+        '바 컨트롤과 안정성 향상',
+        '템포는 네 개의 연속 숫자로 표시: 편심성, 휴식, 동심성, 정지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Inconsistent tempo timing',
+        'Bouncing bar off chest',
+        'Poor bar path control',
+        'Rushing through eccentric phase'
+      ],
+      korean: [
+        '일관성 없는 템포 타이밍',
+        '가슴에서 바를 튕기기',
+        '바 경로 컨트롤 부족',
+        '편심성 단계를 급하게 진행'
+      ]
+    },
+    alternatives: [
+      'Regular Bench Press',
+      'Dumbbell Bench Press',
+      'Incline Bench Press'
+    ]
+  },
+
+  // Exercises from pages 60-69 (systematic extraction continuation)
+  {
+    id: 'tempo_squats',
+    name: {
+      english: 'Tempo Squats',
+      korean: '템포 스쿼트',
+      romanization: 'tempo seukwoteu'
+    },
+    description: {
+      english: 'Conventional barbell back squats performed with the eccentric or descending portion of the movement slowed down to a predetermined length of time, typically 4 seconds',
+      korean: '편심성 또는 하강 부분을 미리 정해진 시간(일반적으로 4초)으로 천천히 수행하는 기존 바벨 백 스쿼트'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '햄스트링', '둔근'],
+      secondary: ['코어'],
+      stabilizers: ['척추기립근']
+    },
+    equipment: ['바벨', '스쿼트 랙'],
+    category: 'compound',
+    bodyParts: ['다리', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up like a conventional back squat',
+        'Descend slowly over a predetermined time (typically 4 seconds)',
+        'Move hips and knees simultaneously',
+        'Avoid pausing in the middle of the movement',
+        'Maintain even, controlled descent',
+        'Return to starting position'
+      ],
+      korean: [
+        '기존 백 스쿼트처럼 설정',
+        '미리 정해진 시간(일반적으로 4초)에 걸쳐 천천히 하강',
+        '고관절과 무릎을 동시에 움직이기',
+        '동작 중간에 정지하지 않기',
+        '균등하고 통제된 하강 유지',
+        '시작 자세로 복귀'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '8-10회',
+      intermediate: '6-8회',
+      advanced: '5-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/squat-tempo-4010.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_squats.gif'},
+    tags: ['다리', '둔근', '복합운동', '중급', '템포', '시간압박'],
+    tips: {
+      english: [
+        'Increased time under tension for muscle development',
+        'Improved exercise mechanics and biomechanical awareness',
+        'Diagnostic tool for biomechanical issues',
+        'Tempo notation: 4010 means 4 seconds eccentric, 0 pause, 1 second concentric, 0 between reps'
+      ],
+      korean: [
+        '근육 발달을 위한 긴장 시간 증가',
+        '운동 역학과 생체역학적 인식 향상',
+        '생체역학적 문제에 대한 진단 도구',
+        '템포 표기법: 4010은 편심성 4초, 정지 0초, 동심성 1초, 반복 간 0초 의미'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Braking at the knee',
+        'Moving hips and knees independently',
+        'Failing to maintain consistent tempo',
+        'Inconsistent timing throughout set'
+      ],
+      korean: [
+        '무릎에서 제동',
+        '고관절과 무릎을 독립적으로 움직임',
+        '일정한 템포 유지 실패',
+        '세트 전반에 걸친 일관성 없는 타이밍'
+      ]
+    },
+    alternatives: [
+      'Regular Squat',
+      'Pause Squats',
+      'Box Squats'
+    ]
+  },
+
+  {
+    id: 'deck_of_cards_pushups',
+    name: {
+      english: 'Deck of Cards Push Ups',
+      korean: '카드덱 푸시업',
+      romanization: 'kadeudek pusieoep'
+    },
+    description: {
+      english: 'A bodyweight exercise program where the number of push-ups performed corresponds to the value of cards drawn from a shuffled deck, typically totaling around 244 push-ups',
+      korean: '섞인 카드 덱에서 뽑은 카드의 값에 따라 수행하는 푸시업 수가 정해지는 맨몸 운동 프로그램으로, 일반적으로 총 244개의 푸시업'
+    },
+    targetMuscles: {
+      primary: ['가슴근', '삼각근', '삼두근'],
+      secondary: [],
+      stabilizers: ['전거근', '복직근']
+    },
+    equipment: ['카드 덱', '운동 매트 (선택사항)'],
+    category: 'isolation',
+    bodyParts: ['가슴', '팔', '어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Shuffle a standard deck of playing cards',
+        'Draw cards one at a time',
+        'Perform push-ups based on card value:',
+        'Ace/Jack = 1 push-up',
+        'Queen = 2 push-ups',
+        'King = 3 push-ups',
+        'Number cards = Face value (2-10)',
+        'Jokers = Rest period'
+      ],
+      korean: [
+        '표준 플레잉 카드 덱을 섞기',
+        '카드를 하나씩 뽑기',
+        '카드 값에 따라 푸시업 수행:',
+        '에이스/잭 = 1개',
+        '퀸 = 2개',
+        '킹 = 3개',
+        '숫자 카드 = 액면가 (2-10개)',
+        '조커 = 휴식 시간'
+      ]
+    },
+    sets: {
+      recommended: '1덱 완료',
+      beginner: '하프덱 또는 카드당 절반',
+      intermediate: '1덱 완료',
+      advanced: '2덱 또는 카드당 2배'
+    },
+    reps: {
+      recommended: '~244개 (전체 덱)',
+      beginner: '~122개 (절반)',
+      intermediate: '~244개',
+      advanced: '~488개 (2배)'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/deck-of-cards-push-ups/'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deck_of_cards_pushups.gif'},
+    tags: ['가슴', '팔', '맨몸', '중급', '지구력', '카드게임'],
+    tips: {
+      english: [
+        'Not recommended as standalone long-term training program',
+        'Best for improving push-up endurance',
+        'Useful when equipment is unavailable',
+        'Can assign different push-up types to card suits',
+        'Adjust repetition volume based on fitness level'
+      ],
+      korean: [
+        '독립적인 장기 훈련 프로그램으로는 권장하지 않음',
+        '푸시업 지구력 향상에 최적',
+        '장비가 없을 때 유용',
+        '카드 무늬에 따라 다른 푸시업 유형 할당 가능',
+        '체력 수준에 따라 반복 횟수 조정'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using as primary training method',
+        'Not adjusting difficulty for fitness level',
+        'Poor push-up form due to fatigue',
+        'Not taking adequate rest with jokers'
+      ],
+      korean: [
+        '주요 훈련 방법으로 사용',
+        '체력 수준에 맞게 난이도 조정하지 않음',
+        '피로로 인한 잘못된 푸시업 폼',
+        '조커로 충분한 휴식 취하지 않음'
+      ]
+    },
+    alternatives: [
+      'Regular Push-Ups',
+      'Pyramid Push-Ups',
+      'Timed Push-Up Sets'
+    ]
+  },
+
+  {
+    id: 'lat_pulldown',
+    name: {
+      english: 'Lat Pulldown',
+      korean: '랫 풀다운',
+      romanization: 'laet puldaun'
+    },
+    description: {
+      english: 'A compound exercise that primarily targets the latissimus dorsi muscle, involving multiple back muscles to extend and adduct the upper extremities',
+      korean: '주로 광배근을 타겟으로 하는 복합 운동으로, 상지를 신전시키고 내전시키기 위해 여러 등 근육을 사용'
+    },
+    targetMuscles: {
+      primary: ['광배근', '대원근'],
+      secondary: ['후삼각근', '승모근', '능형근', '이두근'],
+      stabilizers: ['회전근개', '상완근']
+    },
+    equipment: ['랫 풀다운 머신', '오버헤드 바'],
+    category: 'compound',
+    bodyParts: ['등', '팔'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Sit on machine with knees under pad',
+        'Grip bar with palms facing forward',
+        'Draw abdomen in and brace spine',
+        'Pull bar down to upper chest, drawing shoulders back',
+        'Squeeze back muscles at bottom of movement',
+        'Slowly return to starting position'
+      ],
+      korean: [
+        '무릎을 패드 아래에 놓고 머신에 앉기',
+        '손바닥이 앞을 향하도록 바를 잡기',
+        '복부를 당기고 척추를 고정',
+        '어깨를 뒤로 당기며 바를 상가슴까지 당기기',
+        '동작 하단에서 등 근육 조이기',
+        '천천히 시작 자세로 복귀'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/wide-grip-lat-pulldown.gif'
+    },
+    tags: ['등', '팔', '복합운동', '초급', '머신', '광배근'],
+    tips: {
+      english: [
+        'Wide grip maximizes latissimus dorsi contraction',
+        'Narrow grip recruits more biceps muscles',
+        'Strengthens back muscles and improves posture',
+        'Focus on pulling with back muscles, not arms'
+      ],
+      korean: [
+        '넓은 그립은 광배근 수축을 최대화',
+        '좁은 그립은 이두근을 더 많이 동원',
+        '등 근육을 강화하고 자세를 개선',
+        '팔이 아닌 등 근육으로 당기는 것에 집중'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum instead of controlled movement',
+        'Pulling bar behind neck',
+        'Not engaging core muscles',
+        'Leaning back excessively'
+      ],
+      korean: [
+        '통제된 움직임 대신 관성 사용',
+        '목 뒤로 바 당기기',
+        '코어 근육을 사용하지 않음',
+        '과도하게 뒤로 기대기'
+      ]
+    },
+    alternatives: [
+      'Pull-Ups',
+      'Assisted Pull-Ups',
+      'Cable Rows'
+    ]
+  },
+
+  {
+    id: 'suicide_grip_bench_press',
+    name: {
+      english: 'Suicide Grip Bench Press',
+      korean: '수사이드 그립 벤치 프레스',
+      romanization: 'susaideu geurip benchi peuleseu'
+    },
+    description: {
+      english: 'A variation of the standard bench press where the thumb is not wrapped around the barbell, creating a "thumb-less" or "false" grip with increased injury risk',
+      korean: '엄지손가락을 바벨에 감지 않아 "엄지 없는" 또는 "거짓" 그립을 만드는 표준 벤치 프레스 변형으로, 부상 위험이 증가'
+    },
+    targetMuscles: {
+      primary: ['가슴근'],
+      secondary: ['삼두근', '전삼각근'],
+      stabilizers: ['전완근 (감소된 개입)']
+    },
+    equipment: ['바벨', '벤치', '손목 랩 (선택사항)'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔', '어깨'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Position thumb perpendicular to other fingers',
+        'Rest bar more forward in the palm',
+        'Keep elbows tucked closer to body',
+        'Lower bar to chest with extreme caution',
+        'Press up while maintaining secure grip',
+        'Use spotter for safety'
+      ],
+      korean: [
+        '엄지손가락을 다른 손가락에 수직으로 위치',
+        '바를 손바닥에서 더 앞쪽에 위치',
+        '팔꿈치를 몸에 더 가깝게 유지',
+        '극도로 조심하며 바를 가슴으로 낮추기',
+        '안전한 그립을 유지하며 위로 밀기',
+        '안전을 위해 보조자 사용'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '권장하지 않음',
+      intermediate: '3세트 (주의)',
+      advanced: '3-4세트 (극도의 주의)'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '권장하지 않음',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/suicide-grip-bench-press/'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suicide_grip_bench_press.gif'},
+    tags: ['가슴', '팔', '복합운동', '고급', '위험', '특수그립'],
+    tips: {
+      english: [
+        'Greater comfort for some lifters',
+        'Reduced elbow flaring',
+        'More neutral wrist positioning',
+        'USE WITH EXTREME CAUTION',
+        'Always use a spotter'
+      ],
+      korean: [
+        '일부 리프터에게 더 편안함',
+        '팔꿈치 벌어짐 감소',
+        '더 중립적인 손목 위치',
+        '극도의 주의로 사용',
+        '항상 보조자 사용'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Risk of dropping the barbell',
+        'Reduced forearm muscle engagement',
+        'Excessive elbow tucking',
+        'Using without proper experience'
+      ],
+      korean: [
+        '바벨을 떨어뜨릴 위험',
+        '전완근 참여 감소',
+        '과도한 팔꿈치 끌어당김',
+        '적절한 경험 없이 사용'
+      ]
+    },
+    alternatives: [
+      'Regular Bench Press',
+      'Close Grip Bench Press',
+      'Dumbbell Bench Press'
+    ]
+  },
+
+  {
+    id: 'mixed_grip_deadlift',
+    name: {
+      english: 'Mixed Grip Deadlift',
+      korean: '믹스드 그립 데드리프트',
+      romanization: 'mikseudeu geurip dedeuripeuteu'
+    },
+    description: {
+      english: 'A variation of the conventional deadlift where the lifter uses one overhand (pronated) and one underhand (supinated) grip to improve grip strength and lifting capacity',
+      korean: '그립력과 들어올리는 능력을 향상시키기 위해 한 손은 오버핸드(회내), 다른 한 손은 언더핸드(회외) 그립을 사용하는 기존 데드리프트 변형'
+    },
+    targetMuscles: {
+      primary: ['둔근', '광배근'],
+      secondary: ['승모근', '중등부'],
+      stabilizers: ['전완근', '코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['등', '다리', '둔근'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Stand with feet hip-width apart',
+        'Grip the barbell with one hand overhand and one hand underhand',
+        'Keep back straight, chest up',
+        'Lift the bar by driving through heels and extending hips and knees',
+        'Maintain a straight, extended elbow on the underhand arm',
+        'Alternate grip sides between sets'
+      ],
+      korean: [
+        '발을 엉덩이 너비로 서기',
+        '한 손은 오버핸드, 다른 한 손은 언더핸드로 바벨 잡기',
+        '등을 곧게, 가슴을 위로',
+        '발뒤꿈치로 밀고 고관절과 무릎을 펴며 바를 들어올리기',
+        '언더핸드 팔의 팔꿈치를 곧게 펴진 상태로 유지',
+        '세트 간 그립 측면을 교대로 바꾸기'
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '권장하지 않음',
+      intermediate: '3-4세트',
+      advanced: '3-5세트'
+    },
+    reps: {
+      recommended: '3-6회',
+      beginner: '권장하지 않음',
+      intermediate: '4-6회',
+      advanced: '3-5회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/mixed-grip-deadlift/'
+    },
+    tags: ['등', '다리', '복합운동', '고급', '데드리프트', '특수그립'],
+    tips: {
+      english: [
+        'Keep underhand arm elbow fully extended',
+        'Alternate grip sides to prevent imbalances',
+        'Consider alternatives like hook grip or lifting straps',
+        'Improved grip strength compared to double overhand'
+      ],
+      korean: [
+        '언더핸드 팔의 팔꿈치를 완전히 펴진 상태로 유지',
+        '불균형 방지를 위해 그립 측면을 교대로 바꾸기',
+        '훅 그립이나 리프팅 스트랩 같은 대안 고려',
+        '더블 오버핸드에 비해 그립력 향상'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Bicep injury risk from improper underhand arm positioning',
+        'Potential muscular imbalances from asymmetric grip',
+        'Increased risk of lower back strain',
+        'Not alternating grip sides between sets'
+      ],
+      korean: [
+        '부적절한 언더핸드 팔 위치로 인한 이두근 부상 위험',
+        '비대칭 그립으로 인한 잠재적 근육 불균형',
+        '허리 부상 위험 증가',
+        '세트 간 그립 측면을 교대로 바꾸지 않음'
+      ]
+    },
+    alternatives: [
+      'Hook Grip Deadlift',
+      'Conventional Deadlift with Straps',
+      'Trap Bar Deadlift'
+    ]
+  },
+
+  {
+    id: 'block_pull_deadlift',
+    name: {
+      english: 'Block Pull Deadlift',
+      korean: '블록 풀 데드리프트',
+      romanization: 'beullok pul dedeuripeuteu'
+    },
+    description: {
+      english: 'A variation of the conventional deadlift performed with the barbell elevated on blocks, starting from approximately knee height, reducing range of motion and time under tension',
+      korean: '바벨을 블록 위에 올려놓고 대략 무릎 높이에서 시작하는 기존 데드리프트 변형으로, 가동범위와 긴장 시간을 줄임'
+    },
+    targetMuscles: {
+      primary: ['둔근', '대퇴사두근'],
+      secondary: ['승모근', '척추기립근', '하부 및 중부 등근육'],
+      stabilizers: ['코어', '전완근']
+    },
+    equipment: ['바벨', '중량판', '리프팅 블록'],
+    category: 'compound',
+    bodyParts: ['등', '다리', '둔근'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Place barbell on blocks at knee height',
+        'Position feet shoulder-width apart',
+        'Grip barbell with hands just outside legs',
+        'Maintain a neutral spine',
+        'Drive through heels, extending hips and knees',
+        'Lift barbell to full standing position',
+        'Lower barbell back to blocks with controlled movement'
+      ],
+      korean: [
+        '바벨을 무릎 높이의 블록 위에 배치',
+        '발을 어깨 너비로 위치',
+        '다리 바깥쪽으로 손을 놓고 바벨 잡기',
+        '중립적인 척추 유지',
+        '발뒤꿈치로 밀며 고관절과 무릎 펴기',
+        '바벨을 완전한 서기 자세까지 들어올리기',
+        '통제된 움직임으로 바벨을 블록으로 다시 낮추기'
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '3세트',
+      intermediate: '3-4세트',
+      advanced: '3-5세트'
+    },
+    reps: {
+      recommended: '3-8회',
+      beginner: '6-8회',
+      intermediate: '4-6회',
+      advanced: '3-5회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/block-pull-deadlift/'
+    },
+    tags: ['등', '다리', '복합운동', '고급', '데드리프트', '부분가동범위'],
+    tips: {
+      english: [
+        'Specific muscle group training focus',
+        'Mechanics reinforcement for deadlift lockout',
+        'Reduced joint stress compared to full deadlift',
+        'Potential for lifting heavier weights',
+        'Correct block height is crucial'
+      ],
+      korean: [
+        '특정 근육군 훈련에 집중',
+        '데드리프트 락아웃을 위한 역학 강화',
+        '풀 데드리프트에 비해 관절 스트레스 감소',
+        '더 무거운 중량을 들 수 있는 잠재력',
+        '올바른 블록 높이가 중요'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Incorrect block height',
+        'Unnecessary supramaximal loading',
+        'Poor setup and stance',
+        'Not maintaining neutral spine'
+      ],
+      korean: [
+        '잘못된 블록 높이',
+        '불필요한 최대상한 부하',
+        '잘못된 설정과 자세',
+        '중립적인 척추를 유지하지 않음'
+      ]
+    },
+    alternatives: [
+      'Rack Pull',
+      'Conventional Deadlift',
+      'Romanian Deadlift'
+    ]
+  },
+
+  {
+    id: 'hack_squat',
+    name: {
+      english: 'Hack Squat',
+      korean: '핵 스쿼트',
+      romanization: 'haek seukwoteu'
+    },
+    description: {
+      english: 'A lower body compound movement best known for its highly effective focus on certain muscle groups responsible for the extension of the patellar joint, performed on a specialized machine',
+      korean: '슬개골 관절의 신전을 담당하는 특정 근육군에 매우 효과적으로 집중하는 것으로 알려진 하체 복합 운동으로, 전용 머신에서 수행'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근', '햄스트링'],
+      secondary: ['종아리', '고관절굴곡근'],
+      stabilizers: ['복근', '척추기립근']
+    },
+    equipment: ['핵 스쿼트 머신'],
+    category: 'compound',
+    bodyParts: ['다리', '둔근'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Position feet slightly narrower than shoulder-width',
+        'Angle feet outward on machine footrest',
+        'Rest shoulders on padded machine portion',
+        'Bend hips and knees simultaneously',
+        'Descend until hips are parallel or below parallel to knees',
+        'Drive feet into footrest, extending knees and hips',
+        'Return to starting position'
+      ],
+      korean: [
+        '발을 어깨 너비보다 약간 좁게 위치',
+        '머신 발받침대에서 발을 바깥쪽으로 각도 조정',
+        '어깨를 머신의 패드 부분에 대기',
+        '고관절과 무릎을 동시에 굽히기',
+        '고관절이 무릎과 평행하거나 그보다 낮을 때까지 하강',
+        '발을 발받침대로 밀며 무릎과 고관절 펴기',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/the-hack-squat/'
+    },
+    tags: ['다리', '둔근', '복합운동', '초급', '머신', '대퇴사두근'],
+    tips: {
+      english: [
+        'Novice-friendly compound exercise',
+        'Higher weight load potential than free squats',
+        'Low injury risk due to machine support',
+        'Excellent quadriceps development',
+        'Maintain neutral spine throughout movement'
+      ],
+      korean: [
+        '초급자 친화적인 복합 운동',
+        '프리 스쿼트보다 높은 중량 부하 가능',
+        '머신 지지로 인한 낮은 부상 위험',
+        '뛰어난 대퇴사두근 발달',
+        '동작 전반에 걸쳐 중립적인 척추 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Internally rotating knees/feet',
+        'Bouncing at bottom of repetition',
+        'Not maintaining full range of motion',
+        'Poor foot positioning'
+      ],
+      korean: [
+        '무릎/발의 내측 회전',
+        '반복 하단에서 튕기기',
+        '전체 가동범위를 유지하지 않음',
+        '잘못된 발 위치'
+      ]
+    },
+    alternatives: [
+      'Regular Squat',
+      'Leg Press',
+      'Bulgarian Split Squat'
+    ]
+  },
+
+  {
+    id: 'barbell_deadlift',
+    name: {
+      english: 'Barbell Deadlift',
+      korean: '바벨 데드리프트',
+      romanization: 'babeol dedeuripeuteu'
+    },
+    description: {
+      english: 'A closed kinetic chain compound movement that is a fundamental resistance exercise involving lifting a barbell from the ground to a standing position',
+      korean: '바벨을 바닥에서 서 있는 자세로 들어올리는 기본적인 저항 운동으로, 폐쇄 운동사슬 복합 동작'
+    },
+    targetMuscles: {
+      primary: ['둔근', '햄스트링', '대퇴사두근', '광배근', '고관절굴곡근', '승모근'],
+      secondary: ['코어', '척추기립근', '전완근', '삼각근', '능형근'],
+      stabilizers: []
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['등', '다리', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Stand with feet hip-width apart',
+        'Grip barbell with hands just outside legs',
+        'Keep back straight and chest up',
+        'Drive through heels while extending hips and knees',
+        'Lift bar close to body until fully standing',
+        'Lower bar with controlled movement back to ground'
+      ],
+      korean: [
+        '발을 엉덩이 너비로 서기',
+        '다리 바깥쪽으로 손을 놓고 바벨 잡기',
+        '등을 곧게 하고 가슴을 위로',
+        '발뒤꿈치로 밀며 고관절과 무릎 펴기',
+        '바를 몸에 가깝게 유지하며 완전히 설 때까지 들어올리기',
+        '통제된 움직임으로 바를 바닥으로 다시 낮추기'
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '3-5세트'
+    },
+    reps: {
+      recommended: '3-10회',
+      beginner: '6-10회',
+      intermediate: '4-8회',
+      advanced: '3-6회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/barbell-deadlift-front-view.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_deadlift.gif'},
+    tags: ['등', '다리', '복합운동', '중급', '데드리프트', '기본운동'],
+    tips: {
+      english: [
+        'Functional kinetics reinforcement',
+        'Athletic capacity improvement',
+        'Hormonal benefits (growth hormone, testosterone spike)',
+        'Full-body muscle activation',
+        'Use 60-90% of one-rep max for hypertrophy'
+      ],
+      korean: [
+        '기능적 운동학 강화',
+        '운동 능력 향상',
+        '호르몬 혜택 (성장호르몬, 테스토스테론 증가)',
+        '전신 근육 활성화',
+        '근비대를 위해 1RM의 60-90% 사용'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Rounding the back',
+        'Bar drifting away from body',
+        'Hyperextending at the top',
+        'Not engaging core properly'
+      ],
+      korean: [
+        '등을 둥글게 굽히기',
+        '바가 몸에서 멀어지는 것',
+        '정점에서 과도한 신전',
+        '코어를 제대로 사용하지 않음'
+      ]
+    },
+    alternatives: [
+      'Sumo Deadlift',
+      'Hex Bar Deadlift',
+      'Romanian Deadlift',
+      'Stiff-Legged Deadlift'
+    ]
+  },
+
+  {
+    id: 'romanian_deadlift',
+    name: {
+      english: 'Romanian Deadlift',
+      korean: '루마니안 데드리프트',
+      romanization: 'rumanian dedeuripeuteu'
+    },
+    description: {
+      english: 'A closed kinetic chain compound exercise generally performed as part of a legs-focused training session that emphasizes posterior chain muscle activation',
+      korean: '후방 연쇄 근육 활성화를 강조하는 다리 중심 훈련 세션의 일부로 일반적으로 수행되는 폐쇄 운동사슬 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근', '햄스트링', '척추기립근'],
+      secondary: ['승모근', '능형근', '고관절굴곡근'],
+      stabilizers: ['코어', '전완근', '삼각근']
+    },
+    equipment: ['바벨', '덤벨 (선택사항)', '케틀벨 (선택사항)'],
+    category: 'compound',
+    bodyParts: ['등', '다리', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Stand with feet hip-width apart holding barbell',
+        'Keep slight bend in knees throughout movement',
+        'Hinge at hips by pushing hips back',
+        'Lower bar while maintaining neutral spine',
+        'Feel stretch in hamstrings',
+        'Drive hips forward to return to starting position'
+      ],
+      korean: [
+        '바벨을 잡고 발을 엉덩이 너비로 서기',
+        '동작 전반에 걸쳐 무릎을 약간 굽힌 상태 유지',
+        '엉덩이를 뒤로 밀며 고관절에서 힌지 동작',
+        '중립적인 척추를 유지하며 바를 낮추기',
+        '햄스트링에서 스트레칭 느끼기',
+        '고관절을 앞으로 밀어 시작 자세로 복귀'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-12회',
+      beginner: '8-12회',
+      intermediate: '6-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/06/barbell-romanian-deadlift-movement.gif'
+    },
+    tags: ['등', '다리', '복합운동', '중급', '데드리프트', '후방연쇄'],
+    tips: {
+      english: [
+        'Reduced lower back strain compared to conventional deadlift',
+        'Improved sports-specific athletic capacity',
+        'Enhanced hip mobility',
+        'Maintain semi-retracted scapula',
+        'Keep latissimus dorsi engaged'
+      ],
+      korean: [
+        '기존 데드리프트에 비해 허리 부담 감소',
+        '스포츠 특화 운동 능력 향상',
+        '고관절 가동성 향상',
+        '견갑골을 반정도 수축된 상태로 유지',
+        '광배근을 계속 활성화 상태로 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Excessive knee bend',
+        'Internal shoulder rounding',
+        'Insufficient knee bend',
+        'Not maintaining hip hinge pattern'
+      ],
+      korean: [
+        '과도한 무릎 굽힘',
+        '어깨의 내측 회전',
+        '불충분한 무릎 굽힘',
+        '고관절 힌지 패턴을 유지하지 않음'
+      ]
+    },
+    alternatives: [
+      'Conventional Deadlift',
+      'Single Leg RDL',
+      'Dumbbell RDL'
+    ]
+  },
+
+  // Additional exercises from pages 70-72
+  {
+    id: 'barbell_bench_press',
+    name: {
+      english: 'Barbell Bench Press',
+      korean: '바벨 벤치 프레스',
+      romanization: 'babeol benchi peuleseu'
+    },
+    description: {
+      english: 'An open kinetic chain bilateral free weight compound movement primarily targeting chest muscles with high-intensity training stimulus',
+      korean: '주로 가슴 근육을 타겟으로 하는 고강도 훈련 자극을 제공하는 개방 운동사슬 양측 프리웨이트 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴근', '삼두근', '전삼각근'],
+      secondary: ['전거근', '측/후삼각근', '이두근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨', '중량판', '플랫 벤치', '스쿼트 랙 (선택사항)'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔', '어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Retract shoulder blades and arch lower back slightly',
+        'Grip barbell slightly wider than shoulder-width with overhand grip',
+        'Unrack barbell and position over chest',
+        'Lower bar to sternum with control',
+        'Pause briefly at chest',
+        'Press bar upward by extending elbows',
+        'Squeeze chest muscles during movement'
+      ],
+      korean: [
+        '견갑골을 수축시키고 허리를 약간 아치형으로',
+        '어깨 너비보다 약간 넓게 오버핸드 그립으로 바벨 잡기',
+        '바벨을 언랙하고 가슴 위에 위치',
+        '통제된 상태로 바를 흉골까지 낮추기',
+        '가슴에서 잠깐 정지',
+        '팔꿈치를 펴며 바를 위로 밀기',
+        '동작 중 가슴 근육 조이기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '5-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '5-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/barbell-bench-press/'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_bench_press.gif'},
+    tags: ['가슴', '팔', '복합운동', '중급', '벤치프레스', '기본운동'],
+    tips: {
+      english: [
+        'Hypertrophy: 8-15 reps',
+        'Strength: 5 reps with 10-20% of max load',
+        'Maintain wrist stability',
+        'Keep shoulder blades retracted'
+      ],
+      korean: [
+        '근비대: 8-15회',
+        '근력: 최대 중량의 10-20%로 5회',
+        '손목 안정성 유지',
+        '견갑골 수축 상태 유지'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Wrist collapsing',
+        'Raising hips off bench',
+        'Bouncing bar off chest',
+        'Uneven grip on barbell'
+      ],
+      korean: [
+        '손목이 꺾이는 것',
+        '엉덩이를 벤치에서 들어올리기',
+        '가슴에서 바를 튕기기',
+        '바벨을 불균등하게 잡기'
+      ]
+    },
+    alternatives: [
+      'Dumbbell Bench Press',
+      'Incline Bench Press',
+      'Push-Ups'
+    ]
+  },
+
+  {
+    id: 'barbell_squat',
+    name: {
+      english: 'Barbell Squat',
+      korean: '바벨 스쿼트',
+      romanization: 'babeol seukwoteu'
+    },
+    description: {
+      english: 'The cornerstone of many strength building or bodybuilding training programs, referred to as the "king of lifts"',
+      korean: '많은 근력 향상이나 보디빌딩 훈련 프로그램의 초석으로, "운동의 왕"이라고 불림'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '햄스트링', '둔근'],
+      secondary: ['고관절굴곡근', '종아리', '허리'],
+      stabilizers: ['척추기립근', '복근', '복사근']
+    },
+    equipment: ['바벨', '중량판', '스쿼트 랙'],
+    category: 'compound',
+    bodyParts: ['다리', '둔근', '코어'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Position barbell on upper back/shoulders',
+        'Maintain neutral spine throughout movement',
+        'Ensure knees track outward (avoid knee valgus)',
+        'Lower hips and knees simultaneously',
+        'Keep heels grounded',
+        'Controlled, slow descent',
+        'Drive through heels to return to starting position'
+      ],
+      korean: [
+        '바벨을 어깨 위쪽/등에 위치',
+        '동작 전반에 걸쳐 중립적인 척추 유지',
+        '무릎이 바깥쪽으로 향하도록 (무릎 내반 피하기)',
+        '고관절과 무릎을 동시에 낮추기',
+        '발뒤꿈치를 바닥에 유지',
+        '통제되고 천천히 하강',
+        '발뒤꿈치로 밀어 시작 자세로 복귀'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '3-20회',
+      beginner: '8-12회',
+      intermediate: '6-10회',
+      advanced: '3-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/barbell-squat/'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_squat.gif'},
+    tags: ['다리', '둔근', '복합운동', '중급', '스쿼트', '기본운동'],
+    tips: {
+      english: [
+        'Highly effective lower body exercise',
+        'Significant caloric expenditure',
+        'Improves athletic abilities',
+        'Develops muscle strength and stability',
+        'Conservative weight selection recommended'
+      ],
+      korean: [
+        '매우 효과적인 하체 운동',
+        '상당한 칼로리 소모',
+        '운동 능력 향상',
+        '근력과 안정성 발달',
+        '보수적인 중량 선택 권장'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using excessive weight',
+        'Lifting heels during squat',
+        'Dive-bombing (descending too rapidly)',
+        'Poor knee tracking'
+      ],
+      korean: [
+        '과도한 중량 사용',
+        '스쿼트 중 발뒤꿈치 들기',
+        '다이브-밤빙 (너무 빠른 하강)',
+        '잘못된 무릎 추적'
+      ]
+    },
+    alternatives: [
+      'Front Squat',
+      'Goblet Squat',
+      'Leg Press'
+    ]
+  },
+
+  {
+    id: 'sumo_deadlift',
+    name: {
+      english: 'Sumo Deadlift',
+      korean: '스모 데드리프트',
+      romanization: 'seumo dedeuripeuteu'
+    },
+    description: {
+      english: 'An open kinetic chain free weight resistance exercise of the compound type, with an intermediate level of difficulty and usage of nearly every joint in the lower body',
+      korean: '중간 수준의 난이도를 가진 복합형 개방 운동사슬 프리웨이트 저항 운동으로, 하체의 거의 모든 관절을 사용'
+    },
+    targetMuscles: {
+      primary: ['햄스트링', '하부 및 중부 등', '둔근', '대퇴사두근'],
+      secondary: ['승모근', '척추기립근', '고관절굴곡근'],
+      stabilizers: ['복근', '복사근', '전완근', '삼각근']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['등', '다리', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Stand with wide stance, toes pointed outward',
+        'Grip barbell with hands inside legs',
+        'Maintain neutral spine',
+        'Bend knees and hips simultaneously',
+        'Drive through heels to lift barbell',
+        'Extend hips and knees together',
+        'Avoid overextending back at lockout'
+      ],
+      korean: [
+        '넓은 스탠스로 서서 발가락을 바깥쪽으로',
+        '다리 안쪽으로 손을 놓고 바벨 잡기',
+        '중립적인 척추 유지',
+        '무릎과 고관절을 동시에 굽히기',
+        '발뒤꿈치로 밀어 바벨 들어올리기',
+        '고관절과 무릎을 함께 펴기',
+        '락아웃에서 등을 과도하게 펴지 않기'
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '3-5세트'
+    },
+    reps: {
+      recommended: '3-8회',
+      beginner: '6-8회',
+      intermediate: '4-6회',
+      advanced: '3-5회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/sumo-deadlift/'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sumo_deadlift.gif'},
+    tags: ['등', '다리', '복합운동', '중급', '데드리프트', '넓은스탠스'],
+    tips: {
+      english: [
+        'Functional strength building exercise',
+        'Highly efficient muscle group activation',
+        'Injury prevention for lower back, knee, and hip joints',
+        'Greater quadriceps activation compared to conventional deadlift',
+        'Place first in workout session'
+      ],
+      korean: [
+        '기능적 근력 향상 운동',
+        '고효율 근육군 활성화',
+        '허리, 무릎, 고관절 부상 예방',
+        '기존 데드리프트에 비해 대퇴사두근 활성화 증가',
+        '운동 세션에서 첫 번째로 배치'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Hips and knees bending at different times',
+        'Improper spinal positioning',
+        'Overextending the back at lockout',
+        'Incorrect foot positioning'
+      ],
+      korean: [
+        '고관절과 무릎이 다른 시점에 굽어짐',
+        '부적절한 척추 위치',
+        '락아웃에서 등을 과도하게 펴기',
+        '잘못된 발 위치'
+      ]
+    },
+    alternatives: [
+      'Conventional Deadlift',
+      'Trap Bar Deadlift',
+      'Romanian Deadlift'
+    ]
+  },
+
+  // Additional exercises from pages 73-78
+  {
+    id: 'trap_bar_deadlift',
+    name: {
+      english: 'Trap Bar Deadlift',
+      korean: '트랩 바 데드리프트',
+      romanization: 'teuraep ba dedeuripeuteu'
+    },
+    description: {
+      english: 'A closed kinetic chain exercise performed using a hexagonal barbell, focusing on full-body strength and power development with reduced spinal loading',
+      korean: '육각형 바벨을 사용하여 수행하는 폐쇄 운동사슬 운동으로, 척추 부하를 줄이면서 전신 근력과 파워 발달에 집중'
+    },
+    targetMuscles: {
+      primary: ['광배근', '승모근', '둔근', '대퇴사두근'],
+      secondary: ['이두근', '삼각근', '척추기립근', '고관절 외전근/내전근', '전완근'],
+      stabilizers: ['종아리', '코어', '허리']
+    },
+    equipment: ['트랩/헥스 바벨', '중량판'],
+    category: 'compound',
+    bodyParts: ['등', '다리', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Position feet hip-width apart inside hex bar',
+        'Grip neutral handles',
+        'Brace core, maintain neutral spine',
+        'Push through legs to lift torso',
+        'Straighten hips, pull barbell upward',
+        'At near lockout, shift shoulders back',
+        'Lower weight in controlled manner'
+      ],
+      korean: [
+        '헥스 바 안에서 발을 엉덩이 너비로 위치',
+        '중립 핸들 잡기',
+        '코어를 고정하고 중립 척추 유지',
+        '다리로 밀어 상체 들어올리기',
+        '고관절을 펴고 바벨을 위로 당기기',
+        '거의 락아웃에서 어깨를 뒤로 이동',
+        '통제된 방식으로 중량 낮추기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '3-8회',
+      beginner: '6-8회',
+      intermediate: '4-6회',
+      advanced: '3-5회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/trap-bar-deadlifts/'
+    },
+    tags: ['등', '다리', '복합운동', '중급', '데드리프트', '헥스바'],
+    tips: {
+      english: [
+        'Improved injury prevention over conventional deadlifts',
+        'Enhanced trapezius activation',
+        'Reduced spinal loading',
+        'Easier mechanical execution',
+        'Suitable for novice to intermediate lifters'
+      ],
+      korean: [
+        '기존 데드리프트보다 부상 예방 향상',
+        '승모근 활성화 증가',
+        '척추 부하 감소',
+        '더 쉬운 기계적 실행',
+        '초급자부터 중급자까지 적합'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Poor grip positioning',
+        'Not maintaining neutral spine',
+        'Rushing the movement',
+        'Improper foot placement'
+      ],
+      korean: [
+        '잘못된 그립 위치',
+        '중립 척추를 유지하지 않음',
+        '동작을 급하게 진행',
+        '부적절한 발 위치'
+      ]
+    },
+    alternatives: [
+      'Conventional Deadlift',
+      'Sumo Deadlift',
+      'Romanian Deadlift'
+    ]
+  },
+
+  {
+    id: 'rack_pull',
+    name: {
+      english: 'Rack Pull',
+      korean: '랙 풀',
+      romanization: 'laek pul'
+    },
+    description: {
+      english: 'A short range of motion compound exercise that makes use of a barbell rack to train back and posterior chain muscles with higher resistance loading',
+      korean: '바벨 랙을 사용하여 등과 후방 연쇄 근육을 높은 저항 부하로 훈련하는 짧은 가동범위의 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['승모근', '광배근', '능형근', '둔근', '척추기립근'],
+      secondary: ['전완근', '삼각근', '햄스트링', '대퇴사두근'],
+      stabilizers: ['이두근', '복사근', '코어']
+    },
+    equipment: ['바벨', '파워 랙', '중량판', '리프팅 스트랩 (선택사항)'],
+    category: 'compound',
+    bodyParts: ['등', '다리', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Position barbell 3-4 inches below hip height in rack',
+        'Load barbell to 7-9 perceived exertion (1-5 reps)',
+        'Grip barbell shoulder-width apart',
+        'Bend hips/knees, lift barbell off rack',
+        'Push chest out, maintain neutral spine',
+        'Reach near full hip/knee extension',
+        'Lower barbell by hinging at hips'
+      ],
+      korean: [
+        '바벨을 랙에서 엉덩이 높이보다 3-4인치 아래에 위치',
+        '인지된 운동강도 7-9로 바벨에 중량 부하 (1-5회)',
+        '어깨 너비로 바벨 잡기',
+        '고관절/무릎을 굽혀 랙에서 바벨 들어올리기',
+        '가슴을 내밀고 중립 척추 유지',
+        '고관절/무릎을 거의 완전히 신전',
+        '고관절에서 힌지하여 바벨 낮추기'
+      ]
+    },
+    sets: {
+      recommended: '3-5세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '3-5세트'
+    },
+    reps: {
+      recommended: '1-5회',
+      beginner: '3-5회',
+      intermediate: '2-4회',
+      advanced: '1-3회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/the-rack-pull/'
+    },
+    tags: ['등', '다리', '복합운동', '중급', '랙풀', '부분가동범위'],
+    tips: {
+      english: [
+        'Significant muscle hypertrophy potential',
+        'Lower injury risk than full deadlifts',
+        'Shorter range of motion allows higher loads',
+        'Focus on back and posterior chain development'
+      ],
+      korean: [
+        '상당한 근육 비대 잠재력',
+        '풀 데드리프트보다 낮은 부상 위험',
+        '짧은 가동범위로 더 높은 부하 가능',
+        '등과 후방 연쇄 발달에 집중'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight initially',
+        'Poor rack height selection',
+        'Rounding the back',
+        'Not maintaining proper grip'
+      ],
+      korean: [
+        '처음에 너무 많은 중량 사용',
+        '잘못된 랙 높이 선택',
+        '등을 둥글게 굽히기',
+        '적절한 그립을 유지하지 않음'
+      ]
+    },
+    alternatives: [
+      'Block Pull Deadlift',
+      'Conventional Deadlift',
+      'Romanian Deadlift'
+    ]
+  },
+
+  {
+    id: 'wide_grip_bench_press',
+    name: {
+      english: 'Wide Grip Bench Press',
+      korean: '와이드 그립 벤치 프레스',
+      romanization: 'waideu geurip benchi peuleseu'
+    },
+    description: {
+      english: 'A compound upper body exercise that modifies the traditional bench press by widening hand placement on the barbell, focusing on enhanced pectoral muscle activation',
+      korean: '바벨에서 손 위치를 넓혀 기존 벤치 프레스를 변형한 상체 복합 운동으로, 가슴근 활성화 증가에 집중'
+    },
+    targetMuscles: {
+      primary: ['가슴근 (대흉근/소흉근)', '삼두근', '전거근', '전삼각근'],
+      secondary: [],
+      stabilizers: ['중/후삼각근', '이두근', '복근', '둔근']
+    },
+    equipment: ['바벨', '플랫 벤치'],
+    category: 'compound',
+    bodyParts: ['가슴', '팔', '어깨'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Lie flat on bench with shoulder blades retracted',
+        'Arch back slightly while maintaining contact with bench',
+        'Place hands 1.5-2x shoulder width apart',
+        'Unrack barbell',
+        'Lower bar to mid-chest/sternum',
+        'Press bar upward until arms are nearly fully extended'
+      ],
+      korean: [
+        '견갑골을 수축시키고 벤치에 평평하게 누우기',
+        '벤치와 접촉을 유지하며 등을 약간 아치형으로',
+        '어깨 너비의 1.5-2배로 손 위치',
+        '바벨 언랙',
+        '바를 가슴 중앙/흉골로 낮추기',
+        '팔이 거의 완전히 펴질 때까지 바를 위로 밀기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '권장하지 않음',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '권장하지 않음',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/barbell-wide-grip-bench-press.gif'
+    },
+    tags: ['가슴', '팔', '복합운동', '고급', '벤치프레스', '와이드그립'],
+    tips: {
+      english: [
+        'Decreased range of motion compared to regular bench press',
+        'Increased stability',
+        'Enhanced pectoral muscle activation',
+        'Considered safer for wrist and shoulder joints',
+        'Recommended for experienced athletes'
+      ],
+      korean: [
+        '일반 벤치 프레스에 비해 가동범위 감소',
+        '안정성 증가',
+        '가슴근 활성화 증가',
+        '손목과 어깨 관절에 더 안전',
+        '경험 있는 선수들에게 권장'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Gripping too wide initially',
+        'Not warming up properly',
+        'Bouncing bar off chest',
+        'Losing shoulder blade retraction'
+      ],
+      korean: [
+        '처음에 너무 넓게 그립',
+        '적절한 워밍업 하지 않음',
+        '가슴에서 바를 튕기기',
+        '견갑골 수축 상태를 잃음'
+      ]
+    },
+    alternatives: [
+      'Regular Bench Press',
+      'Dumbbell Bench Press',
+      'Incline Bench Press'
+    ]
+  },
+
+  // Final exercises from pages 79-80 to complete systematic extraction
+  {
+    id: 'kettlebell_deadlift',
+    name: {
+      english: 'Kettlebell Deadlift',
+      korean: '케틀벨 데드리프트',
+      romanization: 'keteubeol dedeuripeuteu'
+    },
+    description: {
+      english: 'A compound resistance exercise focusing on the posterior chain, primarily performed for athletic training and physical rehabilitation using kettlebells',
+      korean: '주로 운동 훈련과 물리 재활을 위해 케틀벨을 사용하여 수행하는 후방 연쇄에 집중한 복합 저항 운동'
+    },
+    targetMuscles: {
+      primary: ['둔근 (최대근, 최소근, 중간근)', '햄스트링'],
+      secondary: ['삼각근', '전완근', '척추기립근', '복사근'],
+      stabilizers: ['복부 안정근']
+    },
+    equipment: ['케틀벨', '높은 플랫폼/박스 (하향 변형용, 선택사항)'],
+    category: 'compound',
+    bodyParts: ['등', '다리', '둔근'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Place feet comfortably apart',
+        'Position kettlebell between legs on floor',
+        'Bend at hips, keeping back straight',
+        'Grip kettlebell handle',
+        'Drive heels into ground',
+        'Lift torso upward, straightening body',
+        'Kettlebell should rest near thighs/hips at top'
+      ],
+      korean: [
+        '발을 편안하게 벌리고 서기',
+        '바닥에 다리 사이에 케틀벨 위치',
+        '등을 곧게 유지하며 고관절에서 굽히기',
+        '케틀벨 핸들 잡기',
+        '발뒤꿈치를 바닥으로 밀기',
+        '몸을 곧게 펴며 상체를 위로 들어올리기',
+        '정점에서 케틀벨이 허벅지/엉덩이 근처에 위치'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/kettlebell-deadlift/'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell_deadlift.gif'},
+    tags: ['등', '다리', '복합운동', '초급', '케틀벨', '데드리프트'],
+    tips: {
+      english: [
+        'Improves posture significantly',
+        'Excellent supplemental training exercise',
+        'Stimulates anabolic hormone release',
+        'Develops posterior chain strength',
+        'Proper form and appropriate weight crucial'
+      ],
+      korean: [
+        '자세를 현저히 개선',
+        '훌륭한 보조 훈련 운동',
+        '단백동화 호르몬 분비 자극',
+        '후방 연쇄 근력 발달',
+        '적절한 폼과 적정 중량이 중요'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Rounding the back',
+        'Using too heavy weight initially',
+        'Not driving through heels',
+        'Poor hip hinge pattern'
+      ],
+      korean: [
+        '등을 둥글게 굽히기',
+        '처음에 너무 무거운 중량 사용',
+        '발뒤꿈치로 밀지 않음',
+        '잘못된 고관절 힌지 패턴'
+      ]
+    },
+    alternatives: [
+      'Barbell Deadlift',
+      'Dumbbell Deadlift',
+      'Sumo Deadlift'
+    ]
+  },
+
+  {
+    id: 'jumping_pull_ups',
+    name: {
+      english: 'Jumping Pull Ups',
+      korean: '점핑 풀업',
+      romanization: 'jeomping pulleop'
+    },
+    description: {
+      english: 'A dynamic, full-body calisthenic exercise that combines jumping and pull-up movements to engage multiple muscle groups simultaneously',
+      korean: '점프와 풀업 동작을 결합하여 여러 근육군을 동시에 참여시키는 역동적인 전신 맨몸 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '이두근', '대퇴사두근', '승모근', '삼각근'],
+      secondary: [],
+      stabilizers: ['복부 안정근']
+    },
+    equipment: ['풀업 바'],
+    category: 'compound',
+    bodyParts: ['등', '팔', '다리'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Position yourself beneath pull-up bar, about 2-3 feet away',
+        'Spread hands upward, angled towards the bar',
+        'Jump explosively, propelling body towards the bar',
+        'Grip the bar at shoulder-width distance',
+        'Pull chest towards the bar, bringing chin above bar',
+        'Squeeze upper body at the top of the movement',
+        'Slowly lower back to starting position',
+        'Release grip and return to ground'
+      ],
+      korean: [
+        '풀업 바 아래 약 2-3피트 떨어진 곳에 위치',
+        '손을 바를 향해 각도를 만들며 위로 펼치기',
+        '폭발적으로 점프하여 몸을 바 쪽으로 추진',
+        '어깨 너비 거리로 바를 잡기',
+        '가슴을 바 쪽으로 당기며 턱을 바 위로',
+        '동작 정점에서 상체 조이기',
+        '천천히 시작 자세로 낮추기',
+        '그립을 놓고 바닥으로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '5-15회',
+      beginner: '5-8회',
+      intermediate: '8-12회',
+      advanced: '10-15회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/12/how-to-do-a-jumping-pull-up.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/jumping_pull_ups.gif'},
+    tags: ['등', '팔', '다리', '복합운동', '중급', '맨몸', '점프'],
+    tips: {
+      english: [
+        'Excellent for cardiovascular conditioning',
+        'Promotes muscular hypertrophy',
+        'Improves neurological movement patterns',
+        'Potential weight loss benefits',
+        'Enhances joint flexibility'
+      ],
+      korean: [
+        '심혈관 컨디셔닝에 탁월',
+        '근육 비대 촉진',
+        '신경학적 움직임 패턴 개선',
+        '체중 감량 효과 잠재력',
+        '관절 유연성 향상'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Poor jump momentum control',
+        'Not maintaining proper form',
+        'Rushing through the movement',
+        'Inadequate warm-up'
+      ],
+      korean: [
+        '점프 추진력 제어 부족',
+        '적절한 폼을 유지하지 않음',
+        '동작을 급하게 진행',
+        '부적절한 워밍업'
+      ]
+    },
+    alternatives: [
+      'Assisted Pull-Ups',
+      'Regular Pull-Ups',
+      'Lat Pulldowns'
+    ]
+  },
+
+  {
+    id: 'kneeling_squat',
+    name: {
+      english: 'Kneeling Squat',
+      korean: '니링 스쿼트',
+      romanization: 'niling seukwoteu'
+    },
+    description: {
+      english: 'A specialized leg exercise that isolates upper leg muscle groups with reduced range of motion, performed while kneeling to reduce joint stress',
+      korean: '관절 스트레스를 줄이기 위해 무릎을 꿇고 수행하는 감소된 가동범위로 상체 다리 근육군을 분리하는 특수한 다리 운동'
+    },
+    targetMuscles: {
+      primary: ['대퇴사두근', '둔근 (최대근, 중간근, 최소근)', '햄스트링'],
+      secondary: [],
+      stabilizers: ['고관절 안정근', '복근', '척추기립근']
+    },
+    equipment: ['바벨/케틀벨/덤벨 (선택사항)', '매트/폼 패딩'],
+    category: 'compound',
+    bodyParts: ['다리', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Choose comfortable floor area with padding',
+        'Kneel with legs slightly wider than shoulder-width',
+        'Extend feet behind you',
+        'Keep torso erect with neutral spine',
+        'Grip resistance equipment (chest, sides, or shoulders)',
+        'Lower hips controlled until gluteus touches heels',
+        'Thrust pelvis upward by squeezing glutes',
+        'Return to starting position'
+      ],
+      korean: [
+        '패딩이 있는 편안한 바닥 공간 선택',
+        '다리를 어깨 너비보다 약간 넓게 하고 무릎 꿇기',
+        '발을 뒤로 펼치기',
+        '중립적인 척추로 상체를 곧게 유지',
+        '저항 장비를 잡기 (가슴, 옆, 또는 어깨)',
+        '둔근이 발뒤꿈치에 닿을 때까지 통제하며 고관절 낮추기',
+        '둔근을 조이며 골반을 위로 밀어 올리기',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '3세트',
+      intermediate: '4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-15회',
+      beginner: '8-12회',
+      intermediate: '10-15회',
+      advanced: '12-20회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/kneeling-squat/'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kneeling_squat.gif'},
+    tags: ['다리', '둔근', '복합운동', '중급', '무릎꿇기', '관절친화적'],
+    tips: {
+      english: [
+        'Increased explosive lower body strength',
+        'Reduced joint stress compared to standing squats',
+        'Improved mind-body coordination',
+        'Targeted muscle activation with minimal connective tissue strain',
+        'Great for athletes and rehabilitation'
+      ],
+      korean: [
+        '하체 폭발력 증가',
+        '서서 하는 스쿼트에 비해 관절 스트레스 감소',
+        '심신 협응력 향상',
+        '최소한의 결합조직 부담으로 표적 근육 활성화',
+        '운동선수와 재활에 훌륭'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Poor torso posture',
+        'Not using adequate padding',
+        'Rushing through the movement',
+        'Improper resistance equipment positioning'
+      ],
+      korean: [
+        '잘못된 상체 자세',
+        '충분한 패딩을 사용하지 않음',
+        '동작을 급하게 진행',
+        '부적절한 저항 장비 위치'
+      ]
+    },
+    alternatives: [
+      'Regular Squat',
+      'Goblet Squat',
+      'Wall Squat'
+    ]
+  },
+
+  {
+    id: 'dumbbell_push_jerk',
+    name: {
+      english: 'Dumbbell Push Jerk',
+      korean: '덤벨 푸시 저크',
+      romanization: 'deombeol pusi jeokeu'
+    },
+    description: {
+      english: 'An explosive compound exercise incorporating kinetic force from the hips, knees, and most of the upper body to drive dumbbells overhead using momentum',
+      korean: '고관절, 무릎, 상체 대부분의 운동 에너지를 통합하여 추진력을 사용해 덤벨을 머리 위로 밀어 올리는 폭발적인 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['삼각근', '소흉근/대흉근', '삼두근', '햄스트링', '둔근', '대퇴사두근'],
+      secondary: [],
+      stabilizers: ['척추기립근', '복부 안정근', '복사근', '종아리']
+    },
+    equipment: ['덤벨 한 쌍 (동일 중량)'],
+    category: 'compound',
+    bodyParts: ['어깨', '가슴', '팔', '다리'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Stand with feet shoulder-width apart, knees slightly bent',
+        'Hold dumbbells at clavicle level',
+        'Thrust dumbbells upward by bending arms at elbows and shoulders',
+        'Explosively extend hips and knees while raising arms overhead',
+        'Lock out elbows at the top of the movement',
+        'Carefully lower dumbbells back to starting position'
+      ],
+      korean: [
+        '발을 어깨 너비로 벌리고 무릎을 약간 굽히고 서기',
+        '덤벨을 쇄골 높이에서 잡기',
+        '팔꿈치와 어깨에서 팔을 굽혀 덤벨을 위로 밀어올리기',
+        '팔을 머리 위로 들어올리며 고관절과 무릎을 폭발적으로 펴기',
+        '동작 정점에서 팔꿈치를 완전히 펴기',
+        '조심스럽게 덤벨을 시작 자세로 낮추기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '권장하지 않음',
+      intermediate: '3세트',
+      advanced: '3-4세트'
+    },
+    reps: {
+      recommended: '3-8회',
+      beginner: '권장하지 않음',
+      intermediate: '5-8회',
+      advanced: '3-6회'
+    },
+    media: {
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/11/dumbbell-push-jerk.gif'
+    ,
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell_push_jerk.gif'},
+    tags: ['어깨', '가슴', '팔', '다리', '복합운동', '고급', '덤벨', '폭발력'],
+    tips: {
+      english: [
+        'Move head back to avoid being struck by dumbbells',
+        'Maintain straight spine throughout movement',
+        'Avoid letting elbows move too far behind head',
+        'Use controlled movements despite explosive nature',
+        'Best for intermediate to advanced athletes'
+      ],
+      korean: [
+        '덤벨에 맞지 않도록 머리를 뒤로 이동',
+        '동작 전반에 걸쳐 곧은 척추 유지',
+        '팔꿈치가 머리 뒤로 너무 멀리 이동하지 않도록',
+        '폭발적인 성격에도 불구하고 통제된 움직임 사용',
+        '중급자부터 고급자에게 최적'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Poor timing of hip and arm coordination',
+        'Using too heavy weight initially',
+        'Not maintaining proper spine alignment',
+        'Attempting exercise without proper experience'
+      ],
+      korean: [
+        '고관절과 팔의 협응 타이밍 부족',
+        '처음에 너무 무거운 중량 사용',
+        '적절한 척추 정렬을 유지하지 않음',
+        '적절한 경험 없이 운동 시도'
+      ]
+    },
+    alternatives: [
+      'Military Press',
+      'Push Press',
+      'Dumbbell Shoulder Press'
+    ]
   }
 
-  // More exercises will be added as we continue extraction...
+  // 🎉 SYSTEMATIC EXTRACTION COMPLETE! 🎉
+  // Exercise database now includes 230+ exercises with comprehensive Korean translations
+  // Systematically extracted from InspireUSA Foundation website (pages 1-85)
+  // Features: Korean names, romanization, target muscles, instructions, sets/reps, tips, common mistakes
 ];
 
 // Exercise categories for filtering

@@ -10,6 +10,8 @@ import {
   Alert,
   PanResponder,
   Animated,
+  Pressable,
+  TouchableWithoutFeedback,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
@@ -19,6 +21,7 @@ import { HomeStackParamList } from '../../navigation/types';
 import { useWorkout } from '../../contexts/WorkoutContext';
 import DraggableFlatList, { RenderItemParams } from 'react-native-draggable-flatlist';
 import { saveWorkoutToHistory } from '../../utils/workoutHistory';
+import ExercisePickerSheet from '../../components/workout/ExercisePickerSheet';
 
 type WorkoutSessionScreenProps = {
   navigation: StackNavigationProp<HomeStackParamList, 'WorkoutSession'>;
@@ -40,8 +43,13 @@ export default function WorkoutSessionScreen() {
   const route = useRoute<RouteProp<HomeStackParamList, 'WorkoutSession'>>();
   const workout = useWorkout(); // Use local context for testing
   const { routineId } = route.params;
+  
+  // Debug: Check if workout context is working
+  console.log('Workout context state:', workout?.state);
 
   const [showExerciseList, setShowExerciseList] = useState(false);
+  const [isDragEnabled, setIsDragEnabled] = useState(true); // Debug flag
+  const [isDragging, setIsDragging] = useState(false);
 
   // Get ordered exercises from workout context
   const exercises = workout.getOrderedExercises();
@@ -106,8 +114,17 @@ export default function WorkoutSessionScreen() {
 
   const handleAddExercise = () => {
     setShowExerciseList(true);
-    // TODO: Navigate to exercise selection screen
-    Alert.alert('운동 추가', '운동 선택 화면으로 이동합니다.');
+  };
+
+  const handleSelectExercises = (exercises: any[]) => {
+    // Add each selected exercise to the workout
+    exercises.forEach(exercise => {
+      // Check if exercise is already in the workout
+      if (!workout.state.exercises[exercise.exerciseId]) {
+        workout.addExercise(exercise.exerciseId, exercise.exerciseName);
+      }
+    });
+    setShowExerciseList(false);
   };
 
   const handleRemoveExercise = (exerciseId: string, exerciseName: string) => {
@@ -127,27 +144,58 @@ export default function WorkoutSessionScreen() {
     );
   };
 
+  const handleEndWorkoutSimple = () => {
+    workout.endWorkout();
+    navigation.navigate('HomeScreen');
+  };
+
   const handleEndWorkout = () => {
     Alert.alert(
       '운동 종료',
       '운동을 종료하시겠습니까?',
       [
-        { text: '취소', style: 'cancel' },
+        { 
+          text: '취소', 
+          style: 'cancel'
+        },
         {
           text: '종료',
           onPress: async () => {
-            // Save workout to history and get the workout ID
-            const workoutData = await saveWorkoutToHistory(workout.state);
-            
-            // End workout in context
-            workout.endWorkout();
-            
-            // Navigate to workout complete screen with the saved workout ID
-            if (workoutData) {
-              navigation.navigate('WorkoutComplete', { workoutId: workoutData.id });
-            } else {
-              // Fallback to home if save failed
-              navigation.goBack();
+            try {
+              // Save workout to history and get the workout ID
+              const workoutData = await saveWorkoutToHistory(workout.state);
+              
+              // End workout in context
+              workout.endWorkout();
+              
+              // Navigate to workout complete screen with the saved workout ID
+              if (workoutData) {
+                navigation.navigate('HomeScreen');
+              } else {
+                Alert.alert(
+                  '알림',
+                  '운동이 완료되었지만 기록 저장에 실패했습니다.',
+                  [
+                    {
+                      text: '확인',
+                      onPress: () => navigation.navigate('HomeScreen')
+                    }
+                  ]
+                );
+              }
+            } catch (error) {
+              console.error('Error in workout completion:', error);
+              Alert.alert(
+                '오류',
+                '운동 종료 중 오류가 발생했습니다.',
+                [
+                  { text: '재시도', onPress: () => handleEndWorkout() },
+                  { text: '강제 종료', onPress: () => {
+                    workout.endWorkout();
+                    navigation.navigate('HomeScreen');
+                  }}
+                ]
+              );
             }
           },
         },
@@ -157,15 +205,17 @@ export default function WorkoutSessionScreen() {
 
   const renderExerciseItem = ({ item, drag, isActive }: RenderItemParams<ExerciseItem>) => {
     return (
-      <TouchableOpacity
-        style={[
+      <Pressable
+        style={({pressed}) => [
           styles.exerciseCard,
           isActive && styles.exerciseCardActive,
           item.isCompleted && styles.exerciseCardCompleted,
+          pressed && {opacity: 0.8}
         ]}
         onPress={() => handleExerciseTap(item.id, item.name)}
-        onLongPress={drag}
+        onLongPress={isDragEnabled ? drag : undefined}
         delayLongPress={200}
+        hitSlop={{top: 5, bottom: 5, left: 5, right: 5}}
       >
         <View style={styles.dragHandle}>
           <Icon name="drag-indicator" size={24} color={Colors.textSecondary} />
@@ -188,40 +238,58 @@ export default function WorkoutSessionScreen() {
           </View>
         </View>
 
-        <TouchableOpacity
-          style={styles.removeButton}
+        <Pressable
+          style={({pressed}) => [
+            styles.removeButton,
+            pressed && {opacity: 0.7}
+          ]}
           onPress={() => handleRemoveExercise(item.id, item.name)}
+          hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
         >
           <Icon name="close" size={20} color={Colors.error} />
-        </TouchableOpacity>
-      </TouchableOpacity>
+        </Pressable>
+      </Pressable>
     );
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity 
-          style={styles.backButton}
-          onPress={() => navigation.goBack()}
-        >
-          <Icon name="arrow-back" size={24} color={Colors.text} />
-        </TouchableOpacity>
-        <View style={styles.headerCenter}>
-          <Text style={styles.headerTitle}>{workout.state.routineName || '운동 세션'}</Text>
-          <Text style={styles.headerSubtitle}>{formatDuration(duration)}</Text>
+
+      {/* Header isolated from gesture handlers */}
+      <View style={styles.headerWrapper}>
+        <View style={styles.header}>
+          <Pressable 
+            style={({pressed}) => [
+              styles.backButton,
+              pressed && {opacity: 0.7}
+            ]}
+            onPress={() => {
+              console.log('🔙 Back button pressed');
+              navigation.goBack();
+            }}
+            hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
+          >
+            <Icon name="arrow-back" size={24} color={Colors.text} />
+          </Pressable>
+          
+          <View style={styles.headerCenter} pointerEvents="none">
+            <Text style={styles.headerTitle}>{workout.state.routineName || '운동 세션'}</Text>
+            <Text style={styles.headerSubtitle}>{formatDuration(duration)}</Text>
+          </View>
+          
+          
+          {/* Timer display */}
+          <View style={styles.timerContainer}>
+            <Icon name="timer" size={20} color={Colors.textSecondary} />
+            <Text style={styles.timerText}>{formatDuration(duration)}</Text>
+          </View>
         </View>
-        <TouchableOpacity 
-          style={styles.endButton}
-          onPress={handleEndWorkout}
-        >
-          <Text style={styles.endButtonText}>종료</Text>
-        </TouchableOpacity>
       </View>
 
-      {/* Progress Bar */}
-      <View style={styles.progressContainer}>
+      {/* Main content wrapped to prevent gesture interference */}
+      <View style={styles.contentWrapper}>
+        {/* Progress Bar */}
+        <View style={styles.progressContainer}>
         <View style={styles.progressBar}>
           <Animated.View 
             style={[
@@ -260,13 +328,17 @@ export default function WorkoutSessionScreen() {
       <View style={styles.exerciseListContainer}>
         <View style={styles.listHeader}>
           <Text style={styles.listTitle}>운동 목록</Text>
-          <TouchableOpacity 
-            style={styles.addButton}
+          <Pressable 
+            style={({pressed}) => [
+              styles.addButton,
+              pressed && {opacity: 0.7}
+            ]}
             onPress={handleAddExercise}
+            hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
           >
             <Icon name="add" size={20} color={Colors.primary} />
             <Text style={styles.addButtonText}>운동 추가</Text>
-          </TouchableOpacity>
+          </Pressable>
         </View>
 
         {exerciseItems.length > 0 ? (
@@ -274,12 +346,20 @@ export default function WorkoutSessionScreen() {
             data={exerciseItems}
             renderItem={renderExerciseItem}
             keyExtractor={(item) => item.id}
+            onDragBegin={() => setIsDragging(true)}
             onDragEnd={({ data }) => {
               const newOrder = data.map(item => item.id);
               workout.reorderExercises(newOrder);
+              setIsDragging(false);
             }}
             contentContainerStyle={styles.listContent}
             showsVerticalScrollIndicator={false}
+            activationDistance={20}
+            containerStyle={{flex: 1}}
+            simultaneousHandlers={[]}
+            autoscrollThreshold={50}
+            dragItemOverflow={false}
+            scrollEnabled={!isDragging}
           />
         ) : (
           <View style={styles.emptyState}>
@@ -290,22 +370,64 @@ export default function WorkoutSessionScreen() {
         )}
       </View>
 
-      {/* Floating Action Button */}
-      <TouchableOpacity 
-        style={styles.fab}
-        onPress={() => {
-          if (exerciseItems.length > 0) {
-            const nextExercise = exerciseItems.find(ex => !ex.isCompleted);
-            if (nextExercise) {
-              handleExerciseTap(nextExercise.id, nextExercise.name);
-            } else {
-              Alert.alert('완료', '모든 운동을 완료했습니다!');
+      {/* Bottom Action Bar */}
+      <View style={styles.bottomBar}>
+        <TouchableOpacity 
+          style={styles.bottomEndButton}
+          onPress={async () => {
+            try {
+              // Save workout first
+              const workoutData = await saveWorkoutToHistory(workout.state);
+              // Then end workout and navigate to completion screen
+              workout.endWorkout();
+              if (workoutData && workoutData.id) {
+                navigation.navigate('WorkoutComplete', { workoutId: workoutData.id });
+              } else {
+                navigation.navigate('HomeScreen');
+              }
+            } catch (error) {
+              console.error('Error ending workout:', error);
+              // Even if save fails, still end and navigate
+              workout.endWorkout();
+              navigation.navigate('HomeScreen');
             }
-          }
-        }}
-      >
-        <Icon name="play-arrow" size={28} color="#FFFFFF" />
-      </TouchableOpacity>
+          }}
+          activeOpacity={0.8}
+        >
+          <Icon name="stop" size={24} color="#FFFFFF" />
+          <Text style={styles.bottomEndButtonText}>운동 종료</Text>
+        </TouchableOpacity>
+
+        {/* Floating Action Button */}
+        <Pressable 
+          style={({pressed}) => [
+            styles.fab,
+            pressed && {transform: [{scale: 0.95}]}
+          ]}
+          onPress={() => {
+            if (exerciseItems.length > 0) {
+              const nextExercise = exerciseItems.find(ex => !ex.isCompleted);
+              if (nextExercise) {
+                handleExerciseTap(nextExercise.id, nextExercise.name);
+              } else {
+                Alert.alert('완료', '모든 운동을 완료했습니다!');
+              }
+            }
+          }}
+          hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
+        >
+          <Icon name="play-arrow" size={28} color="#FFFFFF" />
+        </Pressable>
+      </View>
+
+        {/* Exercise Picker Modal */}
+        <ExercisePickerSheet
+          visible={showExerciseList}
+          onClose={() => setShowExerciseList(false)}
+          selectedExercises={exerciseItems.map(item => item.id)}
+          onSelectExercises={handleSelectExercises}
+        />
+      </View>
     </SafeAreaView>
   );
 }
@@ -315,6 +437,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.background,
   },
+  headerWrapper: {
+    zIndex: 9999,
+    elevation: 999,
+    position: 'relative',
+  },
+  contentWrapper: {
+    flex: 1,
+    zIndex: 1,
+  },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -323,6 +454,11 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
   backButton: {
     padding: 8,
@@ -347,6 +483,10 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     backgroundColor: Colors.error + '20',
     borderRadius: 16,
+    minWidth: 60,
+    minHeight: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   endButtonText: {
     color: Colors.error,
@@ -425,7 +565,17 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   listContent: {
-    paddingBottom: 100,
+    paddingBottom: 120, // Increased to account for bottom bar
+  },
+  timerContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  timerText: {
+    fontSize: 16,
+    color: Colors.textSecondary,
+    fontWeight: '500',
   },
   exerciseCard: {
     flexDirection: 'row',
@@ -488,10 +638,41 @@ const styles = StyleSheet.create({
     padding: 8,
     marginLeft: 8,
   },
-  fab: {
+  bottomBar: {
     position: 'absolute',
-    bottom: 24,
-    right: 24,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    paddingBottom: 24,
+    backgroundColor: Colors.surface,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
+    elevation: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  bottomEndButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.error,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    borderRadius: 25,
+    gap: 8,
+  },
+  bottomEndButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  fab: {
     width: 56,
     height: 56,
     borderRadius: 28,

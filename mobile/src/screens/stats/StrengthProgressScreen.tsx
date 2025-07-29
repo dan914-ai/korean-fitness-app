@@ -5,26 +5,161 @@ import {
   ScrollView,
   StyleSheet,
   TouchableOpacity,
-  RefreshControl,
-  FlatList,
+  ActivityIndicator,
+  SafeAreaView,
+  Dimensions,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialIcons';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Svg, { Polyline, Circle } from 'react-native-svg';
 import { Colors } from '../../constants/colors';
-import { StrengthProgress, ExerciseProgress } from '../../types';
-import analyticsService from '../../services/analytics.service';
-import StatCard from '../../components/analytics/StatCard';
-import LineChart from '../../components/charts/LineChart';
+import { getWorkoutHistory, WorkoutHistoryItem } from '../../utils/workoutHistory';
+import { StatsStackScreenProps } from '../../navigation/types';
 
-export default function StrengthProgressScreen({ navigation }: any) {
-  const [strengthData, setStrengthData] = useState<StrengthProgress | null>(null);
-  const [selectedExercise, setSelectedExercise] = useState<ExerciseProgress | null>(null);
-  const [selectedPeriod, setSelectedPeriod] = useState<number>(90);
+const { width: screenWidth } = Dimensions.get('window');
+
+type StrengthProgressScreenProps = StatsStackScreenProps<'StrengthProgress'>;
+
+interface ExerciseProgress {
+  name: string;
+  data: {
+    date: string;
+    maxWeight: number;
+    totalVolume: number;
+    sets: number;
+  }[];
+  improvement: number;
+  personalRecord: number;
+}
+
+// Simple Progress Chart
+const ProgressChart = ({ data, title }: { data: any[], title: string }) => {
+  if (data.length === 0) return null;
+
+  const values = data.map(d => d.value);
+  const minValue = Math.min(...values);
+  const maxValue = Math.max(...values);
+  const range = maxValue - minValue || 1;
+  
+  const chartPadding = 40;
+  const chartWidth = screenWidth - chartPadding * 2 - 60; // Account for padding and y-axis
+  const chartHeight = 180;
+  const graphHeight = 120; // Height for the actual graph area
+  const dotRadius = 5;
+  const svgPadding = dotRadius + 2; // Add padding so dots aren't cut off
+
+  // Create points for the polyline
+  const points = data.map((item, index) => {
+    const x = svgPadding + (index / (data.length - 1)) * (chartWidth - svgPadding * 2);
+    const y = svgPadding + (graphHeight - svgPadding * 2) - ((item.value - minValue) / range) * (graphHeight - svgPadding * 2);
+    return `${x},${y}`;
+  }).join(' ');
+
+  return (
+    <View style={styles.chartContainer}>
+      <Text style={styles.chartTitle}>{title}</Text>
+      <View style={styles.progressChartWrapper}>
+        <View style={styles.yAxis}>
+          <View style={styles.yAxisTop}>
+            <Text style={styles.yAxisLabel}>{maxValue}kg</Text>
+          </View>
+          <View style={styles.yAxisMiddle}>
+            <Text style={styles.yAxisLabel}>{((maxValue + minValue) / 2).toFixed(0)}kg</Text>
+          </View>
+          <View style={styles.yAxisBottom}>
+            <Text style={styles.yAxisLabel}>{minValue}kg</Text>
+          </View>
+        </View>
+        <View style={styles.chartArea}>
+          {/* Grid lines */}
+          <View style={styles.gridLines}>
+            <View style={styles.gridLine} />
+            <View style={styles.gridLine} />
+            <View style={styles.gridLine} />
+          </View>
+          
+          {/* SVG for lines and dots */}
+          <Svg 
+            width={chartWidth} 
+            height={graphHeight} 
+            style={styles.svgContainer}
+          >
+            {/* Draw the line */}
+            <Polyline
+              points={points}
+              fill="none"
+              stroke={Colors.primary}
+              strokeWidth="3"
+            />
+            
+            {/* Draw dots */}
+            {data.map((item, index) => {
+              const x = svgPadding + (index / (data.length - 1)) * (chartWidth - svgPadding * 2);
+              const y = svgPadding + (graphHeight - svgPadding * 2) - ((item.value - minValue) / range) * (graphHeight - svgPadding * 2);
+              
+              return (
+                <Circle
+                  key={index}
+                  cx={x}
+                  cy={y}
+                  r={dotRadius}
+                  fill="white"
+                  stroke={Colors.primary}
+                  strokeWidth="3"
+                />
+              );
+            })}
+          </Svg>
+          
+          {/* Value labels above dots */}
+          <View style={styles.labelsContainer}>
+            {data.map((item, index) => {
+              const x = svgPadding + (index / (data.length - 1)) * (chartWidth - svgPadding * 2);
+              const y = svgPadding + (graphHeight - svgPadding * 2) - ((item.value - minValue) / range) * (graphHeight - svgPadding * 2);
+              
+              return (
+                <Text
+                  key={`label-${index}`}
+                  style={[
+                    styles.dataPointLabel,
+                    {
+                      position: 'absolute',
+                      left: x - 20,
+                      top: y - 25,
+                      width: 40,
+                      textAlign: 'center',
+                    }
+                  ]}
+                >
+                  {item.value}kg
+                </Text>
+              );
+            })}
+          </View>
+          
+          {/* X-axis labels */}
+          <View style={styles.xAxis}>
+            {data.map((item, index) => (
+              <View key={index} style={styles.xAxisItem}>
+                <Text style={styles.xAxisLabel}>{item.label}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default function StrengthProgressScreen({ navigation }: StrengthProgressScreenProps) {
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
+  const [selectedPeriod, setSelectedPeriod] = useState(30);
+  const [selectedExercise, setSelectedExercise] = useState<string>('');
+  const [exerciseProgress, setExerciseProgress] = useState<ExerciseProgress[]>([]);
+  const [availableExercises, setAvailableExercises] = useState<string[]>([]);
 
   const periods = [
-    { label: '30일', value: 30 },
-    { label: '90일', value: 90 },
+    { label: '1개월', value: 30 },
+    { label: '3개월', value: 90 },
     { label: '6개월', value: 180 },
     { label: '1년', value: 365 },
   ];
@@ -36,10 +171,66 @@ export default function StrengthProgressScreen({ navigation }: any) {
   const loadData = async () => {
     try {
       setLoading(true);
-      const data = await analyticsService.getStrengthProgress(undefined, selectedPeriod);
-      setStrengthData(data);
-      if (data.exercises.length > 0 && !selectedExercise) {
-        setSelectedExercise(data.exercises[0]);
+      const history = await getWorkoutHistory();
+      
+      // Filter by period
+      const now = new Date();
+      const periodStart = new Date();
+      periodStart.setDate(now.getDate() - selectedPeriod);
+      
+      const filteredHistory = history.filter(w => new Date(w.date) >= periodStart);
+      
+      // Group by exercise
+      const exerciseMap: { [key: string]: any[] } = {};
+      
+      filteredHistory.forEach(workout => {
+        workout.exercises.forEach(exercise => {
+          if (!exerciseMap[exercise.exerciseName]) {
+            exerciseMap[exercise.exerciseName] = [];
+          }
+          
+          const maxWeight = Math.max(...exercise.sets.map(s => Number(s.weight) || 0));
+          const totalVolume = exercise.sets.reduce((sum, s) => sum + ((Number(s.weight) || 0) * (Number(s.reps) || 0)), 0);
+          
+          exerciseMap[exercise.exerciseName].push({
+            date: workout.date,
+            maxWeight,
+            totalVolume,
+            sets: exercise.sets.length,
+          });
+        });
+      });
+      
+      // Calculate progress for each exercise
+      const progressData: ExerciseProgress[] = [];
+      
+      Object.entries(exerciseMap).forEach(([exerciseName, data]) => {
+        if (data.length >= 2) {
+          // Sort by date
+          data.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+          
+          const firstWeight = data[0].maxWeight;
+          const lastWeight = data[data.length - 1].maxWeight;
+          const improvement = firstWeight > 0 ? ((lastWeight - firstWeight) / firstWeight) * 100 : 0;
+          const personalRecord = Math.max(...data.map(d => d.maxWeight));
+          
+          progressData.push({
+            name: exerciseName,
+            data,
+            improvement,
+            personalRecord,
+          });
+        }
+      });
+      
+      // Sort by improvement
+      progressData.sort((a, b) => b.improvement - a.improvement);
+      
+      setExerciseProgress(progressData);
+      setAvailableExercises(progressData.map(p => p.name));
+      
+      if (progressData.length > 0 && !selectedExercise) {
+        setSelectedExercise(progressData[0].name);
       }
     } catch (error) {
       console.error('Error loading strength progress:', error);
@@ -48,304 +239,195 @@ export default function StrengthProgressScreen({ navigation }: any) {
     }
   };
 
-  const onRefresh = async () => {
-    setRefreshing(true);
-    await loadData();
-    setRefreshing(false);
+  const getSelectedExerciseData = () => {
+    const exercise = exerciseProgress.find(e => e.name === selectedExercise);
+    if (!exercise) return null;
+    
+    // Get last 10 data points
+    const recentData = exercise.data.slice(-10);
+    
+    return recentData.map((d, index) => ({
+      label: new Date(d.date).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }),
+      value: d.maxWeight,
+    }));
   };
 
-  if (loading && !strengthData) {
+  if (loading) {
     return (
-      <View style={styles.loadingContainer}>
-        <Text style={styles.loadingText}>근력 진행을 불러오는 중...</Text>
-      </View>
+      <SafeAreaView style={styles.container}>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={Colors.primary} />
+          <Text style={styles.loadingText}>근력 발달 데이터를 불러오는 중...</Text>
+        </View>
+      </SafeAreaView>
     );
   }
 
-  const renderHeader = () => (
-    <View style={styles.header}>
-      <TouchableOpacity
-        style={styles.backButton}
-        onPress={() => navigation.goBack()}
-      >
-        <Icon name="arrow-back" size={24} color={Colors.text} />
-      </TouchableOpacity>
-      <Text style={styles.title}>근력 진행</Text>
-      <View style={styles.placeholder} />
-    </View>
-  );
-
-  const renderPeriodSelector = () => (
-    <View style={styles.periodSelector}>
-      {periods.map((period) => (
-        <TouchableOpacity
-          key={period.value}
-          style={[
-            styles.periodButton,
-            selectedPeriod === period.value && styles.periodButtonActive,
-          ]}
-          onPress={() => setSelectedPeriod(period.value)}
-        >
-          <Text
-            style={[
-              styles.periodButtonText,
-              selectedPeriod === period.value && styles.periodButtonTextActive,
-            ]}
-          >
-            {period.label}
-          </Text>
-        </TouchableOpacity>
-      ))}
-    </View>
-  );
-
-  const renderSummaryCards = () => {
-    if (!strengthData) return null;
-
-    const { summary } = strengthData;
-
-    return (
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>근력 개요</Text>
-        <View style={styles.cardGrid}>
-          <View style={styles.cardRow}>
-            <StatCard
-              title="추적 운동"
-              value={summary.exercisesTracked}
-              subtitle="개"
-              icon="fitness-center"
-            />
-            <StatCard
-              title="평균 중량 증가"
-              value={`${summary.avgWeightImprovement.toFixed(1)}%`}
-              subtitle="개선율"
-              icon="trending-up"
-              trend={{
-                value: summary.avgWeightImprovement,
-                isPositive: summary.avgWeightImprovement >= 0,
-              }}
-            />
-          </View>
-          <View style={styles.cardRow}>
-            <StatCard
-              title="평균 볼륨 증가"
-              value={`${summary.avgVolumeImprovement.toFixed(1)}%`}
-              subtitle="개선율"
-              icon="bar-chart"
-              trend={{
-                value: summary.avgVolumeImprovement,
-                isPositive: summary.avgVolumeImprovement >= 0,
-              }}
-            />
-            <StatCard
-              title="최고 개선"
-              value={strengthData.exercises.length > 0 
-                ? `${Math.max(...strengthData.exercises.map(e => e.improvements.weight)).toFixed(1)}%`
-                : '0%'
-              }
-              subtitle="중량 증가"
-              icon="emoji-events"
-            />
-          </View>
-        </View>
-      </View>
-    );
-  };
-
-  const renderExerciseList = () => {
-    if (!strengthData || strengthData.exercises.length === 0) {
-      return (
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>운동별 진행</Text>
-          <View style={styles.emptyState}>
-            <Icon name="fitness-center" size={48} color={Colors.textLight} />
-            <Text style={styles.emptyText}>아직 추적할 운동이 없습니다.</Text>
-            <Text style={styles.emptySubtext}>운동을 시작하면 진행 상황을 확인할 수 있습니다.</Text>
-          </View>
-        </View>
-      );
-    }
-
-    const renderExerciseItem = ({ item }: { item: ExerciseProgress }) => (
-      <TouchableOpacity
-        style={[
-          styles.exerciseItem,
-          selectedExercise?.exerciseId === item.exerciseId && styles.exerciseItemSelected,
-        ]}
-        onPress={() => setSelectedExercise(item)}
-      >
-        <View style={styles.exerciseInfo}>
-          <Text style={styles.exerciseName}>{item.exerciseName}</Text>
-          <Text style={styles.muscleGroup}>{item.muscleGroup}</Text>
-        </View>
-        <View style={styles.exerciseProgress}>
-          <View style={styles.progressItem}>
-            <Text style={styles.progressLabel}>중량</Text>
-            <Text
-              style={[
-                styles.progressValue,
-                { color: item.improvements.weight >= 0 ? Colors.success : Colors.error }
-              ]}
-            >
-              {item.improvements.weight >= 0 ? '+' : ''}{item.improvements.weight.toFixed(1)}%
-            </Text>
-          </View>
-          <View style={styles.progressItem}>
-            <Text style={styles.progressLabel}>볼륨</Text>
-            <Text
-              style={[
-                styles.progressValue,
-                { color: item.improvements.volume >= 0 ? Colors.success : Colors.error }
-              ]}
-            >
-              {item.improvements.volume >= 0 ? '+' : ''}{item.improvements.volume.toFixed(1)}%
-            </Text>
-          </View>
-        </View>
-        <Icon
-          name={selectedExercise?.exerciseId === item.exerciseId ? 'keyboard-arrow-up' : 'keyboard-arrow-down'}
-          size={24}
-          color={Colors.textSecondary}
-        />
-      </TouchableOpacity>
-    );
-
-    return (
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>운동별 진행</Text>
-        <FlatList
-          data={strengthData.exercises}
-          renderItem={renderExerciseItem}
-          keyExtractor={(item) => item.exerciseId}
-          scrollEnabled={false}
-          showsVerticalScrollIndicator={false}
-        />
-      </View>
-    );
-  };
-
-  const renderExerciseChart = () => {
-    if (!selectedExercise || selectedExercise.data.length === 0) return null;
-
-    const weightChartData = {
-      labels: selectedExercise.data.map(d => analyticsService.formatDate(d.date)),
-      datasets: [
-        {
-          data: selectedExercise.data.map(d => d.maxWeight),
-          color: (opacity = 1) => Colors.primary + Math.floor(opacity * 255).toString(16).padStart(2, '0'),
-          strokeWidth: 2,
-        }
-      ],
-    };
-
-    const volumeChartData = {
-      labels: selectedExercise.data.map(d => analyticsService.formatDate(d.date)),
-      datasets: [
-        {
-          data: selectedExercise.data.map(d => d.totalVolume),
-          color: (opacity = 1) => Colors.secondary + Math.floor(opacity * 255).toString(16).padStart(2, '0'),
-          strokeWidth: 2,
-        }
-      ],
-    };
-
-    return (
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>{selectedExercise.exerciseName} 진행</Text>
-        
-        <View style={styles.chartContainer}>
-          <Text style={styles.chartTitle}>최대 중량 변화</Text>
-          <LineChart
-            data={weightChartData}
-            height={200}
-            yAxisSuffix="kg"
-          />
-        </View>
-
-        <View style={styles.chartContainer}>
-          <Text style={styles.chartTitle}>총 볼륨 변화</Text>
-          <LineChart
-            data={volumeChartData}
-            height={200}
-            yAxisSuffix="kg"
-          />
-        </View>
-
-        <View style={styles.exerciseStats}>
-          <View style={styles.statItem}>
-            <Text style={styles.statLabel}>최대 중량</Text>
-            <Text style={styles.statValue}>
-              {Math.max(...selectedExercise.data.map(d => d.maxWeight)).toFixed(1)}kg
-            </Text>
-          </View>
-          <View style={styles.statItem}>
-            <Text style={styles.statLabel}>최대 볼륨</Text>
-            <Text style={styles.statValue}>
-              {analyticsService.formatVolume(Math.max(...selectedExercise.data.map(d => d.totalVolume)))}
-            </Text>
-          </View>
-          <View style={styles.statItem}>
-            <Text style={styles.statLabel}>총 세션</Text>
-            <Text style={styles.statValue}>{selectedExercise.data.length}회</Text>
-          </View>
-          <View style={styles.statItem}>
-            <Text style={styles.statLabel}>평균 세트</Text>
-            <Text style={styles.statValue}>
-              {(selectedExercise.data.reduce((sum, d) => sum + d.sets, 0) / selectedExercise.data.length).toFixed(1)}세트
-            </Text>
-          </View>
-        </View>
-      </View>
-    );
-  };
-
-  const renderProgressTips = () => (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>진행 팁</Text>
-      <View style={styles.tipCard}>
-        <Icon name="lightbulb" size={24} color={Colors.warning} />
-        <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>점진적 과부하</Text>
-          <Text style={styles.tipDescription}>
-            매주 5-10% 정도의 중량 또는 반복 횟수를 늘려보세요.
-          </Text>
-        </View>
-      </View>
-      <View style={styles.tipCard}>
-        <Icon name="schedule" size={24} color={Colors.accent} />
-        <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>휴식의 중요성</Text>
-          <Text style={styles.tipDescription}>
-            같은 근육군은 48-72시간의 휴식을 주어 회복시간을 확보하세요.
-          </Text>
-        </View>
-      </View>
-      <View style={styles.tipCard}>
-        <Icon name="trending-up" size={24} color={Colors.success} />
-        <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>꾸준한 기록</Text>
-          <Text style={styles.tipDescription}>
-            모든 운동을 기록하여 진행 상황을 정확히 파악하세요.
-          </Text>
-        </View>
-      </View>
-    </View>
-  );
+  const selectedExerciseInfo = exerciseProgress.find(e => e.name === selectedExercise);
 
   return (
-    <ScrollView
-      style={styles.container}
-      refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-      }
-    >
-      {renderHeader()}
-      {renderPeriodSelector()}
-      {renderSummaryCards()}
-      {renderExerciseList()}
-      {renderExerciseChart()}
-      {renderProgressTips()}
-    </ScrollView>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}
+        >
+          <Icon name="arrow-left" size={24} color={Colors.text} />
+        </TouchableOpacity>
+        <Text style={styles.title}>근력 발달</Text>
+        <View style={styles.placeholder} />
+      </View>
+
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Period Selector */}
+        <View style={styles.periodSelector}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            {periods.map((period) => (
+              <TouchableOpacity
+                key={period.value}
+                style={[
+                  styles.periodButton,
+                  selectedPeriod === period.value && styles.periodButtonActive,
+                ]}
+                onPress={() => setSelectedPeriod(period.value)}
+              >
+                <Text
+                  style={[
+                    styles.periodButtonText,
+                    selectedPeriod === period.value && styles.periodButtonTextActive,
+                  ]}
+                >
+                  {period.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        </View>
+
+        {exerciseProgress.length === 0 ? (
+          <View style={styles.emptyState}>
+            <Icon name="trending-up" size={64} color={Colors.textLight} />
+            <Text style={styles.emptyTitle}>운동 기록이 부족합니다</Text>
+            <Text style={styles.emptySubtitle}>
+              근력 발달을 추적하려면 동일한 운동을 2회 이상 수행하세요
+            </Text>
+          </View>
+        ) : (
+          <>
+            {/* Top Improvements */}
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>가장 많이 발전한 운동</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                {exerciseProgress.slice(0, 5).map((exercise) => (
+                  <TouchableOpacity
+                    key={exercise.name}
+                    style={[
+                      styles.improvementCard,
+                      selectedExercise === exercise.name && styles.improvementCardActive,
+                    ]}
+                    onPress={() => setSelectedExercise(exercise.name)}
+                  >
+                    <Text style={styles.exerciseName}>{exercise.name}</Text>
+                    <View style={styles.improvementRow}>
+                      <Icon 
+                        name={exercise.improvement > 0 ? "trending-up" : "trending-down"} 
+                        size={24} 
+                        color={exercise.improvement > 0 ? Colors.success : Colors.error} 
+                      />
+                      <Text 
+                        style={[
+                          styles.improvementValue,
+                          { color: exercise.improvement > 0 ? Colors.success : Colors.error }
+                        ]}
+                      >
+                        {exercise.improvement > 0 ? '+' : ''}{exercise.improvement.toFixed(1)}%
+                      </Text>
+                    </View>
+                    <Text style={styles.prText}>PR: {exercise.personalRecord}kg</Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            </View>
+
+            {/* Exercise Selector */}
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>운동 선택</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                {availableExercises.map((exercise) => (
+                  <TouchableOpacity
+                    key={exercise}
+                    style={[
+                      styles.exerciseButton,
+                      selectedExercise === exercise && styles.exerciseButtonActive,
+                    ]}
+                    onPress={() => setSelectedExercise(exercise)}
+                  >
+                    <Text
+                      style={[
+                        styles.exerciseButtonText,
+                        selectedExercise === exercise && styles.exerciseButtonTextActive,
+                      ]}
+                    >
+                      {exercise}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            </View>
+
+            {/* Progress Chart */}
+            {selectedExerciseInfo && getSelectedExerciseData() && (
+              <ProgressChart 
+                data={getSelectedExerciseData()!}
+                title={`${selectedExercise} 중량 변화`}
+              />
+            )}
+
+            {/* Exercise Stats */}
+            {selectedExerciseInfo && (
+              <View style={styles.statsSection}>
+                <Text style={styles.statsTitle}>운동 통계</Text>
+                <View style={styles.statsGrid}>
+                  <View style={[styles.statCard, { backgroundColor: '#E3F2FD' }]}>
+                    <Icon name="trophy" size={24} color="#1976D2" />
+                    <Text style={[styles.statValue, { color: '#1976D2' }]}>
+                      {selectedExerciseInfo.personalRecord}kg
+                    </Text>
+                    <Text style={styles.statLabel}>개인 기록</Text>
+                  </View>
+                  
+                  <View style={[styles.statCard, { backgroundColor: '#F3E5F5' }]}>
+                    <Icon name="trending-up" size={24} color="#7B1FA2" />
+                    <Text style={[styles.statValue, { color: '#7B1FA2' }]}>
+                      {selectedExerciseInfo.improvement > 0 ? '+' : ''}{selectedExerciseInfo.improvement.toFixed(1)}%
+                    </Text>
+                    <Text style={styles.statLabel}>향상도</Text>
+                  </View>
+                  
+                  <View style={[styles.statCard, { backgroundColor: '#E8F5E9' }]}>
+                    <Icon name="event" size={24} color="#388E3C" />
+                    <Text style={[styles.statValue, { color: '#388E3C' }]}>
+                      {selectedExerciseInfo.data.length}회
+                    </Text>
+                    <Text style={styles.statLabel}>수행 횟수</Text>
+                  </View>
+                  
+                  <View style={[styles.statCard, { backgroundColor: '#FFF3E0' }]}>
+                    <Icon name="fitness-center" size={24} color="#F57C00" />
+                    <Text style={[styles.statValue, { color: '#F57C00' }]}>
+                      {Math.round(selectedExerciseInfo.data.reduce((sum, d) => sum + d.totalVolume, 0) / 1000)}t
+                    </Text>
+                    <Text style={styles.statLabel}>총 볼륨</Text>
+                  </View>
+                </View>
+              </View>
+            )}
+          </>
+        )}
+
+        <View style={{ height: 40 }} />
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
@@ -358,43 +440,41 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Colors.background,
   },
   loadingText: {
+    marginTop: 16,
     color: Colors.textSecondary,
     fontSize: 16,
   },
   header: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 8,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
   },
   backButton: {
     padding: 8,
   },
   title: {
+    flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
     color: Colors.text,
-    flex: 1,
     textAlign: 'center',
   },
   placeholder: {
     width: 40,
   },
   periodSelector: {
-    flexDirection: 'row',
-    paddingHorizontal: 16,
-    marginBottom: 16,
+    paddingVertical: 16,
+    paddingLeft: 20,
   },
   periodButton: {
-    flex: 1,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    marginHorizontal: 4,
+    paddingVertical: 10,
+    paddingHorizontal: 24,
+    marginRight: 12,
     borderRadius: 20,
     backgroundColor: Colors.surface,
     alignItems: 'center',
@@ -405,141 +485,228 @@ const styles = StyleSheet.create({
   periodButtonText: {
     fontSize: 14,
     color: Colors.textSecondary,
-    fontWeight: '500',
+    fontWeight: '600',
   },
   periodButtonTextActive: {
-    color: Colors.surface,
-    fontWeight: 'bold',
-  },
-  section: {
-    paddingHorizontal: 16,
-    marginBottom: 24,
-  },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 16,
-  },
-  cardGrid: {
-    gap: 12,
-  },
-  cardRow: {
-    flexDirection: 'row',
-    gap: 12,
+    color: '#FFFFFF',
   },
   emptyState: {
+    flex: 1,
     alignItems: 'center',
-    paddingVertical: 32,
+    justifyContent: 'center',
+    paddingVertical: 80,
+    paddingHorizontal: 40,
   },
-  emptyText: {
-    fontSize: 16,
+  emptyTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
     color: Colors.textSecondary,
     marginTop: 16,
-    fontWeight: '500',
+    textAlign: 'center',
   },
-  emptySubtext: {
-    fontSize: 14,
+  emptySubtitle: {
+    fontSize: 16,
     color: Colors.textLight,
     marginTop: 8,
     textAlign: 'center',
   },
-  exerciseItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: Colors.surface,
-    paddingVertical: 16,
-    paddingHorizontal: 16,
-    marginBottom: 8,
-    borderRadius: 12,
+  section: {
+    marginBottom: 24,
   },
-  exerciseItemSelected: {
-    borderColor: Colors.primary,
-    borderWidth: 2,
-  },
-  exerciseInfo: {
-    flex: 1,
-  },
-  exerciseName: {
-    fontSize: 16,
+  sectionTitle: {
+    fontSize: 18,
     fontWeight: 'bold',
     color: Colors.text,
+    marginBottom: 12,
+    paddingHorizontal: 20,
+  },
+  improvementCard: {
+    width: 150,
+    backgroundColor: Colors.surface,
+    padding: 16,
+    borderRadius: 12,
+    marginLeft: 20,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+  },
+  improvementCardActive: {
+    borderWidth: 2,
+    borderColor: Colors.primary,
+  },
+  exerciseName: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: Colors.text,
+    marginBottom: 8,
+  },
+  improvementRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 4,
   },
-  muscleGroup: {
-    fontSize: 14,
-    color: Colors.textSecondary,
+  improvementValue: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginLeft: 8,
   },
-  exerciseProgress: {
-    flexDirection: 'row',
-    marginRight: 8,
-  },
-  progressItem: {
-    alignItems: 'center',
-    marginHorizontal: 8,
-  },
-  progressLabel: {
+  prText: {
     fontSize: 12,
     color: Colors.textSecondary,
-    marginBottom: 2,
   },
-  progressValue: {
+  exerciseButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 20,
+    marginLeft: 20,
+    borderRadius: 20,
+    backgroundColor: Colors.surface,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  exerciseButtonActive: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
+  },
+  exerciseButtonText: {
     fontSize: 14,
-    fontWeight: 'bold',
+    color: Colors.text,
+    fontWeight: '500',
+  },
+  exerciseButtonTextActive: {
+    color: '#FFFFFF',
   },
   chartContainer: {
-    marginBottom: 24,
+    margin: 20,
+    padding: 20,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
   },
   chartTitle: {
     fontSize: 16,
     fontWeight: 'bold',
     color: Colors.text,
-    marginBottom: 8,
+    marginBottom: 20,
   },
-  exerciseStats: {
+  progressChartWrapper: {
+    flexDirection: 'row',
+    height: 180,
+  },
+  yAxis: {
+    width: 50,
+    position: 'relative',
+    height: 120,
+    paddingRight: 8,
+  },
+  yAxisTop: {
+    position: 'absolute',
+    top: 7,
+    right: 8,
+  },
+  yAxisMiddle: {
+    position: 'absolute',
+    top: '50%',
+    right: 8,
+    marginTop: -6,
+  },
+  yAxisBottom: {
+    position: 'absolute',
+    bottom: 7,
+    right: 8,
+  },
+  yAxisLabel: {
+    fontSize: 10,
+    color: Colors.textSecondary,
+    textAlign: 'right',
+  },
+  chartArea: {
+    flex: 1,
+    position: 'relative',
+  },
+  gridLines: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 120,
+    justifyContent: 'space-between',
+  },
+  gridLine: {
+    height: 1,
+    backgroundColor: Colors.border,
+    opacity: 0.3,
+  },
+  dataPointLabel: {
+    fontSize: 9,
+    color: Colors.text,
+    fontWeight: '600',
+  },
+  svgContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+  },
+  labelsContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 120,
+  },
+  xAxis: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    height: 40,
+    paddingTop: 8,
+  },
+  xAxisItem: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  xAxisLabel: {
+    fontSize: 10,
+    color: Colors.textSecondary,
+  },
+  statsSection: {
+    paddingHorizontal: 20,
+    marginTop: 24,
+  },
+  statsTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: Colors.text,
+    marginBottom: 12,
+  },
+  statsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 12,
   },
-  statItem: {
+  statCard: {
     flex: 1,
     minWidth: '45%',
-    backgroundColor: Colors.surface,
     padding: 16,
     borderRadius: 12,
     alignItems: 'center',
-  },
-  statLabel: {
-    fontSize: 14,
-    color: Colors.textSecondary,
-    marginBottom: 4,
   },
   statValue: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: 'bold',
-    color: Colors.text,
+    marginTop: 8,
   },
-  tipCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: Colors.surface,
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 12,
-  },
-  tipContent: {
-    flex: 1,
-    marginLeft: 12,
-  },
-  tipTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 4,
-  },
-  tipDescription: {
-    fontSize: 14,
+  statLabel: {
+    fontSize: 12,
     color: Colors.textSecondary,
-    lineHeight: 20,
+    marginTop: 4,
   },
 });

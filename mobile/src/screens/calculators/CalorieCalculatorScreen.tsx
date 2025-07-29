@@ -19,9 +19,6 @@ interface CalorieResult {
   bmr: number;
   tdee: number;
   targetCalories: number;
-  protein: number;
-  carbs: number;
-  fat: number;
 }
 
 const ACTIVITY_LEVELS = {
@@ -70,18 +67,10 @@ export default function CalorieCalculatorScreen() {
     // Calculate target calories based on goal
     const targetCalories = tdee + GOALS[goal].calorieAdjustment;
 
-    // Calculate macros (example distribution)
-    const protein = Math.round((targetCalories * 0.3) / 4); // 30% protein, 4 cal/g
-    const carbs = Math.round((targetCalories * 0.4) / 4); // 40% carbs, 4 cal/g
-    const fat = Math.round((targetCalories * 0.3) / 9); // 30% fat, 9 cal/g
-
     setResult({
       bmr: Math.round(bmr),
       tdee: Math.round(tdee),
       targetCalories: Math.round(targetCalories),
-      protein,
-      carbs,
-      fat,
     });
   };
 
@@ -245,38 +234,6 @@ export default function CalorieCalculatorScreen() {
                 <Text style={styles.targetCalorieLabel}>목표 칼로리</Text>
                 <Text style={styles.targetCalorieValue}>{result.targetCalories.toLocaleString()}</Text>
                 <Text style={styles.targetCalorieUnit}>kcal/일</Text>
-              </View>
-            </View>
-
-            <View style={styles.macrosSection}>
-              <Text style={styles.macrosTitle}>권장 영양소 섭취량</Text>
-              <View style={styles.macrosGrid}>
-                <View style={styles.macroItem}>
-                  <View style={[styles.macroIcon, { backgroundColor: Colors.error + '20' }]}>
-                    <Text style={styles.macroIconText}>P</Text>
-                  </View>
-                  <Text style={styles.macroLabel}>단백질</Text>
-                  <Text style={styles.macroValue}>{result.protein}g</Text>
-                  <Text style={styles.macroCalories}>{result.protein * 4} kcal</Text>
-                </View>
-                
-                <View style={styles.macroItem}>
-                  <View style={[styles.macroIcon, { backgroundColor: Colors.success + '20' }]}>
-                    <Text style={styles.macroIconText}>C</Text>
-                  </View>
-                  <Text style={styles.macroLabel}>탄수화물</Text>
-                  <Text style={styles.macroValue}>{result.carbs}g</Text>
-                  <Text style={styles.macroCalories}>{result.carbs * 4} kcal</Text>
-                </View>
-                
-                <View style={styles.macroItem}>
-                  <View style={[styles.macroIcon, { backgroundColor: Colors.warning + '20' }]}>
-                    <Text style={styles.macroIconText}>F</Text>
-                  </View>
-                  <Text style={styles.macroLabel}>지방</Text>
-                  <Text style={styles.macroValue}>{result.fat}g</Text>
-                  <Text style={styles.macroCalories}>{result.fat * 9} kcal</Text>
-                </View>
               </View>
             </View>
           </View>

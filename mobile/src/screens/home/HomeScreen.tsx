@@ -12,6 +12,7 @@ import storageService from '../../services/storage.service';
 import { useLoading } from '../../components/common/LoadingIndicator';
 import { HomeScreenSkeleton } from '../../components/common/SkeletonLoaders';
 import { LOADING_IDS } from '../../services/loading.service';
+import { getWorkoutHistory } from '../../utils/workoutHistory';
 
 const { width } = Dimensions.get('window');
 
@@ -23,10 +24,10 @@ type NavigationProp = CompositeNavigationProp<
 export default function HomeScreen() {
   const navigation = useNavigation<NavigationProp>();
   const [currentDate, setCurrentDate] = useState('');
-  const [userTier, setUserTier] = useState('브론즈');
   const [userRoutines, setUserRoutines] = useState<Routine[]>([]);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const { isLoadingId, withLoading } = useLoading();
+  const [recentWorkouts, setRecentWorkouts] = useState<any[]>([]);
   const [weeklyProgress, setWeeklyProgress] = useState([
     { day: '월', completed: true },
     { day: '화', completed: true },
@@ -47,6 +48,7 @@ export default function HomeScreen() {
   useFocusEffect(
     React.useCallback(() => {
       loadUserRoutines();
+      loadRecentWorkouts();
     }, [])
   );
 
@@ -80,17 +82,19 @@ export default function HomeScreen() {
     }
   };
 
-  const getTierColor = (tier: string) => {
-    switch (tier) {
-      case '브론즈': return Colors.bronze;
-      case '실버': return Colors.silver;
-      case '골드': return Colors.gold;
-      case '플래티넘': return Colors.platinum;
-      case '다이아몬드': return Colors.diamond;
-      case '챌린저': return Colors.challenger;
-      default: return Colors.bronze;
+  const loadRecentWorkouts = async () => {
+    try {
+      const history = await getWorkoutHistory();
+      // Sort by date and get the 2 most recent workouts
+      const sortedHistory = history.sort((a, b) => 
+        new Date(b.date).getTime() - new Date(a.date).getTime()
+      );
+      setRecentWorkouts(sortedHistory.slice(0, 2));
+    } catch (error) {
+      console.error('최근 운동 로드 실패:', error);
     }
   };
+
 
   // Show skeleton loader during initial load
   if (isInitialLoading || isLoadingId(LOADING_IDS.LOAD_ROUTINES)) {
@@ -119,20 +123,6 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* User Tier Card */}
-        <View style={[styles.tierCard, { borderColor: getTierColor(userTier) }]}>
-          <View style={styles.tierInfo}>
-            <Text style={styles.tierLabel}>현재 등급</Text>
-            <Text style={[styles.tierName, { color: getTierColor(userTier) }]}>{userTier}</Text>
-            <Text style={styles.tierPoints}>1,250 포인트</Text>
-          </View>
-          <View style={styles.tierProgress}>
-            <Text style={styles.tierProgressText}>다음 등급까지 750 포인트</Text>
-            <View style={styles.progressBar}>
-              <View style={[styles.progressFill, { width: '62%', backgroundColor: getTierColor(userTier) }]} />
-            </View>
-          </View>
-        </View>
 
         {/* My Routine Section */}
         <View style={styles.section}>
@@ -208,13 +198,6 @@ export default function HomeScreen() {
             <Text style={styles.quickActionText}>프로그램</Text>
           </TouchableOpacity>
           
-          <TouchableOpacity 
-            style={styles.quickActionButton}
-            onPress={() => navigation.navigate('메뉴' as any, { screen: 'OneRMCalculator' })}
-          >
-            <Icon name="smart-toy" size={24} color="#FFFFFF" />
-            <Text style={styles.quickActionText}>플릭AI</Text>
-          </TouchableOpacity>
         </View>
 
         {/* Weekly Progress */}
@@ -265,77 +248,90 @@ export default function HomeScreen() {
             </TouchableOpacity>
           </View>
           <View style={styles.recentWorkouts}>
-            <TouchableOpacity style={styles.workoutCard}>
-              <View style={styles.workoutIcon}>
-                <Icon name="fitness-center" size={20} color={Colors.primary} />
+            {recentWorkouts.length > 0 ? (
+              recentWorkouts.map((workout, index) => (
+                <TouchableOpacity key={index} style={styles.workoutCard}>
+                  <View style={styles.workoutIcon}>
+                    <Icon name="fitness-center" size={20} color={Colors.primary} />
+                  </View>
+                  <View style={styles.workoutInfo}>
+                    <Text style={styles.workoutTitle}>{workout.name}</Text>
+                    <Text style={styles.workoutDate}>
+                      {new Date(workout.date).toLocaleDateString('ko-KR', { 
+                        month: 'long', 
+                        day: 'numeric' 
+                      })} • {workout.duration}분
+                    </Text>
+                    <View style={styles.workoutExercises}>
+                      {workout.exercises.slice(0, 2).map((exercise: any, idx: number) => (
+                        <Text key={idx} style={styles.exerciseText}>
+                          {exercise.name} {exercise.sets.length}세트
+                        </Text>
+                      ))}
+                      {workout.exercises.length > 2 && (
+                        <Text style={styles.exerciseText}>
+                          외 {workout.exercises.length - 2}개 운동
+                        </Text>
+                      )}
+                    </View>
+                  </View>
+                  <TouchableOpacity style={styles.repeatButton}>
+                    <Icon name="refresh" size={20} color={Colors.primary} />
+                  </TouchableOpacity>
+                </TouchableOpacity>
+              ))
+            ) : (
+              <View style={styles.emptyWorkouts}>
+                <Icon name="fitness-center" size={48} color={Colors.textSecondary} />
+                <Text style={styles.emptyWorkoutsText}>아직 운동 기록이 없습니다</Text>
+                <Text style={styles.emptyWorkoutsSubtext}>첫 운동을 시작해보세요!</Text>
               </View>
-              <View style={styles.workoutInfo}>
-                <Text style={styles.workoutTitle}>상체 운동</Text>
-                <Text style={styles.workoutDate}>12월 23일 • 45분</Text>
-                <View style={styles.workoutExercises}>
-                  <Text style={styles.exerciseText}>벤치프레스 3세트</Text>
-                  <Text style={styles.exerciseText}>숄더프레스 3세트</Text>
-                </View>
-              </View>
-              <TouchableOpacity style={styles.repeatButton}>
-                <Icon name="refresh" size={20} color={Colors.primary} />
-              </TouchableOpacity>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.workoutCard}>
-              <View style={styles.workoutIcon}>
-                <Icon name="directions-run" size={20} color={Colors.primary} />
-              </View>
-              <View style={styles.workoutInfo}>
-                <Text style={styles.workoutTitle}>하체 운동</Text>
-                <Text style={styles.workoutDate}>12월 21일 • 50분</Text>
-                <View style={styles.workoutExercises}>
-                  <Text style={styles.exerciseText}>스쿼트 4세트</Text>
-                  <Text style={styles.exerciseText}>데드리프트 3세트</Text>
-                </View>
-              </View>
-              <TouchableOpacity style={styles.repeatButton}>
-                <Icon name="refresh" size={20} color={Colors.primary} />
-              </TouchableOpacity>
-            </TouchableOpacity>
+            )}
           </View>
         </View>
 
-        {/* Recommended Programs */}
+        {/* Calculators */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>추천 프로그램</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            <TouchableOpacity style={styles.programCard}>
-              <View style={styles.programImage}>
-                <Icon name="accessibility" size={40} color={Colors.primary} />
+          <Text style={styles.sectionTitle}>운동 계산기</Text>
+          <View style={styles.calculatorGrid}>
+            <TouchableOpacity 
+              style={styles.calculatorCard}
+              onPress={() => navigation.navigate('메뉴' as any, { screen: 'OneRMCalculator' })}
+            >
+              <View style={styles.calculatorIcon}>
+                <Icon name="fitness-center" size={32} color={Colors.primary} />
               </View>
-              <Text style={styles.programTitle}>초보자 전신 운동</Text>
-              <Text style={styles.programDuration}>8주 프로그램</Text>
-              <Text style={styles.programFrequency}>주 3회 • 30-45분</Text>
+              <Text style={styles.calculatorTitle}>1RM 계산기</Text>
+              <Text style={styles.calculatorDescription}>최대 중량 계산</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.programCard}>
-              <View style={styles.programImage}>
-                <Icon name="fitness-center" size={40} color={Colors.primary} />
+            <TouchableOpacity 
+              style={styles.calculatorCard}
+              onPress={() => navigation.navigate('메뉴' as any, { screen: 'CalorieCalculator' })}
+            >
+              <View style={styles.calculatorIcon}>
+                <Icon name="local-fire-department" size={32} color={Colors.warning} />
               </View>
-              <Text style={styles.programTitle}>근력 향상 프로그램</Text>
-              <Text style={styles.programDuration}>12주 프로그램</Text>
-              <Text style={styles.programFrequency}>주 4회 • 45-60분</Text>
+              <Text style={styles.calculatorTitle}>칼로리 계산기</Text>
+              <Text style={styles.calculatorDescription}>일일 칼로리 계산</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.programCard}>
-              <View style={styles.programImage}>
-                <Icon name="directions-run" size={40} color={Colors.primary} />
+            <TouchableOpacity 
+              style={styles.calculatorCard}
+              onPress={() => navigation.navigate('메뉴' as any, { screen: 'MacroCalculator' })}
+            >
+              <View style={styles.calculatorIcon}>
+                <Icon name="pie-chart" size={32} color={Colors.success} />
               </View>
-              <Text style={styles.programTitle}>체지방 감량</Text>
-              <Text style={styles.programDuration}>6주 프로그램</Text>
-              <Text style={styles.programFrequency}>주 5회 • 30-40분</Text>
+              <Text style={styles.calculatorTitle}>매크로 계산기</Text>
+              <Text style={styles.calculatorDescription}>영양소 비율 계산</Text>
             </TouchableOpacity>
-          </ScrollView>
+          </View>
         </View>
 
         {/* Challenges */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>진행 중인 챌린지</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('소셜' as any)}>
+            <TouchableOpacity>
               <Text style={styles.seeAllText}>더 보기</Text>
             </TouchableOpacity>
           </View>
@@ -397,39 +393,6 @@ const styles = StyleSheet.create({
     height: 8,
     borderRadius: 4,
     backgroundColor: Colors.error,
-  },
-  tierCard: {
-    backgroundColor: Colors.surface,
-    marginHorizontal: 20,
-    marginTop: 10,
-    padding: 20,
-    borderRadius: 16,
-    borderWidth: 2,
-  },
-  tierInfo: {
-    marginBottom: 15,
-  },
-  tierLabel: {
-    fontSize: 14,
-    color: Colors.textSecondary,
-  },
-  tierName: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginTop: 4,
-  },
-  tierPoints: {
-    fontSize: 16,
-    color: Colors.text,
-    marginTop: 4,
-  },
-  tierProgress: {
-    marginTop: 10,
-  },
-  tierProgressText: {
-    fontSize: 12,
-    color: Colors.textSecondary,
-    marginBottom: 8,
   },
   progressBar: {
     height: 8,
@@ -745,9 +708,63 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     lineHeight: 18,
   },
+  emptyWorkouts: {
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  emptyWorkoutsText: {
+    fontSize: 16,
+    color: Colors.textSecondary,
+    marginTop: 16,
+    fontWeight: '600',
+  },
+  emptyWorkoutsSubtext: {
+    fontSize: 14,
+    color: Colors.textLight,
+    marginTop: 4,
+  },
   repeatButton: {
     padding: 8,
     borderRadius: 20,
     backgroundColor: Colors.primaryLight,
+  },
+  calculatorGrid: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    gap: 12,
+  },
+  calculatorCard: {
+    flex: 1,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
+    padding: 16,
+    alignItems: 'center',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+  },
+  calculatorIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: Colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  calculatorTitle: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: Colors.text,
+    textAlign: 'center',
+    marginBottom: 4,
+  },
+  calculatorDescription: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    textAlign: 'center',
   },
 });

@@ -10,217 +10,193 @@ import {
   TextInput,
   Alert,
   Platform,
+  Image,
+  ActivityIndicator,
+  Modal,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
-import { useNavigation, useRoute, RouteProp, useFocusEffect } from '@react-navigation/native';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../../navigation/types';
-import MuscleVisualization from '../../components/exercise/MuscleVisualization';
 import { useWorkout, WorkoutSet, SetType } from '../../contexts/WorkoutContext';
-import ExerciseSwapModal from '../../components/workout/ExerciseSwapModal';
 import { mockRoutines } from '../../data/mockRoutines';
-import { saveWorkoutToHistory } from '../../utils/workoutHistory';
-import storageService from '../../services/storage.service';
+import { gifService } from '../../services/gif.service';
+import { exerciseService } from '../../services/exercise.service';
+import { ExerciseData } from '../../data/exerciseDatabase';
 
-type ExerciseTrackScreenProps = {
-  navigation: StackNavigationProp<HomeStackParamList, 'ExerciseTrack'>;
-  route: RouteProp<HomeStackParamList, 'ExerciseTrack'>;
-};
+const { width } = Dimensions.get('window');
 
-const { width, height } = Dimensions.get('window');
-
-interface PreviousSession {
-  date: string;
-  sets: { weight: string; reps: string }[];
-  maxWeight: string;
-  totalVolume: string;
-}
+// Fixed GIF Display Component - prevents loading state reset on re-renders
+const ExerciseGifDisplay = React.memo(({ exerciseId }: { exerciseId: string }) => {
+  const [currentGifIndex, setCurrentGifIndex] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
+  const [isReady, setIsReady] = useState(false);
+  
+  // Track which URL was successfully loaded to prevent unnecessary resets
+  const loadedUrlRef = useRef<string | null>(null);
+  const isInitialLoad = useRef(true);
+  
+  // Get GIF URLs with fallback
+  const gifUrls = gifService.getGifUrlWithFallback(exerciseId);
+  const currentGifUrl = gifUrls[currentGifIndex];
+  
+  // Only reset state when exerciseId actually changes
+  useEffect(() => {
+    console.log(`[GIF] Exercise changed to: ${exerciseId}`);
+    setCurrentGifIndex(0);
+    setIsLoading(true);
+    setHasError(false);
+    setIsReady(false);
+    loadedUrlRef.current = null;
+    isInitialLoad.current = true;
+  }, [exerciseId]);
+  
+  const handleLoadStart = () => {
+    // Only show loading if this is a genuinely new image load
+    if (loadedUrlRef.current !== currentGifUrl) {
+      console.log(`[GIF] Load start: ${currentGifUrl}`);
+      setIsLoading(true);
+      setIsReady(false);
+    }
+  };
+  
+  const handleLoadEnd = () => {
+    console.log(`[GIF] Load end: ${currentGifUrl}`);
+    loadedUrlRef.current = currentGifUrl;
+    setIsLoading(false);
+    setIsReady(true);
+    setHasError(false);
+    isInitialLoad.current = false;
+  };
+  
+  const handleError = () => {
+    console.log(`[GIF] Load error: ${currentGifUrl}`);
+    setIsLoading(false);
+    setIsReady(false);
+    
+    // Try next fallback URL if available
+    if (currentGifIndex < gifUrls.length - 1) {
+      console.log(`[GIF] Trying fallback ${currentGifIndex + 1}/${gifUrls.length}`);
+      setCurrentGifIndex(prev => prev + 1);
+      setIsLoading(true);
+      loadedUrlRef.current = null;
+    } else {
+      // All URLs failed
+      console.log(`[GIF] All URLs failed for exercise: ${exerciseId}`);
+      setHasError(true);
+    }
+  };
+  
+  // Show placeholder if no GIF URLs or all failed
+  if (gifUrls.length === 0 || hasError) {
+    return (
+      <View style={styles.gifContainer}>
+        <View style={styles.placeholderContainer}>
+          <Icon name="fitness-center" size={48} color={Colors.textSecondary} />
+          <Text style={styles.placeholderText}>운동 동작</Text>
+        </View>
+      </View>
+    );
+  }
+  
+  // Determine if we should show loading overlay
+  const shouldShowLoading = isLoading && !isReady && loadedUrlRef.current !== currentGifUrl;
+  
+  return (
+    <View style={styles.gifContainer}>
+      <Image
+        source={{ uri: currentGifUrl }}
+        style={styles.exerciseGif}
+        resizeMode="contain"
+        onLoadStart={handleLoadStart}
+        onLoadEnd={handleLoadEnd}
+        onError={handleError}
+      />
+      
+      {/* Loading overlay - only show when genuinely loading a new image */}
+      {shouldShowLoading && (
+        <View style={styles.loadingOverlay}>
+          <ActivityIndicator size="large" color={Colors.primary} />
+          <Text style={styles.loadingText}>운동 영상 로딩 중...</Text>
+        </View>
+      )}
+      
+      {/* Debug info */}
+      {__DEV__ && (
+        <View style={styles.debugInfo}>
+          <Text style={styles.debugText}>
+            GIF {currentGifIndex + 1}/{gifUrls.length} | Ready: {isReady ? 'Yes' : 'No'}
+          </Text>
+        </View>
+      )}
+    </View>
+  );
+});
 
 export default function ExerciseTrackScreen() {
   const navigation = useNavigation<StackNavigationProp<HomeStackParamList>>();
   const route = useRoute<RouteProp<HomeStackParamList, 'ExerciseTrack'>>();
   const { exerciseId, exerciseName, routineId } = route.params;
-  const scrollViewRef = useRef<ScrollView>(null);
   const workout = useWorkout();
   
-  // State for exercise data
-  const [exerciseData, setExerciseData] = useState<any>(null);
-  const [isLoadingExercise, setIsLoadingExercise] = useState(true);
-  
-  // Load exercise data
-  useEffect(() => {
-    const loadExerciseData = async () => {
-      try {
-        setIsLoadingExercise(true);
-        
-        // First check if it's from a mock routine
-        const mockRoutine = mockRoutines[routineId];
-        if (mockRoutine) {
-          const exercise = mockRoutine.exercises.find(ex => ex.id === exerciseId);
-          if (exercise) {
-            setExerciseData({
-              id: exercise.id,
-              name: exercise.name,
-              description: `${exercise.targetMuscles.join(', ')} 근육을 강화하는 운동입니다.`,
-              targetMuscles: exercise.targetMuscles,
-              secondaryMuscles: [],
-              instructions: [
-                '운동 준비 자세를 취합니다',
-                '정확한 자세로 천천히 수행합니다',
-                '호흡을 그가하를 통해 조절합니다',
-                '마지막 반복까지 완전히 수행합니다',
-              ],
-              tips: [
-                '워밍업 세트로 시작하세요',
-                '무게는 점진적으로 늘려가세요',
-                '폼이 무너지면 무게를 줄이세요',
-              ],
-              defaultSets: exercise.sets,
-              defaultReps: exercise.reps,
-              defaultWeight: exercise.weight,
-              defaultRestTime: exercise.restTime,
-              difficulty: exercise.difficulty,
-            });
-            setIsLoadingExercise(false);
-            return;
-          }
-        }
-        
-        // Check user routines
-        const userRoutines = await storageService.getUserRoutines();
-        const userRoutine = userRoutines[routineId];
-        if (userRoutine) {
-          if (userRoutine) {
-            const exercise = userRoutine.exercises.find((ex: any) => ex.id === exerciseId);
-            if (exercise) {
-              setExerciseData({
-                id: exercise.id,
-                name: exercise.name,
-                description: `${exercise.targetMuscles.join(', ')} 근육을 강화하는 운동입니다.`,
-                targetMuscles: exercise.targetMuscles,
-                secondaryMuscles: [],
-                instructions: [
-                  '운동 준비 자세를 취합니다',
-                  '정확한 자세로 천천히 수행합니다',
-                  '호흡을 그가하를 통해 조절합니다',
-                  '마지막 반복까지 완전히 수행합니다',
-                ],
-                tips: [
-                  '워밍업 세트로 시작하세요',
-                  '무게는 점진적으로 늘려가세요',
-                  '폼이 무너지면 무게를 줄이세요',
-                ],
-                defaultSets: exercise.sets || 3,
-                defaultReps: exercise.reps || '8-12',
-                defaultWeight: exercise.weight || '',
-                defaultRestTime: exercise.restTime || '90초',
-                difficulty: exercise.difficulty || 'intermediate',
-              });
-              setIsLoadingExercise(false);
-              return;
-            }
-          }
-        }
-        
-        // Fallback to basic data
-        setExerciseData({
-          id: exerciseId,
-          name: exerciseName,
-          description: '운동 정보를 불러올 수 없습니다.',
-          targetMuscles: [],
-          secondaryMuscles: [],
-          instructions: [],
-          tips: [],
-          defaultSets: 3,
-          defaultReps: '8-12',
-          defaultWeight: '',
-          defaultRestTime: '90초',
-          difficulty: 'intermediate',
-        });
-      } catch (error) {
-        console.error('Error loading exercise data:', error);
-      } finally {
-        setIsLoadingExercise(false);
-      }
-    };
-    
-    loadExerciseData();
-  }, [exerciseId, exerciseName, routineId]);
-
-  // Mock previous session data - in real app, fetch from workout history
-  const [previousSession, setPreviousSession] = useState<PreviousSession | null>(null);
-
-  const [currentExercise] = useState(1);
-  const totalExercises = 5; // Mock total from routine
-  const [showExtendedInfo, setShowExtendedInfo] = useState(false);
-  
-  // Default sets structure based on exercise data
+  // Simple default sets
   const getDefaultSets = (): WorkoutSet[] => {
-    if (!exerciseData) {
-      return [
-        { id: '1', weight: '', reps: '12', completed: false, type: 'Normal' },
-        { id: '2', weight: '', reps: '10', completed: false, type: 'Normal' },
-        { id: '3', weight: '', reps: '8', completed: false, type: 'Normal' },
-      ];
-    }
-    
-    const defaultSetsCount = exerciseData.defaultSets || 3;
-    const defaultReps = exerciseData.defaultReps || '8-12';
-    const defaultWeight = exerciseData.defaultWeight || '';
-    
-    // Extract first number from reps range (e.g., '8-12' -> '12')
-    const repsNumber = defaultReps.split('-')[1] || defaultReps.split('-')[0] || '10';
-    
-    return Array.from({ length: defaultSetsCount }, (_, index) => ({
-      id: (index + 1).toString(),
-      weight: defaultWeight.replace('kg', ''),
-      reps: repsNumber,
-      completed: false,
-      type: index === 0 ? 'Warmup' as SetType : 'Normal' as SetType,
-    }));
+    return [
+      { id: '1', weight: '', reps: '12', completed: false, type: 'Warmup' },
+      { id: '2', weight: '', reps: '10', completed: false, type: 'Normal' },
+      { id: '3', weight: '', reps: '8', completed: false, type: 'Normal' },
+    ];
   };
   
   const [sets, setSets] = useState<WorkoutSet[]>(getDefaultSets());
-  
-  const [isExerciseComplete, setIsExerciseComplete] = useState(false);
-  
-  // Get exercise order from workout context
-  const exerciseOrder = workout.state.exerciseOrder;
-  const currentExerciseIndex = exerciseOrder.indexOf(exerciseId);
-  const hasNextExercise = currentExerciseIndex >= 0 && currentExerciseIndex < exerciseOrder.length - 1;
-  const hasPreviousExercise = currentExerciseIndex > 0;
-
   const [restTimer, setRestTimer] = useState<number | null>(null);
   const [isResting, setIsResting] = useState(false);
-  const [showSwapModal, setShowSwapModal] = useState(false);
   const [showRestComplete, setShowRestComplete] = useState(false);
-  const [selectedSetType, setSelectedSetType] = useState<{ setId: string; show: boolean }>({ setId: '', show: false });
+  const [expandedSets, setExpandedSets] = useState<Set<string>>(new Set());
+  const [showExplanations, setShowExplanations] = useState(false);
+  const [exerciseData, setExerciseData] = useState<ExerciseData | null>(null);
 
-  // Initialize exercise in workout context after exercise data loads
+  // Initialize exercise in workout context
   useEffect(() => {
-    if (!exerciseData || isLoadingExercise) return;
-    
     workout.setCurrentExercise(exerciseId);
     
-    // Load saved sets if they exist, otherwise initialize with defaults
     const savedExerciseData = workout.getExerciseData(exerciseId);
     if (savedExerciseData) {
       setSets(savedExerciseData.sets);
-      setIsExerciseComplete(savedExerciseData.isCompleted);
     } else {
       const defaultSets = getDefaultSets();
       workout.initializeExercise(exerciseId, exerciseName, defaultSets);
       setSets(defaultSets);
     }
-  }, [exerciseId, exerciseName, exerciseData, isLoadingExercise]);
+  }, [exerciseId, exerciseName]);
+
+  // Fetch detailed exercise data for explanations
+  useEffect(() => {
+    const fetchExerciseData = async () => {
+      try {
+        const data = exerciseService.getExerciseById(exerciseId);
+        if (data) {
+          setExerciseData(data);
+          console.log('📚 Exercise data loaded:', data.name.korean);
+        } else {
+          console.warn('⚠️ No detailed exercise data found for ID:', exerciseId);
+        }
+      } catch (error) {
+        console.error('💥 Error fetching exercise data:', error);
+      }
+    };
+
+    fetchExerciseData();
+  }, [exerciseId]);
 
   // Save sets whenever they change
   useEffect(() => {
     workout.updateExerciseSets(exerciseId, sets);
   }, [sets, exerciseId]);
 
-  const updateSet = (setId: string, field: 'weight' | 'reps', value: string) => {
+  const updateSet = (setId: string, field: 'weight' | 'reps' | 'rpe' | 'notes', value: string | number) => {
     setSets(prevSets => 
       prevSets.map(set => 
         set.id === setId ? { ...set, [field]: value } : set
@@ -228,36 +204,54 @@ export default function ExerciseTrackScreen() {
     );
   };
 
-  const toggleSetComplete = (setId: string) => {
-    setSets(prevSets => 
-      prevSets.map(set => 
-        set.id === setId ? { ...set, completed: !set.completed } : set
-      )
-    );
-    
-    if (!isResting) {
-      startRestTimer();
-    }
+  const toggleSetExpansion = (setId: string) => {
+    setExpandedSets(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(setId)) {
+        newSet.delete(setId);
+      } else {
+        newSet.add(setId);
+      }
+      return newSet;
+    });
   };
 
-  const startRestTimer = () => {
-    setIsResting(true);
-    setRestTimer(120); // 2 minutes in seconds
+  const toggleSetComplete = (setId: string) => {
+    setSets(prevSets => 
+      prevSets.map(set => {
+        if (set.id === setId) {
+          const isCompleting = !set.completed;
+          if (isCompleting) {
+            // Start rest timer when completing a set
+            setRestTimer(120); // 2 minutes
+            setIsResting(true);
+            setShowRestComplete(false);
+          }
+          return { ...set, completed: isCompleting };
+        }
+        return set;
+      })
+    );
+  };
+
+  // Rest timer effect
+  useEffect(() => {
+    if (restTimer === null || !isResting) return;
     
-    const timer = setInterval(() => {
+    const interval = setInterval(() => {
       setRestTimer(prev => {
-        if (prev && prev <= 1) {
-          clearInterval(timer);
+        if (prev === null || prev <= 1) {
           setIsResting(false);
-          // Show rest complete message
           setShowRestComplete(true);
           setTimeout(() => setShowRestComplete(false), 3000);
           return null;
         }
-        return prev ? prev - 1 : null;
+        return prev - 1;
       });
     }, 1000);
-  };
+    
+    return () => clearInterval(interval);
+  }, [restTimer, isResting]);
 
   const addSet = () => {
     const newSetId = (sets.length + 1).toString();
@@ -277,164 +271,23 @@ export default function ExerciseTrackScreen() {
     }
   };
 
-  const fillAllSets = () => {
-    const lastCompletedSet = sets.find(set => set.completed && set.weight && set.reps);
-    if (!lastCompletedSet) {
-      // Show error message visually
-      if (Platform.OS === 'web') {
-        console.log('먼저 한 세트를 완료해주세요.');
-      } else {
-        Alert.alert('알림', '먼저 한 세트를 완료해주세요.');
-      }
-      return;
-    }
-
-    const handleFillSets = () => {
-      workout.fillAllSets(exerciseId, lastCompletedSet.weight, lastCompletedSet.reps);
-      // Update local state immediately
-      const filledSets = sets.map(set => ({
-        ...set,
-        weight: lastCompletedSet.weight,
-        reps: lastCompletedSet.reps,
-        completed: true,
-      }));
-      setSets(filledSets);
-    };
-
-    if (Platform.OS === 'web') {
-      // For web, directly fill sets
-      handleFillSets();
-    } else {
-      Alert.alert(
-        '모든 세트 채우기',
-        `모든 세트를 ${lastCompletedSet.weight}kg × ${lastCompletedSet.reps}회로 채우시겠습니까?`,
-        [
-          { text: '취소', style: 'cancel' },
-          { text: '확인', onPress: handleFillSets },
-        ]
-      );
-    }
-  };
-
-  const finishEntireWorkout = () => {
-    const handleFinishAll = () => {
-      // Mark all exercises as completed
-      exerciseOrder.forEach(exerciseId => {
-        workout.completeExercise(exerciseId);
-      });
-      workout.endWorkout();
-      navigation.navigate('RoutineDetail', { routineId, routineName: workout.state.routineName || exerciseName });
-    };
-
-    if (Platform.OS === 'web') {
-      // For web, directly finish
-      handleFinishAll();
-    } else {
-      Alert.alert(
-        '전체 운동 완료',
-        '모든 운동을 완료하고 운동을 끝내시겠습니까?',
-        [
-          { text: '취소', style: 'cancel' },
-          { text: '완료', onPress: handleFinishAll },
-        ]
-      );
-    }
-  };
-
-  const updateSetType = (setId: string, type: SetType) => {
+  const adjustWeight = (setId: string, increment: number) => {
     setSets(prevSets => 
-      prevSets.map(set => 
-        set.id === setId ? { ...set, type } : set
-      )
+      prevSets.map(set => {
+        if (set.id === setId) {
+          const currentWeight = parseFloat(set.weight) || 0;
+          const newWeight = Math.max(0, currentWeight + increment);
+          return { ...set, weight: newWeight.toString() };
+        }
+        return set;
+      })
     );
   };
 
-  const finishExercise = () => {
-    const handleFinish = () => {
-      // Mark exercise as completed in context
-      workout.completeExercise(exerciseId);
-      setIsExerciseComplete(true);
-      
-      if (hasNextExercise) {
-        goToNextExercise();
-      } else {
-        finishWorkout();
-      }
-    };
-
-    if (Platform.OS === 'web') {
-      // For web, directly finish
-      handleFinish();
-    } else {
-      Alert.alert(
-        '운동 완료',
-        '이 운동을 완료하시겠습니까?',
-        [
-          { text: '취소', style: 'cancel' },
-          { text: '완료', onPress: handleFinish },
-        ]
-      );
-    }
-  };
-
-  const goToNextExercise = () => {
-    if (hasNextExercise) {
-      const nextExerciseId = exerciseOrder[currentExerciseIndex + 1];
-      const nextExerciseData = workout.getExerciseData(nextExerciseId);
-      if (nextExerciseData) {
-        navigation.push('ExerciseTrack', {
-          exerciseId: nextExerciseId,
-          exerciseName: nextExerciseData.exerciseName,
-          routineId,
-        });
-      }
-    }
-  };
-
-  const goToPreviousExercise = () => {
-    if (hasPreviousExercise) {
-      const previousExerciseId = exerciseOrder[currentExerciseIndex - 1];
-      const previousExerciseData = workout.getExerciseData(previousExerciseId);
-      if (previousExerciseData) {
-        navigation.push('ExerciseTrack', {
-          exerciseId: previousExerciseId,
-          exerciseName: previousExerciseData.exerciseName,
-          routineId,
-        });
-      }
-    }
-  };
-
-  const finishWorkout = async () => {
-    const handleFinishWorkout = async () => {
-      // Save workout to history and get the workout ID
-      const workoutData = await saveWorkoutToHistory(workout.state);
-      
-      // End workout in context
-      workout.endWorkout();
-      
-      // Navigate to workout complete screen with the saved workout ID
-      if (workoutData) {
-        navigation.navigate('WorkoutComplete', { workoutId: workoutData.id });
-      } else {
-        // Fallback to routine detail if save failed
-        navigation.navigate('RoutineDetail', { routineId, routineName: exerciseName });
-      }
-    };
-
-    if (Platform.OS === 'web') {
-      // For web, directly finish
-      handleFinishWorkout();
-    } else {
-      Alert.alert(
-        '운동 완료',
-        '모든 운동이 완료되었습니다! 운동을 마치시겠습니까?',
-        [
-          { text: '계속하기', style: 'cancel' },
-          { text: '완료', onPress: handleFinishWorkout },
-        ]
-      );
-    }
+  const formatTime = (seconds: number): string => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
   const getSetTypeColor = (type: SetType) => {
@@ -455,52 +308,40 @@ export default function ExerciseTrackScreen() {
     }
   };
 
-  const handleNext = () => {
-    if (hasNextExercise) {
-      goToNextExercise();
-    } else {
-      finishWorkout();
-    }
-  };
-
-  const handlePrevious = () => {
-    // Navigate to previous exercise or go back
-    navigation.goBack();
-  };
-
-  const formatTime = (seconds: number): string => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-  };
-
-  const renderProgressDots = () => {
-    return (
-      <View style={styles.progressContainer}>
-        {Array.from({ length: totalExercises }, (_, index) => (
-          <View
-            key={index}
-            style={[
-              styles.progressDot,
-              index + 1 === currentExercise && styles.progressDotActive,
-              index + 1 < currentExercise && styles.progressDotCompleted,
-            ]}
-          />
-        ))}
-      </View>
+  const updateSetType = (setId: string, newType: SetType) => {
+    setSets(prevSets => 
+      prevSets.map(set => 
+        set.id === setId ? { ...set, type: newType } : set
+      )
     );
   };
 
-  // Show loading state while exercise data is loading
-  if (isLoadingExercise || !exerciseData) {
-    return (
-      <SafeAreaView style={styles.container}>
-        <View style={styles.loadingContainer}>
-          <Text style={styles.loadingText}>운동 정보를 불러오는 중...</Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
+  // Calculate enhanced workout statistics
+  const completedSets = sets.filter(set => set.completed);
+  const totalVolume = completedSets.reduce((total, set) => {
+    const weight = parseFloat(set.weight) || 0;
+    const reps = parseInt(set.reps) || 0;
+    return total + (weight * reps);
+  }, 0);
+
+  // Calculate 1RM using Brzycki formula: Weight × (36 / (37 - Reps))
+  const estimatedOneRM = completedSets.length > 0 ? Math.max(...completedSets.map(set => {
+    const weight = parseFloat(set.weight) || 0;
+    const reps = parseInt(set.reps) || 0;
+    if (reps === 1) return weight;
+    if (reps >= 37) return weight; // Avoid division by zero/negative
+    return weight * (36 / (37 - reps));
+  })) : 0;
+
+  // Calculate max weight lifted
+  const maxWeight = completedSets.length > 0 ? Math.max(...completedSets.map(set => 
+    parseFloat(set.weight) || 0
+  )) : 0;
+
+  // Calculate average RPE
+  const setsWithRPE = completedSets.filter(set => set.rpe);
+  const averageRPE = setsWithRPE.length > 0 ? 
+    setsWithRPE.reduce((total, set) => total + (set.rpe || 0), 0) / setsWithRPE.length : 0;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -521,20 +362,15 @@ export default function ExerciseTrackScreen() {
         </TouchableOpacity>
         <View style={styles.headerCenter}>
           <Text style={styles.headerTitle}>{exerciseName}</Text>
-          <Text style={styles.headerSubtitle}>{currentExercise}/{totalExercises}</Text>
+          <Text style={styles.headerSubtitle}>1/5</Text>
         </View>
         <View style={styles.headerRight}>
           <TouchableOpacity 
-            style={styles.swapButton}
-            onPress={() => setShowSwapModal(true)}
+            style={styles.explanationButton}
+            onPress={() => setShowExplanations(true)}
+            disabled={!exerciseData}
           >
-            <Icon name="swap-horiz" size={24} color={Colors.text} />
-          </TouchableOpacity>
-          <TouchableOpacity 
-            style={styles.listButton}
-            onPress={() => navigation.navigate('WorkoutSession', { routineId })}
-          >
-            <Icon name="list" size={24} color={Colors.text} />
+            <Icon name="info-outline" size={24} color={exerciseData ? Colors.primary : Colors.textSecondary} />
           </TouchableOpacity>
           <TouchableOpacity style={styles.helpButton}>
             <Icon name="help-outline" size={24} color={Colors.text} />
@@ -542,18 +378,35 @@ export default function ExerciseTrackScreen() {
         </View>
       </View>
 
-      {/* Progress Dots */}
-      {renderProgressDots()}
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Enhanced Workout Statistics */}
+        <View style={styles.statsSection}>
+          <View style={styles.statsRow}>
+            <View style={styles.statItem}>
+              <Text style={styles.statLabel}>총 볼륨</Text>
+              <Text style={styles.statValue}>{totalVolume.toFixed(0)}kg</Text>
+            </View>
+            <View style={styles.statItem}>
+              <Text style={styles.statLabel}>예상 1RM</Text>
+              <Text style={styles.statValue}>{estimatedOneRM.toFixed(0)}kg</Text>
+            </View>
+            <View style={styles.statItem}>
+              <Text style={styles.statLabel}>최대 중량</Text>
+              <Text style={styles.statValue}>{maxWeight.toFixed(0)}kg</Text>
+            </View>
+          </View>
+          <View style={styles.statsRow}>
+            <View style={styles.statItem}>
+              <Text style={styles.statLabel}>완료 세트</Text>
+              <Text style={styles.statValue}>{completedSets.length}/{sets.length}</Text>
+            </View>
+            <View style={styles.statItem}>
+              <Text style={styles.statLabel}>평균 RPE</Text>
+              <Text style={styles.statValue}>{averageRPE > 0 ? averageRPE.toFixed(1) : '-'}</Text>
+            </View>
+          </View>
+        </View>
 
-      <ScrollView 
-        ref={scrollViewRef}
-        showsVerticalScrollIndicator={false}
-        onScroll={(event) => {
-          const scrollY = event.nativeEvent.contentOffset.y;
-          setShowExtendedInfo(scrollY > 200);
-        }}
-        scrollEventThrottle={16}
-      >
         {/* Sets Table */}
         <View style={styles.setsSection}>
           <View style={styles.sectionHeader}>
@@ -574,76 +427,87 @@ export default function ExerciseTrackScreen() {
             <Text style={styles.tableHeaderText}>중량(kg)</Text>
             <Text style={styles.tableHeaderText}>횟수</Text>
             <Text style={styles.tableHeaderText}>완료</Text>
+            <Text style={styles.tableHeaderText}>상세</Text>
           </View>
 
           {/* Sets */}
-          {sets.map((set, index) => {
-            const previousSet = previousSession?.sets?.[index];
-            return (
-              <View key={set.id} style={styles.setRow}>
+          {sets.map((set, index) => (
+            <React.Fragment key={set.id}>
+              <View style={styles.setRow}>
                 <Text style={styles.setNumber}>{index + 1}</Text>
                 
-                {/* Set Type Selector */}
+                {/* Interactive Set Type Selector */}
                 <TouchableOpacity 
                   style={[styles.setTypeButton, { backgroundColor: getSetTypeColor(set.type) }]}
                   onPress={() => {
-                    if (Platform.OS === 'web') {
-                      // For web, cycle through types
-                      const types: SetType[] = ['Normal', 'Warmup', 'Drop', 'Failure'];
-                      const currentIndex = types.indexOf(set.type);
-                      const nextIndex = (currentIndex + 1) % types.length;
-                      updateSetType(set.id, types[nextIndex]);
-                    } else {
-                      Alert.alert(
-                        '세트 타입 선택',
-                        '세트 타입을 선택하세요',
-                        [
-                          { text: '일반', onPress: () => updateSetType(set.id, 'Normal') },
-                          { text: '웜업', onPress: () => updateSetType(set.id, 'Warmup') },
-                          { text: '드롭', onPress: () => updateSetType(set.id, 'Drop') },
-                          { text: '한계', onPress: () => updateSetType(set.id, 'Failure') },
-                          { text: '취소', style: 'cancel' },
-                        ]
-                      );
-                    }
+                    // Cycle through set types
+                    const types: SetType[] = ['Normal', 'Warmup', 'Drop', 'Failure'];
+                    const currentIndex = types.indexOf(set.type);
+                    const nextIndex = (currentIndex + 1) % types.length;
+                    updateSetType(set.id, types[nextIndex]);
                   }}
                 >
-                  <Text style={styles.setTypeText}>{getSetTypeLabel(set.type)}</Text>
+                  <Text style={styles.setTypeButtonText}>{getSetTypeLabel(set.type)}</Text>
                 </TouchableOpacity>
                 
                 <View style={styles.previousData}>
-                  {previousSet ? (
-                    <Text style={styles.previousText}>
-                      {previousSet.weight}kg × {previousSet.reps}
-                    </Text>
-                  ) : (
-                    <Text style={styles.previousText}>-</Text>
-                  )}
+                  <Text style={styles.previousText}>-</Text>
                 </View>
 
-                <TextInput
-                  style={[styles.input, set.completed && styles.inputCompleted]}
-                  value={set.weight}
-                  onChangeText={(value) => updateSet(set.id, 'weight', value)}
-                  keyboardType="numeric"
-                  placeholder="0"
-                  editable={!set.completed}
-                />
+                {/* Enhanced Weight Input with Quick Adjustments */}
+                <View style={styles.weightInputContainer}>
+                  <TouchableOpacity 
+                    style={styles.quickAdjustButton}
+                    onPress={() => adjustWeight(set.id, -2.5)}
+                    disabled={set.completed}
+                  >
+                    <Icon name="remove" size={12} color={set.completed ? Colors.textSecondary : Colors.primary} />
+                  </TouchableOpacity>
+                  <TextInput
+                    style={[styles.input, styles.weightInput, set.completed && styles.inputCompleted]}
+                    value={set.weight}
+                    onChangeText={(value) => updateSet(set.id, 'weight', value)}
+                    keyboardType="numeric"
+                    placeholder="0"
+                    editable={!set.completed}
+                  />
+                  <TouchableOpacity 
+                    style={styles.quickAdjustButton}
+                    onPress={() => adjustWeight(set.id, 2.5)}
+                    disabled={set.completed}
+                  >
+                    <Icon name="add" size={12} color={set.completed ? Colors.textSecondary : Colors.primary} />
+                  </TouchableOpacity>
+                </View>
 
-                <TextInput
-                  style={[styles.input, set.completed && styles.inputCompleted]}
-                  value={set.reps}
-                  onChangeText={(value) => updateSet(set.id, 'reps', value)}
-                  keyboardType="numeric"
-                  placeholder="0"
-                  editable={!set.completed}
-                />
+                <View style={styles.repsInputContainer}>
+                  <TextInput
+                    style={[styles.input, styles.repsInput, set.completed && styles.inputCompleted]}
+                    value={set.reps}
+                    onChangeText={(value) => updateSet(set.id, 'reps', value)}
+                    keyboardType="numeric"
+                    placeholder="0"
+                    editable={!set.completed}
+                  />
+                </View>
 
                 <TouchableOpacity
                   style={[styles.checkbox, set.completed && styles.checkboxCompleted]}
                   onPress={() => toggleSetComplete(set.id)}
                 >
                   {set.completed && <Icon name="check" size={16} color="#FFFFFF" />}
+                </TouchableOpacity>
+
+                {/* Expand/Collapse Button */}
+                <TouchableOpacity
+                  style={styles.expandButton}
+                  onPress={() => toggleSetExpansion(set.id)}
+                >
+                  <Icon 
+                    name={expandedSets.has(set.id) ? "expand-less" : "expand-more"} 
+                    size={20} 
+                    color={Colors.textSecondary} 
+                  />
                 </TouchableOpacity>
 
                 <TouchableOpacity
@@ -653,148 +517,246 @@ export default function ExerciseTrackScreen() {
                   <Icon name="remove" size={16} color={Colors.error} />
                 </TouchableOpacity>
               </View>
-            );
-          })}
+
+              {/* Expandable Set Details */}
+              {expandedSets.has(set.id) && (
+                <View style={styles.expandedSetDetails}>
+                  {/* Set Type Section */}
+                  <View style={styles.setTypeSection}>
+                    <Text style={styles.detailLabel}>세트 타입</Text>
+                    <View style={styles.setTypeOptions}>
+                      {(['Normal', 'Warmup', 'Drop', 'Failure'] as SetType[]).map(type => (
+                        <TouchableOpacity
+                          key={type}
+                          style={[
+                            styles.setTypeOptionButton,
+                            { backgroundColor: set.type === type ? getSetTypeColor(type) : Colors.surface },
+                            { borderColor: getSetTypeColor(type) }
+                          ]}
+                          onPress={() => updateSetType(set.id, type)}
+                        >
+                          <Text style={[
+                            styles.setTypeOptionText,
+                            { color: set.type === type ? '#FFFFFF' : getSetTypeColor(type) }
+                          ]}>
+                            {getSetTypeLabel(type)}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </View>
+
+                  {/* RPE Section */}
+                  <View style={styles.rpeSection}>
+                    <Text style={styles.detailLabel}>RPE (자각운동강도)</Text>
+                    <View style={styles.rpeButtons}>
+                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(rpe => (
+                        <TouchableOpacity
+                          key={rpe}
+                          style={[
+                            styles.rpeButton,
+                            set.rpe === rpe && styles.rpeButtonActive
+                          ]}
+                          onPress={() => updateSet(set.id, 'rpe', rpe)}
+                        >
+                          <Text style={[
+                            styles.rpeButtonText,
+                            set.rpe === rpe && styles.rpeButtonTextActive
+                          ]}>
+                            {rpe}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </View>
+
+                  {/* Notes Section */}
+                  <View style={styles.notesSection}>
+                    <Text style={styles.detailLabel}>메모</Text>
+                    <TextInput
+                      style={styles.notesInput}
+                      value={set.notes || ''}
+                      onChangeText={(value) => updateSet(set.id, 'notes', value)}
+                      placeholder="세트에 대한 메모를 입력하세요... (예: 폼 체크, 개인 기록, 느낌 등)"
+                      multiline
+                      numberOfLines={2}
+                    />
+                  </View>
+                </View>
+              )}
+            </React.Fragment>
+          ))}
 
           <View style={styles.setActionsContainer}>
             <TouchableOpacity style={styles.addSetButton} onPress={addSet}>
               <Icon name="add" size={20} color={Colors.primary} />
               <Text style={styles.addSetText}>세트추가</Text>
             </TouchableOpacity>
-            
-            <TouchableOpacity style={styles.fillSetsButton} onPress={fillAllSets}>
-              <Icon name="content-copy" size={20} color={Colors.warning} />
-              <Text style={styles.fillSetsText}>세트채우기</Text>
-            </TouchableOpacity>
           </View>
         </View>
 
-        {/* Extended Exercise Info */}
-        {showExtendedInfo && (
-          <View style={styles.extendedInfo}>
-            {/* Muscle Anatomy */}
-            <View style={styles.anatomySection}>
-              <Text style={styles.sectionTitle}>운동 부위</Text>
-              <MuscleVisualization 
-                targetMuscles={exerciseData.targetMuscles}
-                secondaryMuscles={exerciseData.secondaryMuscles}
-                showLabels={true}
-              />
-            </View>
-
-            {/* Exercise Instructions */}
-            <View style={styles.instructionsSection}>
-              <Text style={styles.sectionTitle}>운동 방법</Text>
-              {exerciseData.instructions.map((instruction, index) => (
-                <View key={index} style={styles.instructionItem}>
-                  <View style={styles.instructionNumber}>
-                    <Text style={styles.instructionNumberText}>{index + 1}</Text>
-                  </View>
-                  <Text style={styles.instructionText}>{instruction}</Text>
-                </View>
-              ))}
-            </View>
-
-            {/* YouTube Video Placeholder */}
-            <View style={styles.videoSection}>
-              <Text style={styles.sectionTitle}>운동 영상</Text>
-              <View style={styles.videoPlaceholder}>
-                <Icon name="play-circle-outline" size={48} color={Colors.primary} />
-                <Text style={styles.videoText}>운동 영상 보기</Text>
-              </View>
-            </View>
-
-            {/* Tips */}
-            <View style={styles.tipsSection}>
-              <Text style={styles.sectionTitle}>운동 팁</Text>
-              {exerciseData.tips.map((tip, index) => (
-                <View key={index} style={styles.tipItem}>
-                  <Icon name="lightbulb-outline" size={16} color={Colors.warning} />
-                  <Text style={styles.tipText}>{tip}</Text>
-                </View>
-              ))}
-            </View>
-
-            {/* Previous Session Comparison */}
-            <View style={styles.comparisonSection}>
-              <Text style={styles.sectionTitle}>이전 세션 비교</Text>
-              <View style={styles.comparisonCard}>
-                <View style={styles.comparisonHeader}>
-                  <Text style={styles.comparisonDate}>{previousSession.date}</Text>
-                  <View style={styles.comparisonStats}>
-                    <Text style={styles.comparisonStat}>최대 중량: {previousSession.maxWeight}</Text>
-                    <Text style={styles.comparisonStat}>총 볼륨: {previousSession.totalVolume}</Text>
-                  </View>
-                </View>
-              </View>
-            </View>
-
-            <View style={{ height: 100 }} />
-          </View>
-        )}
+        {/* Exercise GIF */}
+        <View style={styles.mediaSection}>
+          <Text style={styles.sectionTitle}>운동 동작</Text>
+          <ExerciseGifDisplay exerciseId={exerciseId} />
+        </View>
       </ScrollView>
 
       {/* Bottom Navigation */}
       <View style={styles.bottomNavigation}>
         <TouchableOpacity 
-          style={[styles.navButton, !hasPreviousExercise && styles.navButtonDisabled]}
-          onPress={goToPreviousExercise}
-          disabled={!hasPreviousExercise}
+          style={styles.navButton}
+          onPress={() => navigation.goBack()}
         >
-          <Icon name="chevron-left" size={24} color={hasPreviousExercise ? Colors.text : Colors.textLight} />
-          <Text style={[styles.navButtonText, !hasPreviousExercise && styles.navButtonTextDisabled]}>이전 운동</Text>
+          <Icon name="chevron-left" size={24} color={Colors.text} />
+          <Text style={styles.navButtonText}>이전 운동</Text>
         </TouchableOpacity>
 
         <View style={styles.navCenter}>
           <Text style={styles.navCenterText}>
-            {sets.filter(s => s.completed).length}/{sets.length} 세트 완료
+            {completedSets.length}/{sets.length} 세트 완료
           </Text>
-          <View style={styles.centerButtonsContainer}>
-            <TouchableOpacity 
-              style={styles.finishButton}
-              onPress={finishExercise}
-            >
-              <Text style={styles.finishButtonText}>운동 완료</Text>
-            </TouchableOpacity>
-            <TouchableOpacity 
-              style={styles.finishAllButton}
-              onPress={finishEntireWorkout}
-            >
-              <Text style={styles.finishAllButtonText}>전체 완료</Text>
-            </TouchableOpacity>
-          </View>
         </View>
 
         <TouchableOpacity 
-          style={[styles.navButton, !hasNextExercise && styles.navButtonDisabled]}
-          onPress={goToNextExercise}
-          disabled={!hasNextExercise}
+          style={styles.navButton}
+          onPress={() => navigation.goBack()}
         >
-          <Text style={[styles.navButtonText, !hasNextExercise && styles.navButtonTextDisabled]}>
-            {hasNextExercise ? '다음 운동' : '완료'}
-          </Text>
-          <Icon name="chevron-right" size={24} color={hasNextExercise ? Colors.text : Colors.textLight} />
+          <Text style={styles.navButtonText}>다음 운동</Text>
+          <Icon name="chevron-right" size={24} color={Colors.text} />
         </TouchableOpacity>
       </View>
 
-      {/* Exercise Swap Modal */}
-      <ExerciseSwapModal
-        visible={showSwapModal}
-        currentExercise={{
-          id: exerciseId,
-          name: exerciseName,
-          targetMuscles: exerciseData.targetMuscles,
-        }}
-        onClose={() => setShowSwapModal(false)}
-        onSwap={(newExercise) => {
-          // Navigate to the new exercise
-          navigation.replace('ExerciseTrack', {
-            exerciseId: newExercise.id,
-            exerciseName: newExercise.name,
-            routineId,
-          });
-        }}
-      />
+      {/* Exercise Explanation Modal */}
+      {exerciseData && (
+        <Modal
+          visible={showExplanations}
+          animationType="slide"
+          presentationStyle="pageSheet"
+          onRequestClose={() => setShowExplanations(false)}
+        >
+          <SafeAreaView style={styles.modalContainer}>
+            {/* Modal Header */}
+            <View style={styles.modalHeader}>
+              <TouchableOpacity 
+                onPress={() => setShowExplanations(false)} 
+                style={styles.modalCloseButton}
+              >
+                <Icon name="close" size={24} color={Colors.text} />
+              </TouchableOpacity>
+              <Text style={styles.modalHeaderTitle}>운동 설명</Text>
+              <View style={styles.modalPlaceholder} />
+            </View>
+
+            <ScrollView style={styles.modalContent} showsVerticalScrollIndicator={false}>
+              {/* Exercise Title */}
+              <View style={styles.modalTitleSection}>
+                <Text style={styles.modalExerciseName}>{exerciseData.name.korean}</Text>
+                <Text style={styles.modalExerciseEnglish}>{exerciseData.name.english}</Text>
+              </View>
+
+              {/* Exercise Info */}
+              <View style={styles.modalInfoSection}>
+                <View style={styles.modalInfoGrid}>
+                  <View style={styles.modalInfoItem}>
+                    <Text style={styles.modalInfoLabel}>분류</Text>
+                    <Text style={styles.modalInfoValue}>
+                      {exerciseData.category === 'compound' ? '복합운동' : '고립운동'}
+                    </Text>
+                  </View>
+                  <View style={styles.modalInfoItem}>
+                    <Text style={styles.modalInfoLabel}>난이도</Text>
+                    <Text style={styles.modalInfoValue}>
+                      {exerciseData.difficulty === 'beginner' ? '초급자' : 
+                       exerciseData.difficulty === 'intermediate' ? '중급자' : '고급자'}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+
+              {/* Description */}
+              <View style={styles.modalSection}>
+                <Text style={styles.modalSectionTitle}>운동 설명</Text>
+                <Text style={styles.modalDescription}>{exerciseData.description.korean}</Text>
+              </View>
+
+              {/* Target Muscles */}
+              <View style={styles.modalSection}>
+                <Text style={styles.modalSectionTitle}>타겟 근육</Text>
+                <View style={styles.modalMuscleSection}>
+                  <Text style={styles.modalMuscleLabel}>주동근:</Text>
+                  <Text style={styles.modalMuscleValue}>
+                    {exerciseData.targetMuscles.primary.join(', ')}
+                  </Text>
+                </View>
+                {exerciseData.targetMuscles.secondary.length > 0 && (
+                  <View style={styles.modalMuscleSection}>
+                    <Text style={styles.modalMuscleLabel}>보조근:</Text>
+                    <Text style={styles.modalMuscleValue}>
+                      {exerciseData.targetMuscles.secondary.join(', ')}
+                    </Text>
+                  </View>
+                )}
+              </View>
+
+              {/* Equipment */}
+              <View style={styles.modalSection}>
+                <Text style={styles.modalSectionTitle}>필요 장비</Text>
+                <Text style={styles.modalEquipment}>{exerciseData.equipment.join(', ')}</Text>
+              </View>
+
+              {/* Instructions */}
+              <View style={styles.modalSection}>
+                <Text style={styles.modalSectionTitle}>운동 방법</Text>
+                {exerciseData.instructions.korean.map((instruction, index) => (
+                  <View key={index} style={styles.modalInstructionItem}>
+                    <Text style={styles.modalInstructionNumber}>{index + 1}.</Text>
+                    <Text style={styles.modalInstructionText}>{instruction}</Text>
+                  </View>
+                ))}
+              </View>
+
+              {/* Tips */}
+              {exerciseData.tips && exerciseData.tips.korean.length > 0 && (
+                <View style={styles.modalSection}>
+                  <Text style={styles.modalSectionTitle}>운동 팁</Text>
+                  {exerciseData.tips.korean.map((tip, index) => (
+                    <View key={index} style={styles.modalTipItem}>
+                      <Text style={styles.modalTipBullet}>💡</Text>
+                      <Text style={styles.modalTipText}>{tip}</Text>
+                    </View>
+                  ))}
+                </View>
+              )}
+
+              {/* Sets & Reps Recommendations */}
+              <View style={styles.modalSection}>
+                <Text style={styles.modalSectionTitle}>권장 세트 & 반복수</Text>
+                <View style={styles.modalSetsRepsGrid}>
+                  <View style={styles.modalSetsRepsItem}>
+                    <Text style={styles.modalSetsRepsLabel}>초급자</Text>
+                    <Text style={styles.modalSetsRepsValue}>
+                      {exerciseData.sets.beginner} × {exerciseData.reps.beginner}
+                    </Text>
+                  </View>
+                  <View style={styles.modalSetsRepsItem}>
+                    <Text style={styles.modalSetsRepsLabel}>중급자</Text>
+                    <Text style={styles.modalSetsRepsValue}>
+                      {exerciseData.sets.intermediate} × {exerciseData.reps.intermediate}
+                    </Text>
+                  </View>
+                  <View style={styles.modalSetsRepsItem}>
+                    <Text style={styles.modalSetsRepsLabel}>고급자</Text>
+                    <Text style={styles.modalSetsRepsValue}>
+                      {exerciseData.sets.advanced} × {exerciseData.reps.advanced}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            </ScrollView>
+          </SafeAreaView>
+        </Modal>
+      )}
     </SafeAreaView>
   );
 }
@@ -835,36 +797,37 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  swapButton: {
+  explanationButton: {
     padding: 8,
-  },
-  listButton: {
-    padding: 8,
+    marginRight: 8,
   },
   helpButton: {
     padding: 8,
     marginLeft: 8,
   },
-  progressContainer: {
+  statsSection: {
+    backgroundColor: Colors.surface,
+    margin: 16,
+    marginBottom: 0,
+    padding: 16,
+    borderRadius: 16,
+  },
+  statsRow: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'space-around',
+  },
+  statItem: {
     alignItems: 'center',
-    paddingVertical: 16,
-    gap: 8,
   },
-  progressDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: Colors.border,
+  statLabel: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    marginBottom: 4,
   },
-  progressDotActive: {
-    backgroundColor: Colors.primary,
-    width: 24,
-    borderRadius: 12,
-  },
-  progressDotCompleted: {
-    backgroundColor: Colors.success,
+  statValue: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: Colors.primary,
   },
   setsSection: {
     backgroundColor: Colors.surface,
@@ -906,7 +869,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   tableHeaderText: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: 'bold',
     color: Colors.textSecondary,
     textAlign: 'center',
@@ -925,6 +888,20 @@ const styles = StyleSheet.create({
     color: Colors.text,
     textAlign: 'center',
   },
+  setTypeButton: {
+    flex: 1,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+    borderRadius: 8,
+    marginHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  setTypeButtonText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
   previousData: {
     flex: 1,
     alignItems: 'center',
@@ -934,16 +911,14 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
   },
   input: {
-    flex: 0.8,
-    height: 40,
+    height: 36,
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 12,
+    borderRadius: 6,
+    paddingHorizontal: 4,
     textAlign: 'center',
-    fontSize: 16,
+    fontSize: 14,
     backgroundColor: Colors.background,
-    marginHorizontal: 4,
   },
   inputCompleted: {
     backgroundColor: Colors.success + '20',
@@ -967,12 +942,14 @@ const styles = StyleSheet.create({
   removeSetButton: {
     padding: 8,
   },
+  setActionsContainer: {
+    marginTop: 16,
+  },
   addSetButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 12,
-    marginTop: 8,
     borderWidth: 1,
     borderColor: Colors.primary,
     borderStyle: 'dashed',
@@ -984,113 +961,175 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
-  extendedInfo: {
-    paddingTop: 20,
-  },
-  anatomySection: {
+  mediaSection: {
     backgroundColor: Colors.surface,
     margin: 16,
     padding: 20,
     borderRadius: 16,
   },
-  instructionsSection: {
-    backgroundColor: Colors.surface,
-    margin: 16,
-    padding: 20,
-    borderRadius: 16,
-  },
-  instructionItem: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    marginBottom: 12,
-  },
-  instructionNumber: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: Colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  instructionNumberText: {
-    fontSize: 12,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-  },
-  instructionText: {
-    flex: 1,
-    fontSize: 16,
-    color: Colors.text,
-    lineHeight: 24,
-  },
-  videoSection: {
-    backgroundColor: Colors.surface,
-    margin: 16,
-    padding: 20,
-    borderRadius: 16,
-  },
-  videoPlaceholder: {
-    height: 120,
+  gifContainer: {
+    width: '100%',
+    aspectRatio: 16 / 9,
     backgroundColor: Colors.background,
     borderRadius: 12,
+    overflow: 'hidden',
+    marginTop: 12,
+    position: 'relative',
+  },
+  exerciseGif: {
+    width: '100%',
+    height: '100%',
+  },
+  placeholderContainer: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
-    marginTop: 12,
   },
-  videoText: {
-    fontSize: 16,
-    color: Colors.primary,
-    fontWeight: '600',
-  },
-  tipsSection: {
-    backgroundColor: Colors.surface,
-    margin: 16,
-    padding: 20,
-    borderRadius: 16,
-  },
-  tipItem: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    marginBottom: 8,
-    gap: 8,
-  },
-  tipText: {
-    flex: 1,
-    fontSize: 14,
-    color: Colors.text,
-    lineHeight: 20,
-  },
-  comparisonSection: {
-    backgroundColor: Colors.surface,
-    margin: 16,
-    padding: 20,
-    borderRadius: 16,
-  },
-  comparisonCard: {
-    backgroundColor: Colors.background,
-    padding: 16,
-    borderRadius: 12,
-    marginTop: 12,
-  },
-  comparisonHeader: {
-    marginBottom: 12,
-  },
-  comparisonDate: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 8,
-  },
-  comparisonStats: {
-    flexDirection: 'row',
-    gap: 16,
-  },
-  comparisonStat: {
+  placeholderText: {
     fontSize: 14,
     color: Colors.textSecondary,
+    marginTop: 8,
   },
+  loadingOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: Colors.background + 'E6', // Semi-transparent
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  loadingText: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+    marginTop: 8,
+  },
+  debugInfo: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    backgroundColor: Colors.surface + 'CC',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+  },
+  debugText: {
+    fontSize: 10,
+    color: Colors.textSecondary,
+  },
+  expandButton: {
+    flex: 0.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 4,
+  },
+  expandedSetDetails: {
+    backgroundColor: Colors.background,
+    marginHorizontal: 16,
+    marginBottom: 8,
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  setTypeSection: {
+    marginBottom: 16,
+  },
+  setTypeOptions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  setTypeOptionButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  setTypeOptionText: {
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  rpeSection: {
+    marginBottom: 16,
+  },
+  detailLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: Colors.text,
+    marginBottom: 8,
+  },
+  rpeButtons: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  rpeButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.surface,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rpeButtonActive: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
+  },
+  rpeButtonText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: Colors.textSecondary,
+  },
+  rpeButtonTextActive: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+  },
+  notesSection: {
+    marginBottom: 0,
+  },
+  notesInput: {
+    backgroundColor: Colors.surface,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    padding: 12,
+    fontSize: 14,
+    color: Colors.text,
+    minHeight: 60,
+    textAlignVertical: 'top',
+  },
+  weightInputContainer: {
+    flex: 1.5,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 4,
+    gap: 2,
+  },
+  weightInput: {
+    flex: 1,
+    minWidth: 50,
+  },
+  repsInputContainer: {
+    flex: 1,
+    marginHorizontal: 4,
+  },
+  repsInput: {
+    flex: 1,
+    minWidth: 40,
+  },
+  quickAdjustButton: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: Colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+
   bottomNavigation: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1121,20 +1160,6 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     fontWeight: '500',
   },
-  setTypeButton: {
-    flex: 0.8,
-    paddingVertical: 8,
-    paddingHorizontal: 8,
-    borderRadius: 8,
-    marginHorizontal: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  setTypeText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#FFFFFF',
-  },
   finishButton: {
     backgroundColor: Colors.success,
     paddingHorizontal: 16,
@@ -1142,54 +1167,17 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginTop: 4,
   },
+  finishButtonDisabled: {
+    backgroundColor: Colors.textSecondary,
+    opacity: 0.6,
+  },
   finishButtonText: {
     color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '600',
   },
-  navButtonDisabled: {
-    opacity: 0.5,
-  },
-  navButtonTextDisabled: {
-    color: Colors.textLight,
-  },
-  setActionsContainer: {
-    flexDirection: 'row',
-    gap: 12,
-    marginTop: 8,
-  },
-  fillSetsButton: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 12,
-    borderWidth: 1,
-    borderColor: Colors.warning,
-    borderStyle: 'dashed',
-    borderRadius: 8,
-    gap: 4,
-  },
-  fillSetsText: {
-    color: Colors.warning,
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  centerButtonsContainer: {
-    flexDirection: 'row',
-    gap: 8,
-    marginTop: 4,
-  },
-  finishAllButton: {
-    backgroundColor: Colors.error,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
-  },
-  finishAllButtonText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '600',
+  finishButtonTextDisabled: {
+    color: '#CCCCCC',
   },
   restCompleteBanner: {
     position: 'absolute',
@@ -1215,13 +1203,165 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginLeft: 8,
   },
-  loadingContainer: {
+
+  // Modal Styles
+  modalContainer: {
     flex: 1,
-    justifyContent: 'center',
+    backgroundColor: Colors.background,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    backgroundColor: Colors.surface,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  modalCloseButton: {
+    padding: 8,
+    marginRight: 8,
+  },
+  modalHeaderTitle: {
+    flex: 1,
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: Colors.text,
+    textAlign: 'center',
+  },
+  modalPlaceholder: {
+    width: 40,
+  },
+  modalContent: {
+    flex: 1,
+    paddingHorizontal: 20,
+  },
+  modalTitleSection: {
+    paddingVertical: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
     alignItems: 'center',
   },
-  loadingText: {
+  modalExerciseName: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: Colors.text,
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  modalExerciseEnglish: {
     fontSize: 16,
     color: Colors.textSecondary,
+    textAlign: 'center',
   },
+  modalInfoSection: {
+    paddingVertical: 16,
+  },
+  modalInfoGrid: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+  },
+  modalInfoItem: {
+    alignItems: 'center',
+    flex: 1,
+  },
+  modalInfoLabel: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    marginBottom: 4,
+  },
+  modalInfoValue: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: Colors.text,
+  },
+  modalSection: {
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  modalSectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: Colors.text,
+    marginBottom: 12,
+  },
+  modalDescription: {
+    fontSize: 16,
+    color: Colors.text,
+    lineHeight: 24,
+  },
+  modalMuscleSection: {
+    flexDirection: 'row',
+    marginBottom: 8,
+  },
+  modalMuscleLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: Colors.textSecondary,
+    width: 60,
+  },
+  modalMuscleValue: {
+    fontSize: 14,
+    color: Colors.text,
+    flex: 1,
+  },
+  modalEquipment: {
+    fontSize: 16,
+    color: Colors.text,
+    lineHeight: 24,
+  },
+  modalInstructionItem: {
+    flexDirection: 'row',
+    marginBottom: 12,
+  },
+  modalInstructionNumber: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: Colors.primary,
+    width: 24,
+  },
+  modalInstructionText: {
+    fontSize: 16,
+    color: Colors.text,
+    flex: 1,
+    lineHeight: 24,
+  },
+  modalTipItem: {
+    flexDirection: 'row',
+    marginBottom: 12,
+  },
+  modalTipBullet: {
+    fontSize: 16,
+    marginRight: 8,
+  },
+  modalTipText: {
+    fontSize: 16,
+    color: Colors.text,
+    flex: 1,
+    lineHeight: 24,
+  },
+  modalSetsRepsGrid: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+  },
+  modalSetsRepsItem: {
+    alignItems: 'center',
+    flex: 1,
+    backgroundColor: Colors.surface,
+    padding: 12,
+    borderRadius: 8,
+    marginHorizontal: 4,
+  },
+  modalSetsRepsLabel: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    marginBottom: 4,
+  },
+  modalSetsRepsValue: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: Colors.primary,
+  },
+
 });

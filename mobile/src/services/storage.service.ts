@@ -1,11 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Routine } from '../data/mockRoutines';
 import { WorkoutHistoryItem } from '../utils/workoutHistory';
+import { InBodyRecord } from '../utils/inbodyHistory';
 
 // Storage keys centralized
 export const STORAGE_KEYS = {
   USER_ROUTINES: '@user_routines',
   WORKOUT_HISTORY: '@workout_history',
+  INBODY_HISTORY: '@inbody_history',
   FAVORITE_EXERCISES: '@favorite_exercises',
   USER_SETTINGS: '@user_settings',
   AUTH_TOKEN: '@auth_token',
@@ -120,6 +122,37 @@ class StorageService {
     return this.saveWorkoutHistory(updatedHistory);
   }
 
+  // InBody History
+  async getInBodyHistory(): Promise<InBodyRecord[]> {
+    return this.getItem(STORAGE_KEYS.INBODY_HISTORY, []);
+  }
+
+  async saveInBodyHistory(history: InBodyRecord[]): Promise<void> {
+    return this.setItem(STORAGE_KEYS.INBODY_HISTORY, history);
+  }
+
+  async addInBodyRecord(record: InBodyRecord): Promise<void> {
+    const existingHistory = await this.getInBodyHistory();
+    // Add new record to the beginning of the array (most recent first)
+    existingHistory.unshift(record);
+    return this.saveInBodyHistory(existingHistory);
+  }
+
+  async updateInBodyRecord(record: InBodyRecord): Promise<void> {
+    const existingHistory = await this.getInBodyHistory();
+    const recordIndex = existingHistory.findIndex(r => r.id === record.id);
+    if (recordIndex !== -1) {
+      existingHistory[recordIndex] = record;
+      return this.saveInBodyHistory(existingHistory);
+    }
+  }
+
+  async deleteInBodyRecord(recordId: string): Promise<void> {
+    const existingHistory = await this.getInBodyHistory();
+    const updatedHistory = existingHistory.filter(r => r.id !== recordId);
+    return this.saveInBodyHistory(updatedHistory);
+  }
+
   // Favorite Exercises
   async getFavoriteExercises(): Promise<string[]> {
     return this.getItem(STORAGE_KEYS.FAVORITE_EXERCISES, []);
@@ -221,6 +254,20 @@ class StorageService {
 
   async clearAnalyticsCache(): Promise<void> {
     return this.removeItem(STORAGE_KEYS.ANALYTICS_CACHE);
+  }
+
+  // Workout Rating
+  async saveWorkoutRating(workoutId: string, rating: number): Promise<void> {
+    try {
+      const history = await this.getWorkoutHistory();
+      const workoutIndex = history.findIndex(w => w.id === workoutId);
+      if (workoutIndex !== -1) {
+        (history[workoutIndex] as any).rating = rating;
+        await this.setItem(STORAGE_KEYS.WORKOUT_HISTORY, history);
+      }
+    } catch (error) {
+      console.error('Error saving workout rating:', error);
+    }
   }
 
   // Utility methods

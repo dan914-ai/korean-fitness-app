@@ -12,6 +12,7 @@ export interface WorkoutHistoryItem {
   exercises: {
     exerciseId: string;
     exerciseName: string;
+    bodyParts?: string[]; // Added for muscle group tracking
     sets: {
       weight: string;
       reps: string;
@@ -26,8 +27,14 @@ export interface WorkoutHistoryItem {
 
 export async function saveWorkoutToHistory(workoutState: WorkoutState): Promise<WorkoutHistoryItem | null> {
   try {
+    console.log('💾 saveWorkoutToHistory called with state:', {
+      isActive: workoutState.isWorkoutActive,
+      startTime: workoutState.startTime,
+      exerciseCount: Object.keys(workoutState.exercises).length
+    });
+
     if (!workoutState.isWorkoutActive || !workoutState.startTime) {
-      console.warn('Cannot save incomplete workout');
+      console.warn('❌ Cannot save incomplete workout - isActive:', workoutState.isWorkoutActive, 'startTime:', workoutState.startTime);
       return null;
     }
 
@@ -79,13 +86,21 @@ export async function saveWorkoutToHistory(workoutState: WorkoutState): Promise<
     };
 
     // Save to history using storage service
+    console.log('💾 About to save workout to storage with data:', {
+      id: workoutHistoryItem.id,
+      routineName: workoutHistoryItem.routineName,
+      exerciseCount: workoutHistoryItem.exercises.length,
+      totalVolume: workoutHistoryItem.totalVolume,
+      totalSets: workoutHistoryItem.totalSets
+    });
+    
     await storageService.addWorkoutToHistory(workoutHistoryItem);
 
-    console.log('Workout saved to history:', workoutHistoryItem);
+    console.log('✅ Workout successfully saved to history:', workoutHistoryItem.id);
     return workoutHistoryItem;
   } catch (error) {
-    console.error('Error saving workout to history:', error);
-    return null;
+    console.error('💥 Error saving workout to history:', error);
+    throw error; // Re-throw so the calling function can handle it
   }
 }
 

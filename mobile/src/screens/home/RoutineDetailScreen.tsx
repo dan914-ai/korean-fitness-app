@@ -8,10 +8,11 @@ import {
   SafeAreaView,
   Dimensions,
   Alert,
-  Image,
   Modal,
   Pressable,
   Platform,
+  Image,
+  ActivityIndicator,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
@@ -25,6 +26,7 @@ import DraggableFlatList, { RenderItemParams } from 'react-native-draggable-flat
 import ExercisePickerSheet from '../../components/workout/ExercisePickerSheet';
 import { mockRoutines, Routine, Exercise as ExerciseType } from '../../data/mockRoutines';
 import storageService from '../../services/storage.service';
+import { thumbnailService } from '../../services/thumbnail.service';
 
 type RoutineDetailScreenProps = {
   navigation: StackNavigationProp<HomeStackParamList, 'RoutineDetail'>;
@@ -35,6 +37,82 @@ const { width } = Dimensions.get('window');
 
 // Use Exercise type from mockRoutines
 type Exercise = ExerciseType & { isFavorite?: boolean };
+
+// Exercise Thumbnail Component
+const ExerciseThumbnail = ({ exerciseId, targetMuscles }: { exerciseId: string; targetMuscles: string[] }) => {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  const [currentUrlIndex, setCurrentUrlIndex] = useState(0);
+  
+  const thumbnailUrls = thumbnailService.getThumbnailUrls(exerciseId);
+  const hasValidUrl = thumbnailUrls.length > 0 && currentUrlIndex < thumbnailUrls.length;
+  const currentUrl = hasValidUrl ? thumbnailUrls[currentUrlIndex] : '';
+  
+  // Get appropriate placeholder icon
+  const getPlaceholderIcon = (muscles: string[]): string => {
+    if (!muscles || muscles.length === 0) return 'fitness-center';
+    
+    const primaryMuscle = muscles[0].toLowerCase();
+    const iconMap: Record<string, string> = {
+      '가슴': 'airline-seat-flat',
+      '등': 'rowing',
+      '어깨': 'accessibility',
+      '팔': 'fitness-center',
+      '다리': 'directions-run',
+      '복근': 'pregnant-woman',
+      '전신': 'accessibility-new',
+      '엉덩이': 'directions-walk',
+      'chest': 'airline-seat-flat',
+      'back': 'rowing',
+      'shoulders': 'accessibility',
+      'arms': 'fitness-center',
+      'legs': 'directions-run',
+      'abs': 'pregnant-woman',
+      'glutes': 'directions-walk',
+    };
+    
+    return iconMap[primaryMuscle] || 'fitness-center';
+  };
+  
+  const placeholderIcon = getPlaceholderIcon(targetMuscles);
+  
+  const handleImageError = () => {
+    if (currentUrlIndex < thumbnailUrls.length - 1) {
+      // Try next URL
+      setCurrentUrlIndex(currentUrlIndex + 1);
+      setImageError(false);
+      setImageLoaded(false);
+    } else {
+      // All URLs failed, show placeholder
+      setImageError(true);
+    }
+  };
+  
+  return (
+    <View style={styles.exerciseThumbnail}>
+      {hasValidUrl && !imageError ? (
+        <View style={styles.imageContainer}>
+          <Image
+            source={{ uri: currentUrl }}
+            style={styles.thumbnailImage}
+            resizeMode="cover"
+            onLoad={() => setImageLoaded(true)}
+            onError={handleImageError}
+          />
+          {!imageLoaded && (
+            <View style={styles.imagePlaceholder}>
+              <ActivityIndicator size="small" color={Colors.primary} />
+            </View>
+          )}
+        </View>
+      ) : (
+        <View style={styles.thumbnailContainer}>
+          <Icon name={placeholderIcon} size={32} color={Colors.primary} />
+        </View>
+      )}
+    </View>
+  );
+};
 
 export default function RoutineDetailScreen() {
   const navigation = useNavigation<StackNavigationProp<HomeStackParamList>>();
@@ -394,13 +472,10 @@ export default function RoutineDetailScreen() {
                     <Icon name="drag-indicator" size={24} color={Colors.textSecondary} />
                   </View>
                   
-                  {exercise.gifUrl && (
-                    <Image 
-                      source={{ uri: exercise.gifUrl }}
-                      style={styles.exerciseGif}
-                      resizeMode="cover"
-                    />
-                  )}
+                  <ExerciseThumbnail 
+                    exerciseId={exercise.id}
+                    targetMuscles={exercise.targetMuscles}
+                  />
                   
                   <View style={styles.exerciseInfo}>
                 <View style={styles.exerciseHeader}>
@@ -712,12 +787,33 @@ const styles = StyleSheet.create({
   dragHandle: {
     marginRight: 12,
   },
-  exerciseGif: {
+  exerciseThumbnail: {
+    marginRight: 12,
+  },
+  thumbnailContainer: {
     width: 60,
     height: 60,
     borderRadius: 8,
-    marginRight: 12,
-    backgroundColor: Colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.primaryLight,
+  },
+  imageContainer: {
+    width: 60,
+    height: 60,
+    position: 'relative',
+  },
+  thumbnailImage: {
+    width: 60,
+    height: 60,
+    borderRadius: 8,
+  },
+  imagePlaceholder: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.primaryLight,
+    borderRadius: 8,
   },
   exerciseList: {
     paddingBottom: 20,

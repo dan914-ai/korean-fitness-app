@@ -4,546 +4,498 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  TouchableOpacity,
+  SafeAreaView,
   ActivityIndicator,
-  Alert,
+  TouchableOpacity,
+  Dimensions,
+  Image,
 } from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
-import { RecordStackScreenProps } from '../../navigation/types';
-import { Workout, WorkoutExercise, ExerciseSet } from '../../types';
-import { workoutService } from '../../services/workout.service';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RecordStackParamList } from '../../navigation/types';
+import { getWorkoutById, WorkoutHistoryItem } from '../../utils/workoutHistory';
+import { exerciseService } from '../../services/exercise.service';
 
-type WorkoutDetailScreenProps = RecordStackScreenProps<'WorkoutDetail'>;
+const { width } = Dimensions.get('window');
 
-export default function WorkoutDetailScreen({ navigation, route }: WorkoutDetailScreenProps) {
+type WorkoutDetailScreenProps = {
+  navigation: StackNavigationProp<RecordStackParamList, 'WorkoutDetail'>;
+  route: RouteProp<RecordStackParamList, 'WorkoutDetail'>;
+};
+
+interface MuscleGroupData {
+  primary: string[];
+  secondary: string[];
+}
+
+export default function WorkoutDetailScreen() {
+  const navigation = useNavigation<StackNavigationProp<RecordStackParamList>>();
+  const route = useRoute<RouteProp<RecordStackParamList, 'WorkoutDetail'>>();
   const { workoutId } = route.params;
-  const [workout, setWorkout] = useState<Workout | null>(null);
+  
+  const [workout, setWorkout] = useState<WorkoutHistoryItem | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [muscleGroups, setMuscleGroups] = useState<MuscleGroupData>({
+    primary: [],
+    secondary: [],
+  });
 
   useEffect(() => {
-    loadWorkout();
-  }, []);
+    loadWorkoutData();
+  }, [workoutId]);
 
-  const loadWorkout = async () => {
+  const loadWorkoutData = async () => {
     try {
-      const workoutData = await workoutService.getWorkoutById(workoutId);
+      const workoutData = await getWorkoutById(workoutId);
       setWorkout(workoutData);
+      
+      if (workoutData) {
+        // Analyze muscle groups from exercises
+        const primaryMuscles = new Set<string>();
+        const secondaryMuscles = new Set<string>();
+        
+        workoutData.exercises.forEach(exercise => {
+          const exerciseInfo = exerciseService.getExerciseById(exercise.exerciseId);
+          if (exerciseInfo) {
+            exerciseInfo.targetMuscles.primary.forEach(muscle => primaryMuscles.add(muscle));
+            exerciseInfo.targetMuscles.secondary.forEach(muscle => secondaryMuscles.add(muscle));
+          }
+        });
+        
+        setMuscleGroups({
+          primary: Array.from(primaryMuscles),
+          secondary: Array.from(secondaryMuscles),
+        });
+      }
     } catch (error) {
-      console.error('Error loading workout:', error);
-      Alert.alert('오류', '운동 데이터를 불러올 수 없습니다.');
-      navigation.goBack();
+      console.error('Error loading workout data:', error);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleDeleteWorkout = () => {
-    Alert.alert(
-      '운동 삭제',
-      '정말로 이 운동을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.',
-      [
-        {
-          text: '취소',
-          style: 'cancel',
-        },
-        {
-          text: '삭제',
-          style: 'destructive',
-          onPress: async () => {
-            setIsDeleting(true);
-            try {
-              await workoutService.deleteWorkout(workoutId);
-              navigation.goBack();
-            } catch (error) {
-              console.error('Error deleting workout:', error);
-              Alert.alert('오류', '운동을 삭제할 수 없습니다.');
-            } finally {
-              setIsDeleting(false);
-            }
-          },
-        },
-      ]
-    );
+  const formatDuration = (seconds: number): string => {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+    
+    if (hours > 0) {
+      return `${hours}h ${minutes}m`;
+    }
+    return `${minutes}m ${secs}s`;
   };
 
   const formatDate = (dateString: string): string => {
     const date = new Date(dateString);
-    return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일`;
+    return date.toLocaleDateString('ko-KR', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).replace(/\. /g, '.');
   };
 
-  const formatTime = (dateString: string): string => {
-    const date = new Date(dateString);
-    return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+  const calculateCalories = (volume: number, duration: number): number => {
+    // Rough estimation: ~0.05 calories per kg lifted + 5 calories per minute
+    return Math.round(volume * 0.05 + (duration / 60) * 5);
   };
 
-  const formatDuration = (minutes?: number): string => {
-    if (!minutes) return '-';
-    const hours = Math.floor(minutes / 60);
-    const remainingMinutes = minutes % 60;
+  const calculateIntensity = (exercises: any[], duration: number): number => {
+    // Calculate intensity as average weight per minute
+    let totalWeight = 0;
+    let setCount = 0;
     
-    if (hours > 0) {
-      return `${hours}시간 ${remainingMinutes}분`;
-    }
-    return `${remainingMinutes}분`;
+    exercises.forEach(exercise => {
+      exercise.sets.forEach((set: any) => {
+        if (set.weight && set.reps) {
+          totalWeight += parseFloat(set.weight || '0') * parseInt(set.reps || '0');
+          setCount++;
+        }
+      });
+    });
+    
+    const minutes = duration / 60;
+    return minutes > 0 ? Math.round(totalWeight / minutes) : 0;
   };
 
-  const calculateWorkoutStats = (workout: Workout) => {
-    const totalSets = workout.exercises.reduce((total, exercise) => total + exercise.sets.length, 0);
-    const totalVolume = workout.exercises.reduce((total, exercise) => {
-      return total + workoutService.getTotalVolume(exercise.sets);
-    }, 0);
-    const totalReps = workout.exercises.reduce((total, exercise) => {
-      return total + workoutService.getTotalReps(exercise.sets);
-    }, 0);
-    const maxWeight = workout.exercises.reduce((max, exercise) => {
-      const exerciseMax = workoutService.getMaxWeight(exercise.sets);
-      return Math.max(max, exerciseMax);
-    }, 0);
-
-    return { totalSets, totalVolume, totalReps, maxWeight };
-  };
-
-  if (isLoading || !workout) {
+  if (isLoading) {
     return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color={Colors.primary} />
-        <Text style={styles.loadingText}>운동 상세 정보를 불러오는 중...</Text>
-      </View>
+      <SafeAreaView style={styles.container}>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={Colors.primary} />
+        </View>
+      </SafeAreaView>
     );
   }
 
-  const stats = calculateWorkoutStats(workout);
-
-  return (
-    <View style={styles.container}>
-      <ScrollView style={styles.content}>
-        <View style={styles.header}>
-          <Text style={styles.date}>{formatDate(workout.workoutDate)}</Text>
-          <View style={styles.timeContainer}>
-            <Text style={styles.timeLabel}>시작:</Text>
-            <Text style={styles.time}>{formatTime(workout.startTime)}</Text>
-            {workout.endTime && (
-              <>
-                <Text style={styles.timeLabel}>종료:</Text>
-                <Text style={styles.time}>{formatTime(workout.endTime)}</Text>
-              </>
-            )}
-          </View>
-          {workout.workoutRating && (
-            <View style={styles.ratingContainer}>
-              <Text style={styles.ratingLabel}>운동 평가:</Text>
-              <View style={styles.rating}>
-                {[...Array(5)].map((_, index) => (
-                  <Text
-                    key={index}
-                    style={[
-                      styles.ratingStar,
-                      index < workout.workoutRating! && styles.ratingStarFilled,
-                    ]}
-                  >
-                    ★
-                  </Text>
-                ))}
-              </View>
-            </View>
-          )}
+  if (!workout) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorText}>운동 정보를 찾을 수 없습니다</Text>
+          <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+            <Text style={styles.backButtonText}>뒤로 가기</Text>
+          </TouchableOpacity>
         </View>
+      </SafeAreaView>
+    );
+  }
 
-        <View style={styles.statsContainer}>
-          <View style={styles.statsGrid}>
-            <View style={styles.statCard}>
-              <Text style={styles.statValue}>{formatDuration(workout.totalDuration)}</Text>
-              <Text style={styles.statLabel}>운동 시간</Text>
-            </View>
-            <View style={styles.statCard}>
-              <Text style={styles.statValue}>{workout.exercises.length}</Text>
-              <Text style={styles.statLabel}>운동 개수</Text>
-            </View>
-            <View style={styles.statCard}>
-              <Text style={styles.statValue}>{stats.totalSets}</Text>
-              <Text style={styles.statLabel}>총 세트</Text>
-            </View>
-            <View style={styles.statCard}>
-              <Text style={styles.statValue}>{stats.totalVolume.toLocaleString()}</Text>
-              <Text style={styles.statLabel}>총 볼륨(kg)</Text>
-            </View>
-            <View style={styles.statCard}>
-              <Text style={styles.statValue}>{stats.totalReps}</Text>
-              <Text style={styles.statLabel}>총 횟수</Text>
-            </View>
-            <View style={styles.statCard}>
-              <Text style={styles.statValue}>{stats.maxWeight}</Text>
-              <Text style={styles.statLabel}>최대 무게(kg)</Text>
-            </View>
-          </View>
-          {workout.totalCalories && (
-            <View style={styles.caloriesCard}>
-              <Text style={styles.caloriesValue}>{workout.totalCalories}</Text>
-              <Text style={styles.caloriesLabel}>소모 칼로리</Text>
-            </View>
-          )}
-        </View>
-
-        <View style={styles.exercisesSection}>
-          <Text style={styles.sectionTitle}>운동 내역</Text>
-          {workout.exercises.map((exercise, index) => (
-            <ExerciseDetailCard key={exercise.workoutExerciseId} exercise={exercise} index={index} />
-          ))}
-        </View>
-
-        {workout.notes && (
-          <View style={styles.notesSection}>
-            <Text style={styles.sectionTitle}>운동 메모</Text>
-            <View style={styles.notesCard}>
-              <Text style={styles.notesText}>{workout.notes}</Text>
-            </View>
-          </View>
-        )}
-      </ScrollView>
-
-      <View style={styles.footer}>
-        <TouchableOpacity
-          style={[styles.deleteButton, isDeleting && styles.deleteButtonDisabled]}
-          onPress={handleDeleteWorkout}
-          disabled={isDeleting}
-        >
-          {isDeleting ? (
-            <ActivityIndicator color="#FFFFFF" />
-          ) : (
-            <Text style={styles.deleteButtonText}>운동 삭제</Text>
-          )}
-        </TouchableOpacity>
-      </View>
-    </View>
+  const calories = calculateCalories(workout.totalVolume, workout.duration);
+  const totalReps = workout.exercises.reduce((sum, ex) => 
+    sum + ex.sets.reduce((setSum, set) => 
+      setSum + parseInt(set.reps || '0'), 0
+    ), 0
   );
-}
-
-interface ExerciseDetailCardProps {
-  exercise: WorkoutExercise;
-  index: number;
-}
-
-function ExerciseDetailCard({ exercise, index }: ExerciseDetailCardProps) {
-  const stats = {
-    totalVolume: workoutService.getTotalVolume(exercise.sets),
-    totalReps: workoutService.getTotalReps(exercise.sets),
-    maxWeight: workoutService.getMaxWeight(exercise.sets),
-    avgWeight: exercise.sets.length > 0 
-      ? exercise.sets.reduce((sum, set) => sum + (set.weight || 0), 0) / exercise.sets.length
-      : 0,
-  };
+  const avgIntensity = calculateIntensity(workout.exercises, workout.duration);
 
   return (
-    <View style={styles.exerciseCard}>
-      <View style={styles.exerciseHeader}>
-        <View style={styles.exerciseInfo}>
-          <Text style={styles.exerciseNumber}>{index + 1}</Text>
-          <View>
-            <Text style={styles.exerciseName}>{exercise.exercise.exerciseName}</Text>
-            <Text style={styles.exerciseDetails}>
-              {exercise.exercise.muscleGroup} • {exercise.exercise.difficulty}
-            </Text>
+    <SafeAreaView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Header */}
+        <View style={styles.header}>
+          <TouchableOpacity 
+            style={styles.headerBackButton}
+            onPress={() => navigation.goBack()}
+          >
+            <Icon name="arrow-back" size={24} color="#FFFFFF" />
+          </TouchableOpacity>
+          <View style={styles.headerInfo}>
+            <Text style={styles.headerTitle}>{muscleGroups.primary.join(', ') || '전신'}</Text>
+            <Text style={styles.headerDate}>{formatDate(workout.date)}</Text>
+          </View>
+          <TouchableOpacity style={styles.headerMenuButton}>
+            <Icon name="more-vert" size={24} color="#FFFFFF" />
+          </TouchableOpacity>
+        </View>
+
+        {/* Muscle Diagram */}
+        <View style={styles.muscleDiagram}>
+          <View style={styles.musclePlaceholder}>
+            <Icon name="accessibility" size={100} color="#333333" />
+            <Text style={styles.musclePlaceholderText}>Front</Text>
+          </View>
+          <View style={styles.musclePlaceholder}>
+            <Icon name="accessibility" size={100} color="#333333" />
+            <Text style={styles.musclePlaceholderText}>Back</Text>
           </View>
         </View>
-      </View>
 
-      <View style={styles.exerciseStats}>
-        <View style={styles.exerciseStatItem}>
-          <Text style={styles.exerciseStatValue}>{exercise.sets.length}</Text>
-          <Text style={styles.exerciseStatLabel}>세트</Text>
-        </View>
-        <View style={styles.exerciseStatItem}>
-          <Text style={styles.exerciseStatValue}>{stats.totalReps}</Text>
-          <Text style={styles.exerciseStatLabel}>총 횟수</Text>
-        </View>
-        <View style={styles.exerciseStatItem}>
-          <Text style={styles.exerciseStatValue}>{stats.totalVolume.toLocaleString()}</Text>
-          <Text style={styles.exerciseStatLabel}>볼륨(kg)</Text>
-        </View>
-        <View style={styles.exerciseStatItem}>
-          <Text style={styles.exerciseStatValue}>{stats.maxWeight}</Text>
-          <Text style={styles.exerciseStatLabel}>최대(kg)</Text>
-        </View>
-      </View>
-
-      <View style={styles.setsContainer}>
-        <View style={styles.setsHeader}>
-          <Text style={styles.setsHeaderText}>세트</Text>
-          <Text style={styles.setsHeaderText}>횟수</Text>
-          <Text style={styles.setsHeaderText}>무게(kg)</Text>
-          <Text style={styles.setsHeaderText}>볼륨</Text>
-        </View>
-        {exercise.sets.map((set, setIndex) => (
-          <View key={set.setId} style={styles.setRow}>
-            <Text style={styles.setNumber}>{setIndex + 1}</Text>
-            <Text style={styles.setValue}>{set.reps || '-'}</Text>
-            <Text style={styles.setValue}>{set.weight || '-'}</Text>
-            <Text style={styles.setValue}>
-              {set.reps && set.weight ? (set.reps * set.weight).toLocaleString() : '-'}
-            </Text>
+        {/* Stats Grid */}
+        <View style={styles.statsContainer}>
+          <View style={styles.statsRow}>
+            <View style={styles.statItem}>
+              <Text style={styles.statValue}>{formatDuration(workout.duration)}</Text>
+              <Text style={styles.statLabel}>WORKOUT</Text>
+            </View>
+            <View style={styles.statItem}>
+              <Text style={[styles.statValue, styles.calorieValue]}>{calories}<Text style={styles.statUnit}>KCAL</Text></Text>
+              <Text style={styles.statLabel}>CALORIES🔥</Text>
+            </View>
           </View>
-        ))}
-      </View>
-    </View>
+          <View style={styles.statsRow}>
+            <View style={styles.statItem}>
+              <Text style={styles.statValue}>{totalReps}<Text style={styles.statUnit}>회</Text></Text>
+              <Text style={styles.statLabel}>REPS</Text>
+            </View>
+            <View style={styles.statItem}>
+              <Text style={styles.statValue}>{workout.totalVolume.toLocaleString()}<Text style={styles.statUnit}>kg</Text></Text>
+              <Text style={styles.statLabel}>VOLUME</Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Secondary Stats */}
+        <View style={styles.secondaryStats}>
+          <View style={styles.secondaryStatItem}>
+            <Text style={styles.secondaryStatValue}>{workout.exercises.length}</Text>
+            <Text style={styles.secondaryStatLabel}>EXERCISES</Text>
+          </View>
+          <View style={styles.secondaryStatItem}>
+            <Text style={styles.secondaryStatValue}>{workout.totalSets}<Text style={styles.secondaryStatUnit}>세트</Text></Text>
+            <Text style={styles.secondaryStatLabel}>SETS</Text>
+          </View>
+          <View style={styles.secondaryStatItem}>
+            <Text style={styles.secondaryStatValue}>{totalReps}<Text style={styles.secondaryStatUnit}>회</Text></Text>
+            <Text style={styles.secondaryStatLabel}>REPS</Text>
+          </View>
+          <View style={styles.secondaryStatItem}>
+            <Text style={styles.secondaryStatValue}>{avgIntensity}<Text style={styles.secondaryStatUnit}>kg/분</Text></Text>
+            <Text style={styles.secondaryStatLabel}>INTENSITY</Text>
+          </View>
+        </View>
+
+        {/* Exercise List */}
+        <View style={styles.exerciseSection}>
+          {workout.exercises.map((exercise, index) => {
+            const exerciseInfo = exerciseService.getExerciseById(exercise.exerciseId);
+            const maxWeight = Math.max(...exercise.sets
+              .filter(s => s.weight)
+              .map(s => parseFloat(s.weight || '0'))
+            ) || 0;
+            const totalReps = exercise.sets
+              .reduce((sum, set) => sum + parseInt(set.reps || '0'), 0);
+            
+            // Calculate 1RM
+            const oneRM = exercise.sets
+              .filter(s => s.weight && s.reps)
+              .map(set => {
+                const weight = parseFloat(set.weight || '0');
+                const reps = parseInt(set.reps || '0');
+                if (reps === 1) return weight;
+                if (reps >= 37) return weight;
+                return weight * (36 / (37 - reps));
+              })
+              .reduce((max, curr) => Math.max(max, curr), 0);
+
+            return (
+              <TouchableOpacity key={index} style={styles.exerciseCard}>
+                <View style={styles.exerciseHeader}>
+                  <Text style={styles.exerciseName}>{exercise.exerciseName}</Text>
+                  <View style={styles.exerciseIcon}>
+                    <Icon name="fitness-center" size={24} color={Colors.textSecondary} />
+                  </View>
+                </View>
+                
+                <View style={styles.exerciseStats}>
+                  <Text style={styles.exerciseStat}>최고 무게: {maxWeight}kg | 1RM: {Math.round(oneRM)}kg</Text>
+                </View>
+
+                <View style={styles.setsContainer}>
+                  {exercise.sets.map((set, setIndex) => (
+                    <View key={setIndex} style={styles.setCircle}>
+                      <Text style={styles.setWeight}>{set.weight || '0'}</Text>
+                      <Text style={styles.setReps}>{set.reps}X</Text>
+                    </View>
+                  ))}
+                </View>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+
+        {/* Share Button */}
+        <TouchableOpacity style={styles.shareButton}>
+          <Icon name="share" size={20} color={Colors.primary} />
+          <Text style={styles.shareButtonText}>공유하기</Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: '#000000',
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Colors.background,
   },
-  loadingText: {
-    marginTop: 10,
-    fontSize: 16,
-    color: Colors.textSecondary,
-  },
-  content: {
+  errorContainer: {
     flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  errorText: {
+    fontSize: 18,
+    color: '#FFFFFF',
+    marginBottom: 20,
+  },
+  backButton: {
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    backgroundColor: Colors.primary,
+    borderRadius: 8,
+  },
+  backButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
   header: {
-    padding: 20,
-    backgroundColor: Colors.surface,
-  },
-  date: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 12,
-  },
-  timeContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
-    gap: 8,
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingTop: 20,
+    paddingBottom: 10,
   },
-  timeLabel: {
-    fontSize: 14,
-    color: Colors.textSecondary,
+  headerBackButton: {
+    padding: 8,
   },
-  time: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: Colors.text,
-    marginRight: 16,
-  },
-  ratingContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  ratingLabel: {
-    fontSize: 14,
-    color: Colors.textSecondary,
-  },
-  rating: {
-    flexDirection: 'row',
-  },
-  ratingStar: {
-    fontSize: 16,
-    color: Colors.border,
-    marginRight: 2,
-  },
-  ratingStarFilled: {
-    color: Colors.warning,
-  },
-  statsContainer: {
-    padding: 20,
-  },
-  statsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12,
-  },
-  statCard: {
-    backgroundColor: Colors.surface,
-    padding: 16,
-    borderRadius: 12,
-    alignItems: 'center',
+  headerInfo: {
     flex: 1,
-    minWidth: '30%',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    alignItems: 'center',
   },
-  statValue: {
+  headerTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: Colors.primary,
-    marginBottom: 4,
+    color: '#FFFFFF',
+  },
+  headerDate: {
+    fontSize: 14,
+    color: '#999999',
+    marginTop: 4,
+  },
+  headerMenuButton: {
+    padding: 8,
+  },
+  muscleDiagram: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    paddingVertical: 20,
+    minHeight: 200,
+  },
+  musclePlaceholder: {
+    width: width * 0.35,
+    height: 200,
+    marginHorizontal: 10,
+    backgroundColor: '#111111',
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  musclePlaceholderText: {
+    color: '#666666',
+    fontSize: 14,
+    marginTop: 8,
+  },
+  statsContainer: {
+    paddingHorizontal: 20,
+    marginBottom: 20,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 20,
+  },
+  statItem: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  statValue: {
+    fontSize: 36,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+  calorieValue: {
+    color: '#FF6B6B',
+  },
+  statUnit: {
+    fontSize: 18,
+    fontWeight: 'normal',
   },
   statLabel: {
     fontSize: 12,
-    color: Colors.textSecondary,
-    textAlign: 'center',
+    color: '#666666',
+    marginTop: 4,
+    letterSpacing: 1,
   },
-  caloriesCard: {
-    backgroundColor: Colors.success,
-    padding: 16,
-    borderRadius: 12,
+  secondaryStats: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: '#222222',
+    marginBottom: 20,
+  },
+  secondaryStatItem: {
     alignItems: 'center',
-    marginTop: 12,
   },
-  caloriesValue: {
+  secondaryStatValue: {
     fontSize: 24,
     fontWeight: 'bold',
     color: '#FFFFFF',
-    marginBottom: 4,
   },
-  caloriesLabel: {
+  secondaryStatUnit: {
     fontSize: 14,
-    color: '#FFFFFF',
-    opacity: 0.9,
+    fontWeight: 'normal',
   },
-  exercisesSection: {
-    padding: 20,
-    paddingTop: 0,
+  secondaryStatLabel: {
+    fontSize: 11,
+    color: '#666666',
+    marginTop: 4,
+    letterSpacing: 0.5,
   },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 16,
+  exerciseSection: {
+    paddingHorizontal: 20,
   },
   exerciseCard: {
-    backgroundColor: Colors.surface,
+    backgroundColor: '#111111',
     borderRadius: 12,
     padding: 16,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#222222',
   },
   exerciseHeader: {
-    marginBottom: 12,
-  },
-  exerciseInfo: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-  },
-  exerciseNumber: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: Colors.primary,
-    color: '#FFFFFF',
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    fontSize: 16,
-    fontWeight: 'bold',
-    marginRight: 12,
+    marginBottom: 8,
   },
   exerciseName: {
     fontSize: 18,
-    fontWeight: '600',
-    color: Colors.text,
-    marginBottom: 2,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
-  exerciseDetails: {
-    fontSize: 14,
-    color: Colors.textSecondary,
+  exerciseIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 8,
+    backgroundColor: '#222222',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   exerciseStats: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.divider,
     marginBottom: 12,
   },
-  exerciseStatItem: {
-    alignItems: 'center',
+  exerciseStat: {
+    fontSize: 14,
+    color: '#999999',
   },
-  exerciseStatValue: {
+  setsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  setCircle: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: '#FF6B6B',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  setWeight: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+  setReps: {
+    fontSize: 12,
+    color: '#FFFFFF',
+  },
+  shareButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+    marginHorizontal: 20,
+    marginVertical: 30,
+    paddingVertical: 16,
+    borderRadius: 12,
+    gap: 8,
+  },
+  shareButtonText: {
     fontSize: 16,
     fontWeight: 'bold',
     color: Colors.text,
-    marginBottom: 2,
-  },
-  exerciseStatLabel: {
-    fontSize: 12,
-    color: Colors.textSecondary,
-  },
-  setsContainer: {
-    gap: 8,
-  },
-  setsHeader: {
-    flexDirection: 'row',
-    paddingVertical: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.divider,
-  },
-  setsHeaderText: {
-    flex: 1,
-    fontSize: 14,
-    fontWeight: '600',
-    color: Colors.textSecondary,
-    textAlign: 'center',
-  },
-  setRow: {
-    flexDirection: 'row',
-    paddingVertical: 8,
-    backgroundColor: Colors.background,
-    borderRadius: 6,
-  },
-  setNumber: {
-    flex: 1,
-    fontSize: 14,
-    fontWeight: '600',
-    color: Colors.text,
-    textAlign: 'center',
-  },
-  setValue: {
-    flex: 1,
-    fontSize: 14,
-    color: Colors.text,
-    textAlign: 'center',
-  },
-  notesSection: {
-    padding: 20,
-    paddingTop: 0,
-  },
-  notesCard: {
-    backgroundColor: Colors.surface,
-    padding: 16,
-    borderRadius: 12,
-    borderLeftWidth: 4,
-    borderLeftColor: Colors.accent,
-  },
-  notesText: {
-    fontSize: 16,
-    color: Colors.text,
-    lineHeight: 24,
-  },
-  footer: {
-    padding: 20,
-    backgroundColor: Colors.surface,
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-  },
-  deleteButton: {
-    backgroundColor: Colors.error,
-    padding: 16,
-    borderRadius: 12,
-    alignItems: 'center',
-  },
-  deleteButtonDisabled: {
-    opacity: 0.6,
-  },
-  deleteButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
   },
 });

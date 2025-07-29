@@ -15,30 +15,33 @@ export class AppError extends Error {
 
 export const errorHandler = (
   err: Error | AppError,
-  req: Request,
+  _req: Request,
   res: Response,
-  next: NextFunction
-) => {
+  _next: NextFunction
+): void => {
   if (err instanceof AppError) {
-    return res.status(err.statusCode).json({
+    res.status(err.statusCode).json({
       error: err.message,
       status: 'error'
     });
+    return;
   }
 
   // Prisma errors
   if (err.message.includes('P2002')) {
-    return res.status(409).json({
+    res.status(409).json({
       error: 'Duplicate entry',
       status: 'error'
     });
+    return;
   }
 
   if (err.message.includes('P2025')) {
-    return res.status(404).json({
+    res.status(404).json({
       error: 'Record not found',
       status: 'error'
     });
+    return;
   }
 
   // Default error

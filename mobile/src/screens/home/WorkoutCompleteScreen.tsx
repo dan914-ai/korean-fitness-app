@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
   SafeAreaView,
   ActivityIndicator,
@@ -14,7 +13,7 @@ import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../../navigation/types';
 import { getWorkoutById, WorkoutHistoryItem } from '../../utils/workoutHistory';
-import LottieView from 'lottie-react-native';
+import storageService from '../../services/storage.service';
 
 type WorkoutCompleteScreenProps = {
   navigation: StackNavigationProp<HomeStackParamList, 'WorkoutComplete'>;
@@ -28,6 +27,8 @@ export default function WorkoutCompleteScreen() {
   
   const [workout, setWorkout] = useState<WorkoutHistoryItem | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [rating, setRating] = useState(0);
+  const [showRating, setShowRating] = useState(true);
 
   useEffect(() => {
     loadWorkoutData();
@@ -45,25 +46,45 @@ export default function WorkoutCompleteScreen() {
   };
 
   const formatDuration = (seconds: number): string => {
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const secs = seconds % 60;
-    
-    if (hours > 0) {
-      return `${hours}시간 ${minutes}분`;
-    }
-    return `${minutes}분 ${secs}초`;
+    const minutes = Math.floor(seconds / 60);
+    return `${minutes}분`;
   };
 
-  const handleGoHome = () => {
+  const formatDate = (date: string): string => {
+    const d = new Date(date);
+    const year = d.getFullYear();
+    const month = d.getMonth() + 1;
+    const day = d.getDate();
+    return `${year}. ${month}. ${day}.`;
+  };
+
+  const formatTime = (date: string): string => {
+    const d = new Date(date);
+    const hours = d.getHours();
+    const minutes = d.getMinutes().toString().padStart(2, '0');
+    return `${hours}:${minutes}`;
+  };
+
+  const handleRating = (stars: number) => {
+    setRating(stars);
+  };
+
+  const handleShare = async () => {
+    if (!workout) return;
+    
+    // Save rating
+    try {
+      await storageService.saveWorkoutRating(workoutId, rating);
+    } catch (error) {
+      console.error('Error saving rating:', error);
+    }
+    
+    // Navigate to home
     navigation.navigate('HomeScreen');
   };
 
-  const handleViewHistory = () => {
-    // Navigate to Record tab first, then to WorkoutHistory screen
-    navigation.getParent()?.navigate('기록', {
-      screen: 'WorkoutHistory'
-    });
+  const handleSkip = () => {
+    navigation.navigate('HomeScreen');
   };
 
   if (isLoading) {
@@ -71,7 +92,6 @@ export default function WorkoutCompleteScreen() {
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={Colors.primary} />
-          <Text style={styles.loadingText}>운동 정보를 불러오는 중...</Text>
         </View>
       </SafeAreaView>
     );
@@ -81,10 +101,9 @@ export default function WorkoutCompleteScreen() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.errorContainer}>
-          <Icon name="error-outline" size={64} color={Colors.error} />
           <Text style={styles.errorText}>운동 정보를 찾을 수 없습니다</Text>
-          <TouchableOpacity style={styles.homeButton} onPress={handleGoHome}>
-            <Text style={styles.homeButtonText}>홈으로 돌아가기</Text>
+          <TouchableOpacity style={styles.skipButton} onPress={handleSkip}>
+            <Text style={styles.skipButtonText}>홈으로</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -93,106 +112,71 @@ export default function WorkoutCompleteScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Success Animation */}
-        <View style={styles.successContainer}>
-          <View style={styles.checkCircle}>
-            <Icon name="check" size={64} color="#FFFFFF" />
-          </View>
+      <View style={styles.content}>
+        {/* Header */}
+        <View style={styles.header}>
           <Text style={styles.congratsText}>축하합니다!</Text>
-          <Text style={styles.completeText}>운동을 완료했습니다</Text>
-        </View>
-
-        {/* Workout Summary */}
-        <View style={styles.summaryCard}>
-          <Text style={styles.routineName}>{workout.routineName}</Text>
-          <Text style={styles.dateText}>
-            {new Date(workout.date).toLocaleDateString('ko-KR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              weekday: 'long',
-            })}
-          </Text>
-
-          {/* Stats Grid */}
-          <View style={styles.statsGrid}>
-            <View style={styles.statItem}>
-              <Icon name="timer" size={28} color={Colors.primary} />
-              <Text style={styles.statValue}>{formatDuration(workout.duration)}</Text>
-              <Text style={styles.statLabel}>운동 시간</Text>
-            </View>
-            
-            <View style={styles.statItem}>
-              <Icon name="fitness-center" size={28} color={Colors.warning} />
-              <Text style={styles.statValue}>{workout.totalVolume.toLocaleString()}kg</Text>
-              <Text style={styles.statLabel}>총 볼륨</Text>
-            </View>
-            
-            <View style={styles.statItem}>
-              <Icon name="format-list-numbered" size={28} color={Colors.success} />
-              <Text style={styles.statValue}>{workout.totalSets}</Text>
-              <Text style={styles.statLabel}>완료 세트</Text>
-            </View>
+          <View style={styles.routineInfo}>
+            <Text style={styles.routineName}>{workout.routineName}</Text>
+            <Icon name="edit" size={20} color={Colors.textSecondary} style={styles.editIcon} />
           </View>
         </View>
 
-        {/* Exercise Summary */}
-        <View style={styles.exercisesSection}>
-          <Text style={styles.sectionTitle}>운동 요약</Text>
-          {workout.exercises.map((exercise, index) => (
-            <View key={index} style={styles.exerciseCard}>
-              <View style={styles.exerciseHeader}>
-                <Text style={styles.exerciseName}>{exercise.exerciseName}</Text>
-                <Text style={styles.exerciseVolume}>
-                  {exercise.totalVolume.toLocaleString()}kg
-                </Text>
-              </View>
-              <View style={styles.setsContainer}>
-                {exercise.sets.map((set, setIndex) => (
-                  <View key={setIndex} style={styles.setChip}>
-                    <Text style={styles.setChipText}>
-                      {set.weight}kg × {set.reps}
-                    </Text>
-                  </View>
-                ))}
-              </View>
+        {/* Workout Info */}
+        <View style={styles.workoutInfo}>
+          <View style={styles.infoRow}>
+            <Text style={styles.infoLabel}>시작</Text>
+            <View style={styles.infoValue}>
+              <Icon name="calendar-today" size={16} color={Colors.textSecondary} />
+              <Text style={styles.infoText}>{formatDate(workout.startTime)}</Text>
+              <Icon name="schedule" size={16} color={Colors.textSecondary} style={styles.timeIcon} />
+              <Text style={styles.infoText}>{formatTime(workout.startTime)}</Text>
             </View>
-          ))}
+          </View>
+          <View style={[styles.infoRow, {alignItems: 'flex-end'}]}>
+            <Text style={styles.infoText}>{formatDuration(workout.duration)}</Text>
+          </View>
         </View>
 
-        {/* Motivational Message */}
-        <View style={styles.motivationCard}>
-          <Icon name="local-fire-department" size={32} color={Colors.warning} />
-          <Text style={styles.motivationText}>
-            오늘도 한 걸음 더 성장했습니다!
-          </Text>
-          <Text style={styles.motivationSubtext}>
-            꾸준함이 최고의 운동법입니다
-          </Text>
+        {/* Rating Section */}
+        <View style={styles.ratingSection}>
+          <View style={styles.ratingHeader}>
+            <Icon name="star" size={24} color={Colors.warning} />
+            <Icon name="sentiment-satisfied-alt" size={24} color={Colors.textSecondary} />
+          </View>
+          
+          <View style={styles.stars}>
+            {[1, 2, 3, 4, 5].map((star) => (
+              <TouchableOpacity
+                key={star}
+                onPress={() => handleRating(star)}
+                style={styles.starButton}
+              >
+                <Icon
+                  name="star"
+                  size={48}
+                  color={star <= rating ? Colors.warning : Colors.border}
+                />
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          <Text style={styles.ratingText}>운동을 마치며 느낀 점을 메모해보세요.</Text>
         </View>
 
-        {/* Action Buttons */}
-        <View style={styles.actionButtons}>
-          <TouchableOpacity 
-            style={[styles.actionButton, styles.primaryButton]}
-            onPress={handleGoHome}
-          >
-            <Icon name="home" size={24} color="#FFFFFF" />
-            <Text style={styles.primaryButtonText}>홈으로</Text>
+        {/* Bottom Buttons */}
+        <View style={styles.bottomButtons}>
+          <TouchableOpacity style={styles.shareButton} onPress={handleShare}>
+            <Icon name="share" size={20} color="#FFFFFF" />
+            <Text style={styles.shareButtonText}>공유</Text>
           </TouchableOpacity>
           
-          <TouchableOpacity 
-            style={[styles.actionButton, styles.secondaryButton]}
-            onPress={handleViewHistory}
-          >
-            <Icon name="history" size={24} color={Colors.primary} />
-            <Text style={styles.secondaryButtonText}>운동 기록</Text>
+          <TouchableOpacity style={styles.homeButton} onPress={handleSkip}>
+            <Icon name="arrow-forward" size={20} color={Colors.primary} />
+            <Text style={styles.homeButtonText}>홈으로</Text>
           </TouchableOpacity>
         </View>
-
-        <View style={{ height: 20 }} />
-      </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }
@@ -200,199 +184,141 @@ export default function WorkoutCompleteScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: '#000000',
+  },
+  content: {
+    flex: 1,
+    paddingHorizontal: 20,
+    paddingTop: 40,
+    paddingBottom: 20,
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  loadingText: {
-    marginTop: 16,
-    fontSize: 16,
-    color: Colors.textSecondary,
-  },
   errorContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
   },
   errorText: {
     fontSize: 18,
-    color: Colors.textSecondary,
-    marginTop: 16,
-    marginBottom: 24,
+    color: '#FFFFFF',
+    marginBottom: 20,
   },
-  successContainer: {
+  header: {
     alignItems: 'center',
-    paddingVertical: 40,
-  },
-  checkCircle: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    backgroundColor: Colors.success,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 24,
+    marginBottom: 40,
   },
   congratsText: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 8,
+    color: '#FFFFFF',
+    marginBottom: 20,
   },
-  completeText: {
-    fontSize: 18,
-    color: Colors.textSecondary,
-  },
-  summaryCard: {
-    backgroundColor: Colors.surface,
-    marginHorizontal: 20,
-    padding: 24,
-    borderRadius: 16,
+  routineInfo: {
+    flexDirection: 'row',
     alignItems: 'center',
   },
   routineName: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 8,
+    fontSize: 24,
+    color: '#FFFFFF',
+    marginRight: 10,
   },
-  dateText: {
+  editIcon: {
+    opacity: 0.6,
+  },
+  workoutInfo: {
+    marginBottom: 40,
+  },
+  infoRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  infoLabel: {
     fontSize: 16,
     color: Colors.textSecondary,
-    marginBottom: 24,
+    marginRight: 20,
   },
-  statsGrid: {
+  infoValue: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
-    width: '100%',
+    alignItems: 'center',
+    flex: 1,
   },
-  statItem: {
+  infoText: {
+    fontSize: 16,
+    color: '#FFFFFF',
+    marginLeft: 8,
+  },
+  timeIcon: {
+    marginLeft: 20,
+  },
+  ratingSection: {
+    flex: 1,
+    justifyContent: 'center',
     alignItems: 'center',
   },
-  statValue: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginTop: 8,
+  ratingHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginBottom: 30,
   },
-  statLabel: {
-    fontSize: 14,
+  stars: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 40,
+  },
+  starButton: {
+    padding: 5,
+  },
+  ratingText: {
+    fontSize: 16,
     color: Colors.textSecondary,
-    marginTop: 4,
-  },
-  exercisesSection: {
-    marginTop: 24,
-    paddingHorizontal: 20,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 16,
-  },
-  exerciseCard: {
-    backgroundColor: Colors.surface,
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 12,
-  },
-  exerciseHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  exerciseName: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: Colors.text,
-  },
-  exerciseVolume: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: Colors.primary,
-  },
-  setsContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  setChip: {
-    backgroundColor: Colors.primaryLight,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 16,
-  },
-  setChipText: {
-    fontSize: 14,
-    color: Colors.primary,
-    fontWeight: '500',
-  },
-  motivationCard: {
-    backgroundColor: Colors.warning + '20',
-    marginHorizontal: 20,
-    marginTop: 24,
-    padding: 24,
-    borderRadius: 16,
-    alignItems: 'center',
-  },
-  motivationText: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: Colors.text,
-    marginTop: 12,
     textAlign: 'center',
   },
-  motivationSubtext: {
-    fontSize: 16,
-    color: Colors.textSecondary,
-    marginTop: 8,
-    textAlign: 'center',
-  },
-  actionButtons: {
+  bottomButtons: {
     flexDirection: 'row',
-    paddingHorizontal: 20,
-    marginTop: 32,
-    gap: 12,
+    gap: 15,
   },
-  actionButton: {
+  shareButton: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 16,
+    backgroundColor: Colors.error,
+    paddingVertical: 18,
     borderRadius: 12,
     gap: 8,
   },
-  primaryButton: {
-    backgroundColor: Colors.primary,
-  },
-  primaryButtonText: {
-    fontSize: 16,
+  shareButtonText: {
+    fontSize: 18,
     fontWeight: 'bold',
     color: '#FFFFFF',
   },
-  secondaryButton: {
-    backgroundColor: Colors.surface,
-    borderWidth: 2,
-    borderColor: Colors.primary,
-  },
-  secondaryButtonText: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: Colors.primary,
-  },
   homeButton: {
-    backgroundColor: Colors.primary,
-    paddingHorizontal: 24,
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 18,
+    borderRadius: 12,
+    gap: 8,
+  },
+  homeButtonText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: Colors.text,
+  },
+  skipButton: {
+    paddingHorizontal: 30,
     paddingVertical: 12,
     borderRadius: 8,
   },
-  homeButtonText: {
+  skipButtonText: {
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: 'bold',

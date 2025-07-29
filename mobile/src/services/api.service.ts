@@ -4,7 +4,7 @@ import { API_URL } from '../constants/api';
 import { mockApi } from './mock.service';
 
 // Check if we should use mock data (when backend is not available)
-const USE_MOCK_DATA = true; // Set to false when backend is ready
+const USE_MOCK_DATA = false; // Set to false when backend is ready
 
 const api = axios.create({
   baseURL: API_URL,

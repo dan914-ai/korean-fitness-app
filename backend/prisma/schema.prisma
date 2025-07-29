@@ -72,6 +72,7 @@ model Workout {
   totalDuration    Int?              @map("total_duration")
   totalCalories    Int?              @map("total_calories")
   workoutRating    Int?              @map("workout_rating")
+  routineId        String?           @map("routine_id") @db.VarChar(100)
   notes            String?           @db.Text
   createdAt        DateTime          @default(now()) @map("created_at")
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -9,11 +9,14 @@ import {
   ScrollView,
   SafeAreaView,
   Pressable,
-  Image,
   SectionList,
+  ActivityIndicator,
+  Image,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
+import { exerciseDatabaseService, ExerciseWithDetails } from '../../services/exerciseDatabase.service';
+import { thumbnailService } from '../../services/thumbnail.service';
 
 interface Exercise {
   id: string;
@@ -30,45 +33,6 @@ interface ExercisePickerSheetProps {
   selectedExercises?: string[];
 }
 
-// Mock exercise database - replace with actual API
-const exerciseDatabase: Exercise[] = [
-  // Chest exercises
-  { id: 'ex1', name: '벤치프레스', targetMuscles: ['가슴', '어깨', '삼두'], category: '가슴', gifUrl: 'https://media.giphy.com/media/3o7TKMt1VjsNMc3OK4/giphy.gif' },
-  { id: 'ex2', name: '인클라인 벤치프레스', targetMuscles: ['가슴', '어깨'], category: '가슴', gifUrl: 'https://media.giphy.com/media/3o7TKMt1VjsNMc3OK4/giphy.gif' },
-  { id: 'ex3', name: '인클라인 덤벨 프레스', targetMuscles: ['가슴', '어깨'], category: '가슴', gifUrl: 'https://media.giphy.com/media/3o7TKMt1VjsNMc3OK4/giphy.gif' },
-  { id: 'ex4', name: '덤벨 플라이', targetMuscles: ['가슴'], category: '가슴', gifUrl: 'https://media.giphy.com/media/3o7TKMt1VjsNMc3OK4/giphy.gif' },
-  { id: 'ex5', name: '케이블 크로스오버', targetMuscles: ['가슴'], category: '가슴' },
-  { id: 'ex6', name: '푸시업', targetMuscles: ['가슴', '삼두'], category: '가슴' },
-  
-  // Back exercises
-  { id: 'ex7', name: '풀업', targetMuscles: ['등', '이두'], category: '등' },
-  { id: 'ex8', name: '랫 풀다운', targetMuscles: ['등', '이두'], category: '등' },
-  { id: 'ex9', name: '바벨 로우', targetMuscles: ['등'], category: '등' },
-  { id: 'ex10', name: '시티드 로우', targetMuscles: ['등'], category: '등' },
-  { id: 'ex11', name: '데드리프트', targetMuscles: ['등', '허벅지', '엉덩이'], category: '등' },
-  { id: 'ex12', name: '루마니안 데드리프트', targetMuscles: ['다리', '둔근', '등'], category: '등' },
-  
-  // Shoulder exercises
-  { id: 'ex13', name: '숄더프레스', targetMuscles: ['어깨'], category: '어깨' },
-  { id: 'ex14', name: '사이드 레터럴 레이즈', targetMuscles: ['어깨'], category: '어깨' },
-  { id: 'ex15', name: '프론트 레이즈', targetMuscles: ['어깨'], category: '어깨' },
-  { id: 'ex16', name: '리어 델토이드 플라이', targetMuscles: ['어깨'], category: '어깨' },
-  
-  // Leg exercises
-  { id: 'ex17', name: '스쿼트', targetMuscles: ['허벅지', '엉덩이'], category: '다리' },
-  { id: 'ex18', name: '레그프레스', targetMuscles: ['다리'], category: '다리' },
-  { id: 'ex19', name: '레그컬', targetMuscles: ['다리'], category: '다리' },
-  { id: 'ex20', name: '레그 익스텐션', targetMuscles: ['다리'], category: '다리' },
-  { id: 'ex21', name: '카프 레이즈', targetMuscles: ['종아리'], category: '다리' },
-  
-  // Arm exercises
-  { id: 'ex22', name: '바벨 컬', targetMuscles: ['이두'], category: '팔' },
-  { id: 'ex23', name: '바이셉 컬', targetMuscles: ['이두'], category: '팔' },
-  { id: 'ex24', name: '해머 컬', targetMuscles: ['이두'], category: '팔' },
-  { id: 'ex25', name: '트라이셉 익스텐션', targetMuscles: ['삼두'], category: '팔' },
-  { id: 'ex26', name: '케이블 푸시다운', targetMuscles: ['삼두'], category: '팔' },
-];
-
 export default function ExercisePickerSheet({
   visible,
   onClose,
@@ -78,27 +42,59 @@ export default function ExercisePickerSheet({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedIds, setSelectedIds] = useState<string[]>(selectedExercises);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [exercises, setExercises] = useState<ExerciseWithDetails[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  // Group exercises by category
-  const groupedExercises = exerciseDatabase.reduce((acc, exercise) => {
-    const category = exercise.category;
-    if (!acc[category]) {
-      acc[category] = [];
+  // Load exercises when component mounts or becomes visible
+  useEffect(() => {
+    if (visible) {
+      loadExercises();
     }
-    
+  }, [visible]);
+
+  const loadExercises = () => {
+    setIsLoading(true);
+    try {
+      const allExercises = exerciseDatabaseService.getAllExercisesWithDetails();
+      setExercises(allExercises);
+    } catch (error) {
+      console.error('Error loading exercises:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Filter exercises based on search and category
+  const filteredExercises = exercises.filter(exercise => {
     // Filter by search query
-    if (searchQuery && !exercise.name.toLowerCase().includes(searchQuery.toLowerCase())) {
-      return acc;
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      const matchesSearch = 
+        exercise.koreanName.includes(searchQuery) ||
+        exercise.englishName.toLowerCase().includes(query) ||
+        exercise.romanization.toLowerCase().includes(query) ||
+        exercise.targetMuscles.primary.some(muscle => muscle.includes(searchQuery));
+      
+      if (!matchesSearch) return false;
     }
     
     // Filter by selected category
-    if (selectedCategory && exercise.category !== selectedCategory) {
-      return acc;
+    if (selectedCategory && exercise.muscleGroup !== selectedCategory) {
+      return false;
     }
     
+    return true;
+  });
+
+  // Group exercises by muscle group
+  const groupedExercises = filteredExercises.reduce((acc, exercise) => {
+    const category = exercise.muscleGroup;
+    if (!acc[category]) {
+      acc[category] = [];
+    }
     acc[category].push(exercise);
     return acc;
-  }, {} as Record<string, Exercise[]>);
+  }, {} as Record<string, ExerciseWithDetails[]>);
 
   // Convert to section list format
   const sections = Object.entries(groupedExercises)
@@ -108,7 +104,8 @@ export default function ExercisePickerSheet({
       data: exercises,
     }));
 
-  const categories = Array.from(new Set(exerciseDatabase.map(ex => ex.category)));
+  // Get unique muscle groups for category filter
+  const categories = exerciseDatabaseService.getMuscleGroups();
 
   const toggleExercise = (exerciseId: string) => {
     setSelectedIds(prev => 
@@ -119,37 +116,94 @@ export default function ExercisePickerSheet({
   };
 
   const handleConfirm = () => {
-    const selectedExerciseObjects = exerciseDatabase.filter(ex => 
-      selectedIds.includes(ex.id)
-    );
+    const selectedExerciseObjects = exercises
+      .filter(ex => selectedIds.includes(ex.exerciseId))
+      .map(ex => ({
+        id: ex.exerciseId,
+        name: ex.koreanName,
+        targetMuscles: ex.targetMuscles.primary,
+        category: ex.muscleGroup,
+        gifUrl: ex.gifUrl,
+      }));
     onSelectExercises(selectedExerciseObjects);
     onClose();
   };
 
-  const renderExerciseItem = ({ item }: { item: Exercise }) => {
-    const isSelected = selectedIds.includes(item.id);
+  // Thumbnail Display Component
+  const ThumbnailDisplay = ({ exerciseId, muscleGroup }: { exerciseId: string; muscleGroup: string }) => {
+    const [imageLoaded, setImageLoaded] = useState(false);
+    const [imageError, setImageError] = useState(false);
+    const [currentUrlIndex, setCurrentUrlIndex] = useState(0);
+    
+    const thumbnailUrls = thumbnailService.getThumbnailUrls(exerciseId);
+    const hasValidUrl = thumbnailUrls.length > 0 && currentUrlIndex < thumbnailUrls.length;
+    const currentUrl = hasValidUrl ? thumbnailUrls[currentUrlIndex] : '';
+    const placeholderIcon = thumbnailService.getPlaceholderIcon(muscleGroup);
+    
+    const handleImageError = () => {
+      if (currentUrlIndex < thumbnailUrls.length - 1) {
+        // Try next URL
+        setCurrentUrlIndex(currentUrlIndex + 1);
+        setImageError(false);
+        setImageLoaded(false);
+      } else {
+        // All URLs failed, show placeholder
+        setImageError(true);
+      }
+    };
+    
+    return (
+      <View style={styles.exerciseThumbnail}>
+        {hasValidUrl && !imageError ? (
+          <View style={styles.imageContainer}>
+            <Image
+              source={{ uri: currentUrl }}
+              style={styles.thumbnailImage}
+              resizeMode="cover"
+              onLoad={() => setImageLoaded(true)}
+              onError={handleImageError}
+            />
+            {!imageLoaded && (
+              <View style={styles.imagePlaceholder}>
+                <ActivityIndicator size="small" color={Colors.primary} />
+              </View>
+            )}
+          </View>
+        ) : (
+          <View style={styles.placeholderContainer}>
+            <Icon name={placeholderIcon} size={28} color={Colors.primary} />
+          </View>
+        )}
+      </View>
+    );
+  };
+
+  const renderExerciseItem = ({ item }: { item: ExerciseWithDetails }) => {
+    const isSelected = selectedIds.includes(item.exerciseId);
     
     return (
       <TouchableOpacity
         style={[styles.exerciseItem, isSelected && styles.exerciseItemSelected]}
-        onPress={() => toggleExercise(item.id)}
+        onPress={() => toggleExercise(item.exerciseId)}
       >
-        {item.gifUrl && (
-          <Image 
-            source={{ uri: item.gifUrl }}
-            style={styles.exerciseGif}
-            resizeMode="cover"
-          />
-        )}
+        <ThumbnailDisplay 
+          exerciseId={item.exerciseId}
+          muscleGroup={item.muscleGroup}
+        />
         
         <View style={styles.exerciseInfo}>
-          <Text style={styles.exerciseName}>{item.name}</Text>
+          <Text style={styles.exerciseName}>{item.koreanName}</Text>
+          <Text style={styles.exerciseSubname}>{item.romanization}</Text>
           <View style={styles.muscleTagsContainer}>
-            {item.targetMuscles.map((muscle, index) => (
+            {item.targetMuscles.primary.map((muscle, index) => (
               <View key={index} style={styles.muscleTag}>
                 <Text style={styles.muscleTagText}>{muscle}</Text>
               </View>
             ))}
+          </View>
+          <View style={styles.equipmentContainer}>
+            <Icon name="fitness-center" size={12} color={Colors.textSecondary} />
+            <Text style={styles.equipmentText}>{item.equipment}</Text>
           </View>
         </View>
         
@@ -239,19 +293,33 @@ export default function ExercisePickerSheet({
         </ScrollView>
 
         {/* Exercise List */}
-        <SectionList
-          sections={sections}
-          keyExtractor={(item) => item.id}
-          renderItem={renderExerciseItem}
-          renderSectionHeader={({ section: { title } }) => (
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>{title}</Text>
-            </View>
-          )}
-          contentContainerStyle={styles.listContent}
-          showsVerticalScrollIndicator={false}
-          ItemSeparatorComponent={() => <View style={styles.separator} />}
-        />
+        {isLoading ? (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={Colors.primary} />
+            <Text style={styles.loadingText}>운동 목록 불러오는 중...</Text>
+          </View>
+        ) : (
+          <SectionList
+            sections={sections}
+            keyExtractor={(item) => item.exerciseId}
+            renderItem={renderExerciseItem}
+            renderSectionHeader={({ section: { title } }) => (
+              <View style={styles.sectionHeader}>
+                <Text style={styles.sectionTitle}>{title}</Text>
+              </View>
+            )}
+            contentContainerStyle={styles.listContent}
+            showsVerticalScrollIndicator={false}
+            ItemSeparatorComponent={() => <View style={styles.separator} />}
+            ListEmptyComponent={
+              <View style={styles.emptyContainer}>
+                <Text style={styles.emptyText}>
+                  {searchQuery ? '검색 결과가 없습니다' : '운동이 없습니다'}
+                </Text>
+              </View>
+            }
+          />
+        )}
       </SafeAreaView>
     </Modal>
   );
@@ -370,12 +438,37 @@ const styles = StyleSheet.create({
   exerciseItemSelected: {
     backgroundColor: Colors.primaryLight,
   },
-  exerciseGif: {
-    width: 50,
-    height: 50,
+  exerciseThumbnail: {
+    width: 60,
+    height: 60,
     borderRadius: 8,
     marginRight: 12,
     backgroundColor: Colors.border,
+    overflow: 'hidden',
+  },
+  placeholderContainer: {
+    width: '100%',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.primaryLight,
+  },
+  imageContainer: {
+    width: '100%',
+    height: '100%',
+    position: 'relative',
+  },
+  thumbnailImage: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 8,
+  },
+  imagePlaceholder: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.primaryLight,
+    borderRadius: 8,
   },
   exerciseInfo: {
     flex: 1,
@@ -389,13 +482,15 @@ const styles = StyleSheet.create({
   muscleTagsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 6,
+    marginTop: 4,
   },
   muscleTag: {
     backgroundColor: Colors.primaryLight,
     paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingVertical: 4,
     borderRadius: 12,
+    marginRight: 6,
+    marginBottom: 4,
   },
   muscleTagText: {
     fontSize: 12,
@@ -414,5 +509,41 @@ const styles = StyleSheet.create({
   checkboxSelected: {
     backgroundColor: Colors.primary,
     borderColor: Colors.primary,
+  },
+  exerciseSubname: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    marginBottom: 4,
+  },
+  equipmentContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 4,
+    gap: 4,
+  },
+  equipmentText: {
+    fontSize: 11,
+    color: Colors.textSecondary,
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  loadingText: {
+    marginTop: 12,
+    fontSize: 14,
+    color: Colors.textSecondary,
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: Colors.textSecondary,
   },
 });

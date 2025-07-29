@@ -20,7 +20,6 @@ export type MainTabParamList = {
   홈: NavigatorScreenParams<HomeStackParamList>; // Home
   기록: NavigatorScreenParams<RecordStackParamList>; // Records
   통계: NavigatorScreenParams<StatsStackParamList>; // Statistics
-  소셜: NavigatorScreenParams<SocialStackParamList>; // Social
   메뉴: NavigatorScreenParams<MenuStackParamList>; // Menu
 };
 
@@ -52,6 +51,19 @@ export type RecordStackParamList = {
   WorkoutComplete: { workoutId: string };
   ProgressPhotos: undefined;
   BodyMeasurements: undefined;
+  InBodyScreen: undefined;
+  AddInBodyRecord: undefined;
+  InBodySuccess: {
+    recordData?: {
+      date: string;
+      weight: number;
+      skeletalMuscleMass: number;
+      bodyFatMass: number;
+      bodyFatPercentage: number;
+      height: number;
+      bmi: number;
+    };
+  };
 };
 
 // Stats Stack
@@ -92,6 +104,7 @@ export type MenuStackParamList = {
   About: undefined;
   Help: undefined;
   WorkoutPrograms: undefined;
+  ExerciseTest: undefined;
   OneRMCalculator: undefined;
   CalorieCalculator: undefined;
   MacroCalculator: undefined;

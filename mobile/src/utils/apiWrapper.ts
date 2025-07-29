@@ -127,7 +127,9 @@ export async function checkBackendConnection(): Promise<boolean> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 5000);
     
-    const response = await fetch(`${process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api'}/health`, {
+    const apiUrl = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api';
+    const baseUrl = apiUrl.replace('/api', ''); // Remove /api suffix for health check
+    const response = await fetch(`${baseUrl}/health`, {
       method: 'GET',
       signal: controller.signal,
     });

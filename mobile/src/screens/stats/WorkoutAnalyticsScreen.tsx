@@ -5,372 +5,374 @@ import {
   ScrollView,
   StyleSheet,
   TouchableOpacity,
-  RefreshControl,
+  ActivityIndicator,
+  Dimensions,
+  SafeAreaView,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialIcons';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Colors } from '../../constants/colors';
-import { WorkoutAnalytics } from '../../types';
-import analyticsService from '../../services/analytics.service';
-import StatCard from '../../components/analytics/StatCard';
-import LineChart from '../../components/charts/LineChart';
-import BarChart from '../../components/charts/BarChart';
-import PieChart from '../../components/charts/PieChart';
+import { getWorkoutHistory, WorkoutHistoryItem } from '../../utils/workoutHistory';
+import { StatsStackScreenProps } from '../../navigation/types';
 
-export default function WorkoutAnalyticsScreen({ navigation }: any) {
-  const [analytics, setAnalytics] = useState<WorkoutAnalytics | null>(null);
-  const [selectedPeriod, setSelectedPeriod] = useState<number>(30);
-  const [selectedMetric, setSelectedMetric] = useState<'workouts' | 'duration' | 'calories'>('workouts');
+const { width: screenWidth } = Dimensions.get('window');
+
+type WorkoutAnalyticsScreenProps = StatsStackScreenProps<'WorkoutAnalytics'>;
+
+// Simple Bar Chart Component
+const SimpleBarChart = ({ data, title, color = Colors.primary }: { data: any[], title: string, color?: string }) => {
+  const maxValue = Math.max(...data.map(d => d.value), 1);
+  
+  return (
+    <View style={styles.chartContainer}>
+      <Text style={styles.chartTitle}>{title}</Text>
+      <View style={styles.barChartWrapper}>
+        {data.map((item, index) => (
+          <View key={index} style={styles.barColumn}>
+            <Text style={styles.barValue}>{item.value}</Text>
+            <View style={styles.barBackground}>
+              <View 
+                style={[
+                  styles.bar, 
+                  { 
+                    height: `${(item.value / maxValue) * 100}%`,
+                    backgroundColor: color,
+                  }
+                ]} 
+              />
+            </View>
+            <Text style={styles.barLabel}>{item.label}</Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+};
+
+// Simple Line Chart Component
+const SimpleLineChart = ({ data, title, unit }: { data: any[], title: string, unit: string }) => {
+  if (data.length === 0) return null;
+
+  const values = data.map(d => d.value);
+  const minValue = Math.min(...values);
+  const maxValue = Math.max(...values);
+  const range = maxValue - minValue || 1;
+
+  return (
+    <View style={styles.chartContainer}>
+      <Text style={styles.chartTitle}>{title}</Text>
+      <View style={styles.lineChartWrapper}>
+        <View style={styles.yAxis}>
+          <Text style={styles.yAxisLabel}>{maxValue.toFixed(0)}{unit}</Text>
+          <Text style={styles.yAxisLabel}>{((maxValue + minValue) / 2).toFixed(0)}{unit}</Text>
+          <Text style={styles.yAxisLabel}>{minValue.toFixed(0)}{unit}</Text>
+        </View>
+        <View style={styles.lineChartArea}>
+          <View style={styles.gridLines}>
+            <View style={styles.gridLine} />
+            <View style={styles.gridLine} />
+            <View style={styles.gridLine} />
+          </View>
+          <View style={styles.dataLine}>
+            {data.map((item, index) => {
+              const x = (index / (data.length - 1)) * 100;
+              const y = 100 - ((item.value - minValue) / range) * 100;
+              
+              return (
+                <View
+                  key={index}
+                  style={[
+                    styles.dataPoint,
+                    {
+                      left: `${x}%`,
+                      top: `${y}%`,
+                    }
+                  ]}
+                >
+                  <View style={styles.dataPointDot} />
+                </View>
+              );
+            })}
+          </View>
+          <View style={styles.xAxis}>
+            {data.slice(0, 5).map((item, index) => (
+              <Text key={index} style={styles.xAxisLabel}>{item.label}</Text>
+            ))}
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default function WorkoutAnalyticsScreen({ navigation }: WorkoutAnalyticsScreenProps) {
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
+  const [selectedPeriod, setSelectedPeriod] = useState(30);
+  const [workoutHistory, setWorkoutHistory] = useState<WorkoutHistoryItem[]>([]);
+  const [analytics, setAnalytics] = useState<any>({
+    totalWorkouts: 0,
+    totalDuration: 0,
+    totalVolume: 0,
+    avgDuration: 0,
+    avgVolume: 0,
+    workoutsByDay: [],
+    volumeTrend: [],
+    exerciseFrequency: [],
+  });
 
   const periods = [
-    { label: '7일', value: 7 },
-    { label: '30일', value: 30 },
-    { label: '90일', value: 90 },
-    { label: '1년', value: 365 },
-  ];
-
-  const metrics = [
-    { label: '운동 횟수', value: 'workouts' as const, unit: '회' },
-    { label: '운동 시간', value: 'duration' as const, unit: '분' },
-    { label: '칼로리', value: 'calories' as const, unit: 'kcal' },
+    { label: '1주', value: 7 },
+    { label: '1개월', value: 30 },
+    { label: '3개월', value: 90 },
+    { label: '6개월', value: 180 },
   ];
 
   useEffect(() => {
-    loadData();
+    loadAnalytics();
   }, [selectedPeriod]);
 
-  const loadData = async () => {
+  const loadAnalytics = async () => {
     try {
       setLoading(true);
-      const data = await analyticsService.getWorkoutAnalytics(selectedPeriod);
-      setAnalytics(data);
+      const history = await getWorkoutHistory();
+      
+      // Filter by period
+      const now = new Date();
+      const periodStart = new Date();
+      periodStart.setDate(now.getDate() - selectedPeriod);
+      
+      const filteredHistory = history.filter(w => new Date(w.date) >= periodStart);
+      
+      // Calculate basic stats
+      const totalWorkouts = filteredHistory.length;
+      const totalDuration = filteredHistory.reduce((sum, w) => sum + w.duration, 0);
+      const totalVolume = filteredHistory.reduce((sum, w) => sum + w.totalVolume, 0);
+      const avgDuration = totalWorkouts > 0 ? Math.round(totalDuration / totalWorkouts / 60) : 0;
+      const avgVolume = totalWorkouts > 0 ? Math.round(totalVolume / totalWorkouts) : 0;
+      
+      // Calculate workouts by day of week
+      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const workoutsByDay = dayNames.map((day, index) => ({
+        label: day,
+        value: filteredHistory.filter(w => new Date(w.date).getDay() === index).length,
+      }));
+      
+      // Calculate volume trend (weekly averages)
+      const volumeTrend = [];
+      const weeksToShow = Math.min(Math.ceil(selectedPeriod / 7), 8);
+      
+      for (let i = weeksToShow - 1; i >= 0; i--) {
+        const weekStart = new Date();
+        weekStart.setDate(weekStart.getDate() - (i + 1) * 7);
+        const weekEnd = new Date();
+        weekEnd.setDate(weekEnd.getDate() - i * 7);
+        
+        const weekWorkouts = filteredHistory.filter(w => {
+          const date = new Date(w.date);
+          return date >= weekStart && date < weekEnd;
+        });
+        
+        const weekVolume = weekWorkouts.reduce((sum, w) => sum + w.totalVolume, 0);
+        const avgVolume = weekWorkouts.length > 0 ? Math.round(weekVolume / weekWorkouts.length) : 0;
+        
+        volumeTrend.push({
+          label: `${i + 1}주전`,
+          value: Math.round(avgVolume / 1000), // Convert to tons
+        });
+      }
+      
+      // Calculate exercise frequency
+      const exerciseCount: { [key: string]: number } = {};
+      filteredHistory.forEach(workout => {
+        workout.exercises.forEach(exercise => {
+          exerciseCount[exercise.exerciseName] = (exerciseCount[exercise.exerciseName] || 0) + 1;
+        });
+      });
+      
+      const exerciseFrequency = Object.entries(exerciseCount)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+        .map(([name, count]) => ({
+          label: name.length > 10 ? name.substring(0, 10) + '...' : name,
+          value: count,
+        }));
+      
+      setWorkoutHistory(filteredHistory);
+      setAnalytics({
+        totalWorkouts,
+        totalDuration: Math.round(totalDuration / 60), // Convert to minutes
+        totalVolume: Math.round(totalVolume / 1000), // Convert to tons
+        avgDuration,
+        avgVolume: Math.round(avgVolume / 1000), // Convert to tons
+        workoutsByDay,
+        volumeTrend,
+        exerciseFrequency,
+      });
     } catch (error) {
-      console.error('Error loading workout analytics:', error);
+      console.error('Error loading analytics:', error);
     } finally {
       setLoading(false);
     }
   };
 
-  const onRefresh = async () => {
-    setRefreshing(true);
-    await loadData();
-    setRefreshing(false);
-  };
-
-  if (loading && !analytics) {
+  if (loading) {
     return (
-      <View style={styles.loadingContainer}>
-        <Text style={styles.loadingText}>운동 분석을 불러오는 중...</Text>
-      </View>
+      <SafeAreaView style={styles.container}>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={Colors.primary} />
+          <Text style={styles.loadingText}>분석 데이터를 불러오는 중...</Text>
+        </View>
+      </SafeAreaView>
     );
   }
 
-  const renderHeader = () => (
-    <View style={styles.header}>
-      <TouchableOpacity
-        style={styles.backButton}
-        onPress={() => navigation.goBack()}
-      >
-        <Icon name="arrow-back" size={24} color={Colors.text} />
-      </TouchableOpacity>
-      <Text style={styles.title}>운동 분석</Text>
-      <View style={styles.placeholder} />
-    </View>
-  );
-
-  const renderPeriodSelector = () => (
-    <View style={styles.periodSelector}>
-      {periods.map((period) => (
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
         <TouchableOpacity
-          key={period.value}
-          style={[
-            styles.periodButton,
-            selectedPeriod === period.value && styles.periodButtonActive,
-          ]}
-          onPress={() => setSelectedPeriod(period.value)}
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}
         >
-          <Text
-            style={[
-              styles.periodButtonText,
-              selectedPeriod === period.value && styles.periodButtonTextActive,
-            ]}
-          >
-            {period.label}
-          </Text>
+          <Icon name="arrow-left" size={24} color={Colors.text} />
         </TouchableOpacity>
-      ))}
-    </View>
-  );
-
-  const renderSummaryCards = () => {
-    if (!analytics) return null;
-
-    const { summary } = analytics;
-
-    return (
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>운동 요약</Text>
-        <View style={styles.cardGrid}>
-          <View style={styles.cardRow}>
-            <StatCard
-              title="총 운동"
-              value={summary.totalWorkouts}
-              subtitle="회"
-              icon="fitness-center"
-            />
-            <StatCard
-              title="평균 시간"
-              value={analyticsService.formatDuration(summary.avgDuration)}
-              subtitle="운동당"
-              icon="schedule"
-            />
-          </View>
-          <View style={styles.cardRow}>
-            <StatCard
-              title="총 칼로리"
-              value={analyticsService.formatCalories(summary.totalCalories)}
-              subtitle="소모량"
-              icon="local-fire-department"
-            />
-            <StatCard
-              title="운동 빈도"
-              value={`${summary.workoutFrequency}회`}
-              subtitle="주당"
-              icon="repeat"
-            />
-          </View>
-          <View style={styles.cardRow}>
-            <StatCard
-              title="현재 연속"
-              value={summary.currentStreak}
-              subtitle="일"
-              icon="local-fire-department"
-              trend={{
-                value: 25,
-                isPositive: true,
-              }}
-            />
-            <StatCard
-              title="최고 연속"
-              value={summary.maxStreak}
-              subtitle="일"
-              icon="emoji-events"
-            />
-          </View>
-          <View style={styles.cardRow}>
-            <StatCard
-              title="평균 평점"
-              value={summary.avgRating.toFixed(1)}
-              subtitle="/ 5.0"
-              icon="star"
-            />
-            <StatCard
-              title="평균 칼로리"
-              value={summary.avgCalories}
-              subtitle="운동당"
-              icon="whatshot"
-            />
-          </View>
-        </View>
+        <Text style={styles.title}>운동 분석</Text>
+        <View style={styles.placeholder} />
       </View>
-    );
-  };
 
-  const renderMetricSelector = () => (
-    <View style={styles.metricSelector}>
-      {metrics.map((metric) => (
-        <TouchableOpacity
-          key={metric.value}
-          style={[
-            styles.metricButton,
-            selectedMetric === metric.value && styles.metricButtonActive,
-          ]}
-          onPress={() => setSelectedMetric(metric.value)}
-        >
-          <Text
-            style={[
-              styles.metricButtonText,
-              selectedMetric === metric.value && styles.metricButtonTextActive,
-            ]}
-          >
-            {metric.label}
-          </Text>
-        </TouchableOpacity>
-      ))}
-    </View>
-  );
-
-  const renderTrendChart = () => {
-    if (!analytics) return null;
-
-    const selectedMetricData = metrics.find(m => m.value === selectedMetric);
-    if (!selectedMetricData) return null;
-
-    const chartData = {
-      labels: analytics.charts.dailyData.map(d => 
-        analyticsService.formatDate(d.date)
-      ),
-      datasets: [
-        {
-          data: analytics.charts.dailyData.map(d => d[selectedMetric]),
-          color: (opacity = 1) => Colors.primary + Math.floor(opacity * 255).toString(16).padStart(2, '0'),
-          strokeWidth: 2,
-        }
-      ],
-    };
-
-    return (
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>추세 분석</Text>
-        {renderMetricSelector()}
-        <LineChart
-          data={chartData}
-          height={220}
-          yAxisSuffix={selectedMetricData.unit}
-        />
-      </View>
-    );
-  };
-
-  const renderWeeklyPattern = () => {
-    if (!analytics) return null;
-
-    const chartData = analyticsService.processWeeklyFrequencyData(
-      analytics.charts.weeklyFrequency
-    );
-
-    return (
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>요일별 운동 패턴</Text>
-        <BarChart
-          data={chartData}
-          height={220}
-          yAxisSuffix="회"
-        />
-        <View style={styles.patternInsights}>
-          <Text style={styles.insightTitle}>패턴 분석</Text>
-          <Text style={styles.insightText}>
-            • 가장 활발한 요일: {['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'][analytics.charts.weeklyFrequency.indexOf(Math.max(...analytics.charts.weeklyFrequency))]}
-          </Text>
-          <Text style={styles.insightText}>
-            • 평균 주간 운동: {(analytics.charts.weeklyFrequency.reduce((a, b) => a + b, 0) / 7).toFixed(1)}회
-          </Text>
-        </View>
-      </View>
-    );
-  };
-
-  const renderMuscleGroupAnalysis = () => {
-    if (!analytics || analytics.charts.muscleGroupData.length === 0) return null;
-
-    const pieData = analyticsService.processMuscleGroupData(
-      analytics.charts.muscleGroupData
-    );
-
-    const totalSets = analytics.charts.muscleGroupData.reduce((sum, item) => sum + item.count, 0);
-
-    return (
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>운동 부위 분석</Text>
-        <PieChart
-          data={pieData}
-          height={220}
-          accessor="count"
-        />
-        <View style={styles.muscleGroupList}>
-          {analytics.charts.muscleGroupData.map((item, index) => (
-            <View key={item.name} style={styles.muscleGroupItem}>
-              <View
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Period Selector */}
+        <View style={styles.periodSelector}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            {periods.map((period) => (
+              <TouchableOpacity
+                key={period.value}
                 style={[
-                  styles.colorIndicator,
-                  { backgroundColor: pieData[index]?.color || Colors.primary }
+                  styles.periodButton,
+                  selectedPeriod === period.value && styles.periodButtonActive,
                 ]}
-              />
-              <Text style={styles.muscleGroupName}>{item.name}</Text>
-              <Text style={styles.muscleGroupCount}>
-                {item.count}세트 ({((item.count / totalSets) * 100).toFixed(1)}%)
+                onPress={() => setSelectedPeriod(period.value)}
+              >
+                <Text
+                  style={[
+                    styles.periodButtonText,
+                    selectedPeriod === period.value && styles.periodButtonTextActive,
+                  ]}
+                >
+                  {period.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        </View>
+
+        {/* Summary Cards */}
+        <View style={styles.summarySection}>
+          <View style={styles.summaryRow}>
+            <View style={[styles.summaryCard, { backgroundColor: '#E3F2FD' }]}>
+              <Icon name="dumbbell" size={24} color="#1976D2" />
+              <Text style={[styles.summaryValue, { color: '#1976D2' }]}>
+                {analytics.totalWorkouts}
+              </Text>
+              <Text style={styles.summaryLabel}>총 운동</Text>
+            </View>
+            
+            <View style={[styles.summaryCard, { backgroundColor: '#F3E5F5' }]}>
+              <Icon name="timer-outline" size={24} color="#7B1FA2" />
+              <Text style={[styles.summaryValue, { color: '#7B1FA2' }]}>
+                {analytics.totalDuration}분
+              </Text>
+              <Text style={styles.summaryLabel}>총 시간</Text>
+            </View>
+          </View>
+          
+          <View style={styles.summaryRow}>
+            <View style={[styles.summaryCard, { backgroundColor: '#E8F5E9' }]}>
+              <Icon name="weight-kilogram" size={24} color="#388E3C" />
+              <Text style={[styles.summaryValue, { color: '#388E3C' }]}>
+                {analytics.totalVolume}t
+              </Text>
+              <Text style={styles.summaryLabel}>총 볼륨</Text>
+            </View>
+            
+            <View style={[styles.summaryCard, { backgroundColor: '#FFF3E0' }]}>
+              <Icon name="chart-line" size={24} color="#F57C00" />
+              <Text style={[styles.summaryValue, { color: '#F57C00' }]}>
+                {analytics.avgVolume}t
+              </Text>
+              <Text style={styles.summaryLabel}>평균 볼륨</Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Charts */}
+        <SimpleBarChart 
+          data={analytics.workoutsByDay} 
+          title="요일별 운동 빈도" 
+          color="#1976D2"
+        />
+        
+        {analytics.volumeTrend.length > 0 && (
+          <SimpleLineChart 
+            data={analytics.volumeTrend} 
+            title="주간 평균 볼륨 추이" 
+            unit="t"
+          />
+        )}
+        
+        {analytics.exerciseFrequency.length > 0 && (
+          <SimpleBarChart 
+            data={analytics.exerciseFrequency} 
+            title="자주 한 운동 TOP 5" 
+            color="#7B1FA2"
+          />
+        )}
+
+        {/* Insights */}
+        <View style={styles.insightsSection}>
+          <Text style={styles.sectionTitle}>인사이트</Text>
+          
+          {analytics.totalWorkouts > 0 ? (
+            <>
+              <View style={styles.insightCard}>
+                <Icon name="information" size={20} color={Colors.primary} />
+                <Text style={styles.insightText}>
+                  평균 운동 시간은 <Text style={styles.highlightText}>{analytics.avgDuration}분</Text>입니다.
+                </Text>
+              </View>
+              
+              {analytics.workoutsByDay.filter(d => d.value > 0).length > 0 && (
+                <View style={styles.insightCard}>
+                  <Icon name="calendar-check" size={20} color={Colors.secondary} />
+                  <Text style={styles.insightText}>
+                    가장 많이 운동한 요일은{' '}
+                    <Text style={styles.highlightText}>
+                      {analytics.workoutsByDay.reduce((max: any, curr: any) => 
+                        curr.value > max.value ? curr : max
+                      ).label}요일
+                    </Text>입니다.
+                  </Text>
+                </View>
+              )}
+              
+              <View style={styles.insightCard}>
+                <Icon name="trending-up" size={20} color={Colors.accent} />
+                <Text style={styles.insightText}>
+                  이 기간 동안 총 <Text style={styles.highlightText}>{analytics.totalVolume}톤</Text>을 들어올렸습니다!
+                </Text>
+              </View>
+            </>
+          ) : (
+            <View style={styles.insightCard}>
+              <Icon name="alert-circle" size={20} color={Colors.warning} />
+              <Text style={styles.insightText}>
+                선택한 기간에 운동 기록이 없습니다.
               </Text>
             </View>
-          ))}
+          )}
         </View>
-      </View>
-    );
-  };
 
-  const renderInsights = () => {
-    if (!analytics) return null;
-
-    const { summary } = analytics;
-    const insights = [];
-
-    if (summary.currentStreak >= 7) {
-      insights.push({
-        icon: 'local-fire-department',
-        title: '훌륭한 일관성!',
-        description: `${summary.currentStreak}일 연속 운동을 유지하고 있습니다.`,
-        color: Colors.success,
-      });
-    }
-
-    if (summary.avgRating >= 4.0) {
-      insights.push({
-        icon: 'star',
-        title: '높은 운동 만족도',
-        description: `평균 ${summary.avgRating.toFixed(1)}점의 높은 운동 만족도를 보이고 있습니다.`,
-        color: Colors.warning,
-      });
-    }
-
-    if (parseFloat(summary.workoutFrequency) >= 4) {
-      insights.push({
-        icon: 'trending-up',
-        title: '활발한 운동',
-        description: `주당 ${summary.workoutFrequency}회의 규칙적인 운동을 하고 있습니다.`,
-        color: Colors.primary,
-      });
-    }
-
-    if (insights.length === 0) {
-      insights.push({
-        icon: 'lightbulb',
-        title: '운동 팁',
-        description: '꾸준한 운동을 위해 주 3-4회 운동을 목표로 해보세요.',
-        color: Colors.accent,
-      });
-    }
-
-    return (
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>인사이트</Text>
-        {insights.map((insight, index) => (
-          <View key={index} style={styles.insightCard}>
-            <Icon name={insight.icon} size={24} color={insight.color} />
-            <View style={styles.insightContent}>
-              <Text style={styles.insightCardTitle}>{insight.title}</Text>
-              <Text style={styles.insightCardDescription}>{insight.description}</Text>
-            </View>
-          </View>
-        ))}
-      </View>
-    );
-  };
-
-  return (
-    <ScrollView
-      style={styles.container}
-      refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-      }
-    >
-      {renderHeader()}
-      {renderPeriodSelector()}
-      {renderSummaryCards()}
-      {renderTrendChart()}
-      {renderWeeklyPattern()}
-      {renderMuscleGroupAnalysis()}
-      {renderInsights()}
-    </ScrollView>
+        <View style={{ height: 40 }} />
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
@@ -383,43 +385,41 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Colors.background,
   },
   loadingText: {
+    marginTop: 16,
     color: Colors.textSecondary,
     fontSize: 16,
   },
   header: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 8,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
   },
   backButton: {
     padding: 8,
   },
   title: {
+    flex: 1,
     fontSize: 20,
     fontWeight: 'bold',
     color: Colors.text,
-    flex: 1,
     textAlign: 'center',
   },
   placeholder: {
     width: 40,
   },
   periodSelector: {
-    flexDirection: 'row',
-    paddingHorizontal: 16,
-    marginBottom: 16,
+    paddingVertical: 16,
+    paddingLeft: 20,
   },
   periodButton: {
-    flex: 1,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    marginHorizontal: 4,
+    paddingVertical: 10,
+    paddingHorizontal: 24,
+    marginRight: 12,
     borderRadius: 20,
     backgroundColor: Colors.surface,
     alignItems: 'center',
@@ -430,94 +430,155 @@ const styles = StyleSheet.create({
   periodButtonText: {
     fontSize: 14,
     color: Colors.textSecondary,
-    fontWeight: '500',
+    fontWeight: '600',
   },
   periodButtonTextActive: {
-    color: Colors.surface,
-    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
-  section: {
-    paddingHorizontal: 16,
-    marginBottom: 24,
+  summarySection: {
+    paddingHorizontal: 20,
+    marginBottom: 20,
   },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 16,
-  },
-  cardGrid: {
-    gap: 12,
-  },
-  cardRow: {
+  summaryRow: {
     flexDirection: 'row',
     gap: 12,
+    marginBottom: 12,
   },
-  metricSelector: {
-    flexDirection: 'row',
-    marginBottom: 16,
-  },
-  metricButton: {
+  summaryCard: {
     flex: 1,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    marginHorizontal: 4,
-    borderRadius: 20,
-    backgroundColor: Colors.surface,
-    alignItems: 'center',
-  },
-  metricButtonActive: {
-    backgroundColor: Colors.primary,
-  },
-  metricButtonText: {
-    fontSize: 14,
-    color: Colors.textSecondary,
-    fontWeight: '500',
-  },
-  metricButtonTextActive: {
-    color: Colors.surface,
-    fontWeight: 'bold',
-  },
-  patternInsights: {
-    backgroundColor: Colors.surface,
     padding: 16,
     borderRadius: 12,
-    marginTop: 16,
+    alignItems: 'center',
   },
-  insightTitle: {
+  summaryValue: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginTop: 8,
+  },
+  summaryLabel: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    marginTop: 4,
+  },
+  chartContainer: {
+    margin: 20,
+    padding: 20,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+  },
+  chartTitle: {
     fontSize: 16,
     fontWeight: 'bold',
     color: Colors.text,
-    marginBottom: 8,
+    marginBottom: 20,
   },
-  insightText: {
-    fontSize: 14,
+  barChartWrapper: {
+    flexDirection: 'row',
+    height: 150,
+    alignItems: 'flex-end',
+    justifyContent: 'space-around',
+  },
+  barColumn: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  barBackground: {
+    width: '70%',
+    height: 120,
+    backgroundColor: Colors.background,
+    borderRadius: 4,
+    justifyContent: 'flex-end',
+    overflow: 'hidden',
+  },
+  bar: {
+    width: '100%',
+    borderRadius: 4,
+  },
+  barLabel: {
+    marginTop: 8,
+    fontSize: 12,
     color: Colors.textSecondary,
+  },
+  barValue: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: Colors.text,
     marginBottom: 4,
   },
-  muscleGroupList: {
-    marginTop: 16,
-  },
-  muscleGroupItem: {
+  lineChartWrapper: {
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 8,
+    height: 180,
   },
-  colorIndicator: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    marginRight: 12,
+  yAxis: {
+    width: 50,
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    paddingRight: 8,
   },
-  muscleGroupName: {
-    flex: 1,
-    fontSize: 14,
-    color: Colors.text,
-    fontWeight: '500',
-  },
-  muscleGroupCount: {
-    fontSize: 14,
+  yAxisLabel: {
+    fontSize: 10,
     color: Colors.textSecondary,
+  },
+  lineChartArea: {
+    flex: 1,
+    position: 'relative',
+  },
+  gridLines: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 30,
+    justifyContent: 'space-between',
+  },
+  gridLine: {
+    height: 1,
+    backgroundColor: Colors.border,
+    opacity: 0.3,
+  },
+  dataLine: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 30,
+  },
+  dataPoint: {
+    position: 'absolute',
+    alignItems: 'center',
+  },
+  dataPointDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Colors.primary,
+  },
+  xAxis: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  xAxisLabel: {
+    fontSize: 10,
+    color: Colors.textSecondary,
+  },
+  insightsSection: {
+    paddingHorizontal: 20,
+    marginTop: 20,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: Colors.text,
+    marginBottom: 12,
   },
   insightCard: {
     flexDirection: 'row',
@@ -527,18 +588,15 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginBottom: 12,
   },
-  insightContent: {
+  insightText: {
     flex: 1,
     marginLeft: 12,
-  },
-  insightCardTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 4,
-  },
-  insightCardDescription: {
     fontSize: 14,
-    color: Colors.textSecondary,
+    color: Colors.text,
+    lineHeight: 20,
+  },
+  highlightText: {
+    fontWeight: 'bold',
+    color: Colors.primary,
   },
 });

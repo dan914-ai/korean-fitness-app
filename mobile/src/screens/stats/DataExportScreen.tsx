@@ -86,7 +86,7 @@ export default function DataExportScreen({ navigation }: any) {
         style={styles.backButton}
         onPress={() => navigation.goBack()}
       >
-        <Icon name="arrow-back" size={24} color={Colors.text} />
+        <Icon name="arrow-left" size={24} color={Colors.text} />
       </TouchableOpacity>
       <Text style={styles.title}>데이터 내보내기</Text>
       <View style={styles.placeholder} />

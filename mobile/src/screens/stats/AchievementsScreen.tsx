@@ -12,8 +12,8 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
 import { UserAchievements, AchievementData } from '../../types';
 import analyticsService from '../../services/analytics.service';
-import StatCard from '../../components/analytics/StatCard';
-import ProgressCircle from '../../components/analytics/ProgressCircle';
+import { StatCard } from '../../components/analytics';
+import { ProgressCircle } from '../../components/analytics';
 
 export default function AchievementsScreen({ navigation }: any) {
   const [achievementsData, setAchievementsData] = useState<UserAchievements | null>(null);
@@ -72,7 +72,7 @@ export default function AchievementsScreen({ navigation }: any) {
         style={styles.backButton}
         onPress={() => navigation.goBack()}
       >
-        <Icon name="arrow-back" size={24} color={Colors.text} />
+        <Icon name="arrow-left" size={24} color={Colors.text} />
       </TouchableOpacity>
       <Text style={styles.title}>업적</Text>
       <View style={styles.placeholder} />

@@ -165,7 +165,7 @@ export default function WorkoutHistoryScreen() {
         <View>
           <Text style={styles.workoutTitle}>{workout.routineName}</Text>
           <Text style={styles.workoutDate}>
-            {new Date(workout.date).toLocaleDateString('ko-KR', {
+            {new Date(workout.startTime).toLocaleDateString('ko-KR', {
               month: 'short',
               day: 'numeric',
               weekday: 'short',

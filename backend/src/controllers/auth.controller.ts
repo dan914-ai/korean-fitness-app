@@ -53,7 +53,7 @@ export class AuthController {
       const token = jwt.sign(
         { userId: user.userId.toString(), email: user.email },
         process.env.JWT_SECRET || 'secret',
-        { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+        { expiresIn: process.env.JWT_EXPIRES_IN || '7d' } as any
       );
 
       res.status(201).json({
@@ -97,7 +97,7 @@ export class AuthController {
       const token = jwt.sign(
         { userId: user.userId.toString(), email: user.email },
         process.env.JWT_SECRET || 'secret',
-        { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+        { expiresIn: process.env.JWT_EXPIRES_IN || '7d' } as any
       );
 
       res.json({
@@ -135,7 +135,7 @@ export class AuthController {
       const newToken = jwt.sign(
         { userId: decoded.userId, email: decoded.email },
         process.env.JWT_SECRET || 'secret',
-        { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+        { expiresIn: process.env.JWT_EXPIRES_IN || '7d' } as any
       );
 
       res.json({
