@@ -58,9 +58,10 @@ import OneRMCalculatorScreen from '../screens/calculators/OneRMCalculatorScreen'
 import CalorieCalculatorScreen from '../screens/calculators/CalorieCalculatorScreen';
 import MacroCalculatorScreen from '../screens/calculators/MacroCalculatorScreen';
 import { ExerciseTestScreen } from '../screens/ExerciseTestScreen';
-import RecoveryDashboardScreen from '../screens/home/RecoveryDashboardScreen';
-import DOMSSurveyScreen from '../screens/home/DOMSSurveyScreen';
-import RecoveryHistoryScreen from '../screens/home/RecoveryHistoryScreen';
+// Temporarily commented out for testing
+// import RecoveryDashboardScreen from '../screens/home/RecoveryDashboardScreen';
+// import DOMSSurveyScreen from '../screens/home/DOMSSurveyScreen';
+// import RecoveryHistoryScreen from '../screens/home/RecoveryHistoryScreen';
 
 const RootStack = createStackNavigator<RootStackParamList>();
 const AuthStack = createStackNavigator<AuthStackParamList>();
@@ -136,7 +137,8 @@ function HomeStackNavigator() {
         component={WorkoutCompleteScreen}
         options={{ headerShown: false }}
       />
-      <HomeStack.Screen 
+      {/* Temporarily commented out for testing */}
+      {/*<HomeStack.Screen 
         name="RecoveryDashboard" 
         component={RecoveryDashboardScreen}
         options={{ headerShown: false }}
@@ -150,7 +152,7 @@ function HomeStackNavigator() {
         name="RecoveryHistory" 
         component={RecoveryHistoryScreen}
         options={{ headerShown: false }}
-      />
+      />*/}
     </HomeStack.Navigator>
   );
 }

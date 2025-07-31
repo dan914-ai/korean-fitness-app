@@ -275,13 +275,14 @@ export default function HomeScreen() {
             <Text style={styles.quickActionText}>빠른기록</Text>
           </TouchableOpacity>
           
-          <TouchableOpacity 
+          {/* Temporarily disabled for testing */}
+          {/*<TouchableOpacity 
             style={styles.quickActionButton}
             onPress={() => navigation.navigate('RecoveryDashboard')}
           >
             <Icon name="favorite" size={24} color="#FFFFFF" />
             <Text style={styles.quickActionText}>회복관리</Text>
-          </TouchableOpacity>
+          </TouchableOpacity>*/}
           
           <TouchableOpacity 
             style={styles.quickActionButton}
