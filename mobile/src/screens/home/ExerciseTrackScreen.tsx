@@ -24,6 +24,11 @@ import { mockRoutines } from '../../data/mockRoutines';
 import { gifService } from '../../services/gif.service';
 import { exerciseService } from '../../services/exercise.service';
 import { ExerciseData } from '../../data/exerciseDatabase';
+import ProgressionIndicator from '../../components/widgets/ProgressionIndicator';
+import storageService from '../../services/storage.service';
+import { saveWorkoutToHistory } from '../../utils/workoutHistory';
+import progressionService from '../../services/progression.service';
+import { supabase } from '../../config/supabase';
 
 const { width } = Dimensions.get('window');
 
@@ -127,7 +132,7 @@ const ExerciseGifDisplay = React.memo(({ exerciseId }: { exerciseId: string }) =
       {__DEV__ && (
         <View style={styles.debugInfo}>
           <Text style={styles.debugText}>
-            GIF {currentGifIndex + 1}/{gifUrls.length} | Ready: {isReady ? 'Yes' : 'No'}
+            {`GIF ${currentGifIndex + 1}/${gifUrls.length} | Ready: ${isReady ? 'Yes' : 'No'}`}
           </Text>
         </View>
       )}
@@ -157,19 +162,126 @@ export default function ExerciseTrackScreen() {
   const [expandedSets, setExpandedSets] = useState<Set<string>>(new Set());
   const [showExplanations, setShowExplanations] = useState(false);
   const [exerciseData, setExerciseData] = useState<ExerciseData | null>(null);
+  const [routineExercises, setRoutineExercises] = useState<any[]>([]);
+  const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0);
+
+  // Load routine data and find current exercise index
+  useEffect(() => {
+    const loadRoutineData = async () => {
+      try {
+        console.log('🔍 Loading routine data for routineId:', routineId);
+        
+        // Get routine data from mock routines or user routines
+        let routine = mockRoutines[routineId];
+        console.log('📦 Mock routine found:', !!routine);
+        
+        if (!routine) {
+          const userRoutines = await storageService.getUserRoutines();
+          routine = userRoutines[routineId];
+          console.log('👤 User routine found:', !!routine);
+        }
+        
+        if (routine && routine.exercises) {
+          console.log('✅ Routine loaded successfully:', {
+            name: routine.name,
+            exerciseCount: routine.exercises.length,
+            exercises: routine.exercises.map((ex: any) => ({ id: ex.id, name: ex.name }))
+          });
+          
+          setRoutineExercises(routine.exercises);
+          const currentIndex = routine.exercises.findIndex((ex: any) => ex.id === exerciseId);
+          console.log('📍 Current exercise index:', currentIndex, 'for exerciseId:', exerciseId);
+          setCurrentExerciseIndex(currentIndex !== -1 ? currentIndex : 0);
+        } else {
+          console.log('❌ No routine data found for routineId:', routineId);
+          alert('ERROR: No routine data found! routineId=' + routineId);
+        }
+      } catch (error) {
+        console.error('Error loading routine data:', error);
+        alert('ERROR loading routine: ' + error.message);
+      }
+    };
+    
+    loadRoutineData();
+  }, [routineId, exerciseId]);
 
   // Initialize exercise in workout context
   useEffect(() => {
-    workout.setCurrentExercise(exerciseId);
+    const initializeExerciseWithProgression = async () => {
+      workout.setCurrentExercise(exerciseId);
+      
+      const savedExerciseData = workout.getExerciseData(exerciseId);
+      if (savedExerciseData) {
+        setSets(savedExerciseData.sets);
+      } else {
+        const defaultSets = getDefaultSets();
+        
+        // Try to get progression suggestion
+        let progressionSuggestion = undefined;
+        try {
+          const { data: { user } } = await supabase.auth.getUser();
+          if (user) {
+            console.log('Fetching progression suggestion for exercise:', exerciseId);
+            
+            // Get last workout weight for this exercise
+            const { data: exerciseHistory } = await supabase
+              .from('workout_exercise_sets')
+              .select('weight')
+              .eq('exercise_id', exerciseId)
+              .eq('user_id', user.id)
+              .order('created_at', { ascending: false })
+              .limit(1);
+            
+            const lastWeight = exerciseHistory && exerciseHistory.length > 0 
+              ? parseFloat(exerciseHistory[0].weight) 
+              : 0;
+            
+            console.log('Last weight for exercise:', lastWeight);
+            
+            // Get progression suggestion
+            console.log('Calling progressionService.getProgressionSuggestion with:', {
+              userId: user.id,
+              lastWeight,
+              exerciseType: 'compound'
+            });
+            
+            const suggestion = await progressionService.getProgressionSuggestion(
+              user.id,
+              lastWeight,
+              'compound' // You might want to determine this based on exercise data
+            );
+            
+            console.log('Raw suggestion response:', suggestion);
+            
+            if (suggestion && suggestion.suggested_load !== undefined) {
+              progressionSuggestion = {
+                originalWeight: lastWeight,
+                suggestedWeight: suggestion.suggested_load,
+                reason: suggestion.reason || '',
+                readiness: suggestion.readiness_index || 0.5
+              };
+              console.log('Created progressionSuggestion object:', progressionSuggestion);
+              
+              // Update default sets with suggested weight
+              if (suggestion.suggested_load > 0) {
+                defaultSets.forEach(set => {
+                  if (set.type !== 'Warmup') {
+                    set.weight = suggestion.suggested_load.toString();
+                  }
+                });
+              }
+            }
+          }
+        } catch (error) {
+          console.error('Error fetching progression suggestion:', error);
+        }
+        
+        workout.initializeExercise(exerciseId, exerciseName, defaultSets, progressionSuggestion);
+        setSets(defaultSets);
+      }
+    };
     
-    const savedExerciseData = workout.getExerciseData(exerciseId);
-    if (savedExerciseData) {
-      setSets(savedExerciseData.sets);
-    } else {
-      const defaultSets = getDefaultSets();
-      workout.initializeExercise(exerciseId, exerciseName, defaultSets);
-      setSets(defaultSets);
-    }
+    initializeExerciseWithProgression();
   }, [exerciseId, exerciseName]);
 
   // Fetch detailed exercise data for explanations
@@ -195,6 +307,64 @@ export default function ExerciseTrackScreen() {
   useEffect(() => {
     workout.updateExerciseSets(exerciseId, sets);
   }, [sets, exerciseId]);
+
+  // Handle navigation to next exercise (NOT completion)
+  const handleNextExercise = () => {
+    const nextIndex = currentExerciseIndex + 1;
+    
+    // Navigate to next exercise
+    if (nextIndex < routineExercises.length) {
+      const nextExercise = routineExercises[nextIndex];
+      navigation.navigate('ExerciseTrack', {
+        exerciseId: nextExercise.id,
+        exerciseName: nextExercise.name,
+        routineId: routineId,
+      });
+    } else {
+      // Shouldn't happen since this button only shows for non-last exercises
+      console.warn('handleNextExercise called on last exercise');
+    }
+  };
+
+  // SEPARATE function to handle workout completion - EXACT SAME AS 운동 종료 BUTTON
+  const handleCompleteWorkout = async () => {
+    console.log('🏁 COMPLETE WORKOUT button pressed!');
+    
+    try {
+      // Save workout first
+      const workoutData = await saveWorkoutToHistory(workout.state);
+      // Then end workout and navigate to completion screen
+      workout.endWorkout();
+      if (workoutData && workoutData.id) {
+        navigation.navigate('WorkoutComplete', { workoutId: workoutData.id });
+      } else {
+        navigation.navigate('HomeScreen');
+      }
+    } catch (error) {
+      console.error('Error ending workout:', error);
+      // Even if save fails, still end and navigate
+      workout.endWorkout();
+      navigation.navigate('HomeScreen');
+    }
+  };
+
+  // Handle navigation to previous exercise
+  const handlePreviousExercise = () => {
+    const prevIndex = currentExerciseIndex - 1;
+    
+    if (prevIndex >= 0) {
+      // Navigate to previous exercise
+      const prevExercise = routineExercises[prevIndex];
+      navigation.navigate('ExerciseTrack', {
+        exerciseId: prevExercise.id,
+        exerciseName: prevExercise.name,
+        routineId: routineId,
+      });
+    } else {
+      // This is the first exercise, go back to routine
+      navigation.goBack();
+    }
+  };
 
   const updateSet = (setId: string, field: 'weight' | 'reps' | 'rpe' | 'notes', value: string | number) => {
     setSets(prevSets => 
@@ -362,7 +532,9 @@ export default function ExerciseTrackScreen() {
         </TouchableOpacity>
         <View style={styles.headerCenter}>
           <Text style={styles.headerTitle}>{exerciseName}</Text>
-          <Text style={styles.headerSubtitle}>1/5</Text>
+          <Text style={styles.headerSubtitle}>
+            {currentExerciseIndex + 1}/{routineExercises.length}
+          </Text>
         </View>
         <View style={styles.headerRight}>
           <TouchableOpacity 
@@ -406,6 +578,36 @@ export default function ExerciseTrackScreen() {
             </View>
           </View>
         </View>
+
+        {(() => {
+          const exerciseData = workout.getExerciseData(exerciseId);
+          console.log('ExerciseTrackScreen - Checking progression data:', {
+            exerciseId,
+            hasExerciseData: !!exerciseData,
+            hasProgressionSuggestion: !!(exerciseData?.progressionSuggestion),
+            progressionSuggestion: exerciseData?.progressionSuggestion
+          });
+          
+          if (!exerciseData || !exerciseData.progressionSuggestion) {
+            console.log('No progression suggestion to display');
+            return null;
+          }
+          const { originalWeight, suggestedWeight, reason, readiness } = exerciseData.progressionSuggestion;
+          console.log('Rendering ProgressionIndicator with:', {
+            originalWeight,
+            suggestedWeight,
+            reason,
+            readiness
+          });
+          return (
+            <ProgressionIndicator
+              originalWeight={originalWeight}
+              suggestedWeight={suggestedWeight}
+              reason={reason}
+              readiness={readiness}
+            />
+          );
+        })()}
 
         {/* Sets Table */}
         <View style={styles.setsSection}>
@@ -605,26 +807,44 @@ export default function ExerciseTrackScreen() {
       {/* Bottom Navigation */}
       <View style={styles.bottomNavigation}>
         <TouchableOpacity 
-          style={styles.navButton}
-          onPress={() => navigation.goBack()}
+          style={[styles.navButton, currentExerciseIndex === 0 && styles.navButtonDisabled]}
+          onPress={handlePreviousExercise}
+          disabled={currentExerciseIndex === 0}
         >
-          <Icon name="chevron-left" size={24} color={Colors.text} />
-          <Text style={styles.navButtonText}>이전 운동</Text>
+          <Icon name="chevron-left" size={24} color={currentExerciseIndex === 0 ? Colors.textSecondary : Colors.text} />
+          <Text style={[styles.navButtonText, currentExerciseIndex === 0 && styles.navButtonTextDisabled]}>이전 운동</Text>
         </TouchableOpacity>
 
         <View style={styles.navCenter}>
           <Text style={styles.navCenterText}>
             {completedSets.length}/{sets.length} 세트 완료
           </Text>
+          <Text style={styles.navCenterSubtext}>
+            {currentExerciseIndex + 1}/{routineExercises.length} 운동
+          </Text>
         </View>
 
-        <TouchableOpacity 
-          style={styles.navButton}
-          onPress={() => navigation.goBack()}
-        >
-          <Text style={styles.navButtonText}>다음 운동</Text>
-          <Icon name="chevron-right" size={24} color={Colors.text} />
-        </TouchableOpacity>
+        {currentExerciseIndex >= routineExercises.length - 1 && routineExercises.length > 0 ? (
+          // SEPARATE 완료 BUTTON - Only appears on last exercise
+          <TouchableOpacity 
+            style={[styles.navButton, styles.completeButton]}
+            onPress={handleCompleteWorkout}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.navButtonText, styles.completeButtonText]}>완료</Text>
+            <Icon name="check-circle" size={24} color="#FFFFFF" />
+          </TouchableOpacity>
+        ) : (
+          // REGULAR 다음 운동 BUTTON - For navigation between exercises
+          <TouchableOpacity 
+            style={styles.navButton}
+            onPress={handleNextExercise}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.navButtonText}>다음 운동</Text>
+            <Icon name="chevron-right" size={24} color={Colors.text} />
+          </TouchableOpacity>
+        )}
       </View>
 
       {/* Exercise Explanation Modal */}
@@ -710,7 +930,7 @@ export default function ExerciseTrackScreen() {
                 <Text style={styles.modalSectionTitle}>운동 방법</Text>
                 {exerciseData.instructions.korean.map((instruction, index) => (
                   <View key={index} style={styles.modalInstructionItem}>
-                    <Text style={styles.modalInstructionNumber}>{index + 1}.</Text>
+                    <Text style={styles.modalInstructionNumber}>{`${index + 1}.`}</Text>
                     <Text style={styles.modalInstructionText}>{instruction}</Text>
                   </View>
                 ))}
@@ -1151,6 +1371,13 @@ const styles = StyleSheet.create({
     color: Colors.text,
     fontWeight: '600',
   },
+  navButtonDisabled: {
+    opacity: 0.5,
+  },
+  navButtonTextDisabled: {
+    color: Colors.textSecondary,
+    opacity: 0.5,
+  },
   navCenter: {
     flex: 1,
     alignItems: 'center',
@@ -1159,6 +1386,24 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.textSecondary,
     fontWeight: '500',
+  },
+  navCenterSubtext: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    fontWeight: '400',
+    marginTop: 2,
+  },
+  completeButton: {
+    backgroundColor: Colors.success,
+    elevation: 3,
+    shadowColor: Colors.success,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+  },
+  completeButtonText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
   },
   finishButton: {
     backgroundColor: Colors.success,

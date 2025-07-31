@@ -128,14 +128,14 @@ Weekly distribution: ${weeklyData.map(d => `${d.x}:${d.y}`).join(', ')}
         {workoutHistory.slice(0, 5).map((workout, index) => (
           <View key={index} style={styles.workoutCard}>
             <Text style={styles.workoutDate}>
-              {new Date(workout.date).toLocaleDateString('ko-KR')} - {workout.name}
+              {`${new Date(workout.date).toLocaleDateString('ko-KR')} - ${workout.name}`}
             </Text>
             <Text style={styles.workoutDetail}>
-              운동 시간: {workout.duration}분 | 운동 수: {workout.exercises.length}
+              {`운동 시간: ${workout.duration}분 | 운동 수: ${workout.exercises.length}`}
             </Text>
             {workout.exercises.map((exercise: any, idx: number) => (
               <Text key={idx} style={styles.exerciseText}>
-                • {exercise.name}: {exercise.sets.length}세트
+{`• ${exercise.name}: ${exercise.sets.length}세트`}
               </Text>
             ))}
           </View>

@@ -180,7 +180,7 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
             <Text style={styles.sectionTitle}>운동 방법</Text>
             {exercise.instructions.korean.map((instruction, index) => (
               <View key={index} style={styles.instructionItem}>
-                <Text style={styles.instructionNumber}>{index + 1}.</Text>
+                <Text style={styles.instructionNumber}>{`${index + 1}.`}</Text>
                 <Text style={styles.instructionText}>{instruction}</Text>
               </View>
             ))}

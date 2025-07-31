@@ -130,7 +130,7 @@ export default function CreateWorkoutScreen({ navigation, route }: CreateWorkout
                 <View style={styles.exerciseInfo}>
                   <Text style={styles.exerciseName}>{exercise.exerciseName}</Text>
                   <Text style={styles.exerciseDetails}>
-                    {exercise.muscleGroup} • {exercise.difficulty}
+                    {`${exercise.muscleGroup} • ${exercise.difficulty}`}
                   </Text>
                 </View>
                 <TouchableOpacity

@@ -418,7 +418,7 @@ export default function RoutineManagementScreen() {
           ))}
         </View>
 
-        <View style={{ height: 20 }} />
+        <View style={{ height: 20 }} />{/* Spacer */}
       </ScrollView>
       )}
 

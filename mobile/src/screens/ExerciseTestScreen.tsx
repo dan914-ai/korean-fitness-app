@@ -79,7 +79,7 @@ export const ExerciseTestScreen: React.FC = () => {
       <View style={styles.header}>
         <Text style={styles.title}>운동 GIF 테스트</Text>
         <Text style={styles.subtitle}>
-          총 {EXERCISE_DATABASE.length}개 운동 (GIF 있음: {EXERCISE_DATABASE.filter(e => e.media?.gifUrl && !e.media?.gifUnavailable).length}개)
+          {`총 ${EXERCISE_DATABASE.length}개 운동 (GIF 있음: ${EXERCISE_DATABASE.filter(e => e.media?.gifUrl && !e.media?.gifUnavailable).length}개)`}
         </Text>
         <Text style={styles.info}>
           Supabase GIF 사용 중 (fallback: InspireUSA)

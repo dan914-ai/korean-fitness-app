@@ -338,14 +338,14 @@ export default function ActiveWorkoutScreen({ navigation, route }: ActiveWorkout
           </Text>
           <Text style={styles.exerciseName}>{currentExercise.exercise.exerciseName}</Text>
           <Text style={styles.exerciseDetails}>
-            {currentExercise.exercise.muscleGroup} • {currentExercise.exercise.difficulty}
+            {`${currentExercise.exercise.muscleGroup} • ${currentExercise.exercise.difficulty}`}
           </Text>
           
           {previousData && previousData.sets.length > 0 && (
             <View style={styles.previousWorkoutInfo}>
               <Text style={styles.previousWorkoutTitle}>이전 운동 기록</Text>
               <Text style={styles.previousWorkoutText}>
-                최대 무게: {previousData.maxWeight}kg • 총 볼륨: {previousData.totalVolume.toLocaleString()}kg
+                {`최대 무게: ${previousData.maxWeight}kg • 총 볼륨: ${previousData.totalVolume.toLocaleString()}kg`}
               </Text>
             </View>
           )}
@@ -617,7 +617,7 @@ function RestTimerModal({ visible, restTimer, onClose, onSkip, onAddTime, fadeAn
         <Text style={styles.restTitle}>휴식 시간</Text>
         <View style={styles.timerCircle}>
           <Text style={styles.restTimer}>
-            {Math.floor(restTimer.seconds / 60)}:{(restTimer.seconds % 60).toString().padStart(2, '0')}
+            {`${Math.floor(restTimer.seconds / 60)}:${(restTimer.seconds % 60).toString().padStart(2, '0')}`}
           </Text>
           <Animated.View 
             style={[
@@ -716,7 +716,7 @@ function ExerciseSelectionModal({ visible, onClose, onSelectExercise }: Exercise
                 <View>
                   <Text style={styles.exerciseItemName}>{exercise.exerciseName}</Text>
                   <Text style={styles.exerciseItemDetails}>
-                    {exercise.muscleGroup} • {exercise.equipment || '맨몸'}
+                    {`${exercise.muscleGroup} • ${exercise.equipment || '맨몸'}`}
                   </Text>
                 </View>
                 <Text style={styles.exerciseItemAdd}>추가</Text>

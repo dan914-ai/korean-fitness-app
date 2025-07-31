@@ -447,7 +447,7 @@ export default function InBodyScreen({ navigation }: InBodyScreenProps) {
                 {new Date(record.date).toLocaleDateString('ko-KR')}
               </Text>
               <Text style={styles.recordStats}>
-                체중 {record.weight}kg • BMI {record.bmi.toFixed(1)} • 체지방 {record.bodyFatPercentage}%
+                {`체중 ${record.weight}kg • BMI ${record.bmi.toFixed(1)} • 체지방 ${record.bodyFatPercentage}%`}
               </Text>
             </View>
             <Icon name="arrow-forward-ios" size={16} color={Colors.textLight} />

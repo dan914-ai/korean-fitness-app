@@ -14,6 +14,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../../navigation/types';
 import { getWorkoutById, WorkoutHistoryItem } from '../../utils/workoutHistory';
 import storageService from '../../services/storage.service';
+import { supabase } from '../../config/supabase';
+import RPEModal from '../../components/RPEModal';
 
 type WorkoutCompleteScreenProps = {
   navigation: StackNavigationProp<HomeStackParamList, 'WorkoutComplete'>;
@@ -29,10 +31,26 @@ export default function WorkoutCompleteScreen() {
   const [isLoading, setIsLoading] = useState(true);
   const [rating, setRating] = useState(0);
   const [showRating, setShowRating] = useState(true);
+  const [showRPEModal, setShowRPEModal] = useState(false);
+  const [userId, setUserId] = useState<string | null>(null);
 
   useEffect(() => {
     loadWorkoutData();
+    getUserId();
   }, [workoutId]);
+
+  useEffect(() => {
+    // Show RPE modal after workout data is loaded
+    if (workout && userId && !showRating) {
+      setShowRPEModal(true);
+    }
+  }, [workout, userId, showRating]);
+
+  const getUserId = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    console.log('WorkoutCompleteScreen - User:', user);
+    if (user) setUserId(user.id);
+  };
 
   const loadWorkoutData = async () => {
     try {
@@ -67,6 +85,7 @@ export default function WorkoutCompleteScreen() {
 
   const handleRating = (stars: number) => {
     setRating(stars);
+    setShowRating(false); // This will trigger the useEffect to show RPE modal
   };
 
   const handleShare = async () => {
@@ -164,6 +183,16 @@ export default function WorkoutCompleteScreen() {
           <Text style={styles.ratingText}>운동을 마치며 느낀 점을 메모해보세요.</Text>
         </View>
 
+        {/* Test Button for RPE Modal */}
+        {userId && (
+          <TouchableOpacity 
+            style={[styles.shareButton, { marginBottom: 10 }]} 
+            onPress={() => setShowRPEModal(true)}
+          >
+            <Text style={styles.shareButtonText}>Test RPE Modal</Text>
+          </TouchableOpacity>
+        )}
+
         {/* Bottom Buttons */}
         <View style={styles.bottomButtons}>
           <TouchableOpacity style={styles.shareButton} onPress={handleShare}>
@@ -177,6 +206,19 @@ export default function WorkoutCompleteScreen() {
           </TouchableOpacity>
         </View>
       </View>
+
+      {/* RPE Modal */}
+      {userId && workout && (
+        <RPEModal 
+          visible={showRPEModal}
+          onClose={() => setShowRPEModal(false)}
+          workoutData={{
+            ...workout,
+            exercises: workout.exercises || []
+          }}
+          userId={userId}
+        />
+      )}
     </SafeAreaView>
   );
 }

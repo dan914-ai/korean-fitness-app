@@ -13,6 +13,8 @@ import { useLoading } from '../../components/common/LoadingIndicator';
 import { HomeScreenSkeleton } from '../../components/common/SkeletonLoaders';
 import { LOADING_IDS } from '../../services/loading.service';
 import { getWorkoutHistory } from '../../utils/workoutHistory';
+import DOMSSurveyModal from '../../components/DOMSSurveyModal';
+import { supabase } from '../../config/supabase';
 
 const { width } = Dimensions.get('window');
 
@@ -28,6 +30,8 @@ export default function HomeScreen() {
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const { isLoadingId, withLoading } = useLoading();
   const [recentWorkouts, setRecentWorkouts] = useState<any[]>([]);
+  const [showDOMSSurvey, setShowDOMSSurvey] = useState(false);
+  const [userId, setUserId] = useState<string | null>(null);
   const [weeklyProgress, setWeeklyProgress] = useState([
     { day: '월', completed: true },
     { day: '화', completed: true },
@@ -42,7 +46,61 @@ export default function HomeScreen() {
     const date = new Date();
     const koreanDate = `${date.getMonth() + 1}월 ${date.getDate()}일`;
     setCurrentDate(koreanDate);
+    
+    // Get user ID and check DOMS survey
+    getUserId();
   }, []);
+
+  const getUserId = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    console.log('HomeScreen - User:', user);
+    if (user) {
+      setUserId(user.id);
+      checkDOMSSurvey();
+    } else {
+      console.log('No user found - DOMS survey will not show');
+    }
+  };
+
+  const testLogin = async () => {
+    console.log('Attempting login...');
+    // Prompt for password since user already exists
+    const password = prompt('Enter your password for dannyboy0914@gmail.com:');
+    
+    if (!password) {
+      alert('Password is required');
+      return;
+    }
+    
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: 'dannyboy0914@gmail.com',
+      password: password
+    });
+    
+    if (error) {
+      console.error('Login error:', error);
+      alert('Login failed: ' + error.message);
+    } else {
+      console.log('Successfully logged in:', data);
+      alert('Login successful!');
+      getUserId(); // Refresh user ID
+    }
+  };
+
+  const checkDOMSSurvey = async () => {
+    const today = new Date().toISOString().split('T')[0];
+    const lastSurvey = await storageService.getGenericItem('lastDOMSSurvey');
+    console.log('DOMS Survey Check - Today:', today, 'Last Survey:', lastSurvey);
+    
+    if (lastSurvey !== today) {
+      // Show DOMS survey modal for morning check-in
+      console.log('Showing DOMS survey modal');
+      // Delay showing modal to ensure screen is fully loaded
+      setTimeout(() => {
+        setShowDOMSSurvey(true);
+      }, 1000);
+    }
+  };
 
   // Load user routines when screen comes into focus
   useFocusEffect(
@@ -108,6 +166,22 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Auth Status Banner */}
+        <View style={[styles.authBanner, { backgroundColor: userId ? '#4CAF50' : '#FF5252' }]}>
+          <Text style={styles.authBannerText}>{userId ? `✓ Logged in as: ${userId.substring(0, 8)}...` : '✗ Not logged in - Progression features disabled'}</Text>
+        </View>
+
+        {/* Test Login Button - Only show when not logged in */}
+        {!userId && (
+          <TouchableOpacity 
+            style={[styles.quickActionButton, { backgroundColor: '#2196F3', margin: 10 }]} 
+            onPress={testLogin}
+          >
+            <Icon name="login" size={24} color="#FFFFFF" />
+            <Text style={styles.quickActionText}>Test Login</Text>
+          </TouchableOpacity>
+        )}
+
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.headerLeft}>
@@ -116,7 +190,7 @@ export default function HomeScreen() {
           </View>
           <TouchableOpacity 
             style={styles.notificationButton}
-            onPress={() => navigation.navigate('소셜' as any, { screen: 'Notifications' })}
+            onPress={() => navigation.navigate('Notifications')}
           >
             <Icon name="notifications" size={24} color={Colors.text} />
             <View style={styles.notificationBadge} />
@@ -179,6 +253,17 @@ export default function HomeScreen() {
             </TouchableOpacity>
           </ScrollView>
         </View>
+
+        {/* Test Button for DOMS Survey */}
+        {userId && (
+          <TouchableOpacity 
+            style={[styles.quickActionButton, { backgroundColor: Colors.warning, marginBottom: 10 }]} 
+            onPress={() => setShowDOMSSurvey(true)}
+          >
+            <Icon name="healing" size={24} color="#FFFFFF" />
+            <Text style={styles.quickActionText}>Test DOMS Survey</Text>
+          </TouchableOpacity>
+        )}
 
         {/* Quick Actions */}
         <View style={styles.quickActionsContainer}>
@@ -257,10 +342,10 @@ export default function HomeScreen() {
                   <View style={styles.workoutInfo}>
                     <Text style={styles.workoutTitle}>{workout.name}</Text>
                     <Text style={styles.workoutDate}>
-                      {new Date(workout.date).toLocaleDateString('ko-KR', { 
+                      {`${new Date(workout.date).toLocaleDateString('ko-KR', { 
                         month: 'long', 
                         day: 'numeric' 
-                      })} • {workout.duration}분
+                      })} • ${workout.duration}분`}
                     </Text>
                     <View style={styles.workoutExercises}>
                       {workout.exercises.slice(0, 2).map((exercise: any, idx: number) => (
@@ -349,8 +434,17 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
 
-        <View style={{ height: 20 }} />
+        <View style={{ height: 20 }} />{/* Spacer */}
       </ScrollView>
+
+      {/* DOMS Survey Modal */}
+      {userId && (
+        <DOMSSurveyModal
+          visible={showDOMSSurvey}
+          onClose={() => setShowDOMSSurvey(false)}
+          userId={userId}
+        />
+      )}
     </SafeAreaView>
   );
 }
@@ -359,6 +453,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  authBanner: {
+    padding: 10,
+    alignItems: 'center',
+  },
+  authBannerText: {
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: 12,
   },
   header: {
     flexDirection: 'row',

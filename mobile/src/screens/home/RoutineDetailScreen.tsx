@@ -27,6 +27,9 @@ import ExercisePickerSheet from '../../components/workout/ExercisePickerSheet';
 import { mockRoutines, Routine, Exercise as ExerciseType } from '../../data/mockRoutines';
 import storageService from '../../services/storage.service';
 import { thumbnailService } from '../../services/thumbnail.service';
+import progressionService from '../../services/progression.service';
+import { supabase } from '../../config/supabase';
+import { getLastExerciseWeight } from '../../utils/workoutHistory';
 
 type RoutineDetailScreenProps = {
   navigation: StackNavigationProp<HomeStackParamList, 'RoutineDetail'>;
@@ -126,6 +129,23 @@ export default function RoutineDetailScreen() {
   const [routineData, setRoutineData] = useState<Routine | null>(null);
   const [loading, setLoading] = useState(true);
   const [showDeleteMessage, setShowDeleteMessage] = useState('');
+  const [userId, setUserId] = useState<string | null>(null);
+  const [progressionSuggestions, setProgressionSuggestions] = useState<Record<string, {
+    load: number;
+    reason: string;
+    readiness: number;
+  }>>({});
+
+  // Get user ID on mount
+  React.useEffect(() => {
+    const getUserId = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setUserId(user.id);
+      }
+    };
+    getUserId();
+  }, []);
 
   // Load routine data from either mock data or user-created routines
   React.useEffect(() => {
@@ -206,18 +226,19 @@ export default function RoutineDetailScreen() {
   };
 
   const handleExerciseTap = (exercise: Exercise) => {
-    // Start new workout session if not active
-    if (!workout.state.isWorkoutActive) {
-      workout.startWorkout(routineId, routineName);
-    }
-    
-    // Navigate to workout session manager
-    navigation.navigate('WorkoutSession', {
-      routineId: routineId,
-    });
+    // Show exercise details instead of starting workout tracking
+    // This prevents auto-timer starts and preserves routine context
+    Alert.alert(
+      exercise.name,
+      `${exercise.sets}세트 × ${exercise.reps}회\n휴식시간: ${exercise.restTime}\n\n타겟 근육: ${exercise.targetMuscles.join(', ')}`,
+      [
+        { text: '확인', style: 'default' }
+      ]
+    );
   };
 
   const handleStartWorkout = () => {
+    console.log('handleStartWorkout called, showing confirmation sheet');
     setShowConfirmationSheet(true);
   };
 
@@ -278,11 +299,81 @@ export default function RoutineDetailScreen() {
   const handleEditRoutine = () => {
     // For now, show a message that edit functionality is coming soon
     if (Platform.OS === 'web') {
-      setShowDeleteMessage('루틴 편집 기능은 공 추가됩니다.');
+      setShowDeleteMessage('루틴 편집 기능은 곧 추가됩니다.');
       setTimeout(() => setShowDeleteMessage(''), 3000);
     } else {
-      Alert.alert('알림', '루틴 편집 기능은 공 추가됩니다.');
+      Alert.alert('알림', '루틴 편집 기능은 곧 추가됩니다.');
     }
+  };
+
+  const getProgressionSuggestions = async () => {
+    if (!userId) {
+      console.log('No userId, skipping progression suggestions');
+      return {};
+    }
+    
+    console.log('Getting progression suggestions for user:', userId);
+    const suggestions: Record<string, {
+      load: number;
+      reason: string;
+      readiness: number;
+    }> = {};
+    
+    for (const exercise of exercises) {
+      try {
+        // Get actual last weight from workout history instead of routine template
+        const lastWeight = await getLastExerciseWeight(exercise.id);
+        const exerciseType = exercise.targetMuscles?.length > 1 ? 'compound' : 'isolation';
+        
+        console.log(`Getting suggestion for ${exercise.name}, last weight from history: ${lastWeight}kg`);
+        
+        const suggestion = await progressionService.getProgressionSuggestion(
+          userId,
+          lastWeight,
+          exerciseType
+        );
+        
+        console.log(`Suggestion for ${exercise.name}:`, suggestion);
+        
+        if (suggestion && typeof suggestion.suggested_load === 'number') {
+          suggestions[exercise.id] = {
+            load: suggestion.suggested_load,
+            reason: suggestion.reason || '',
+            readiness: (suggestion as any).readiness_index || 0
+          };
+          console.log(`✅ Will suggest ${suggestion.suggested_load}kg for ${exercise.name} (was ${lastWeight}kg) - ${suggestion.reason}`);
+        }
+      } catch (error) {
+        console.error(`Failed to get suggestion for ${exercise.name}:`, error);
+      }
+    }
+    
+    console.log('All progression suggestions:', suggestions);
+    setProgressionSuggestions(suggestions);
+    
+    // Show summary if there are suggestions
+    if (Object.keys(suggestions).length > 0) {
+      const hasChanges = Object.values(suggestions).some(s => 
+        s.reason !== '→ Normal recovery, maintain weight'
+      );
+      
+      if (hasChanges) {
+        const summaryText = Object.entries(suggestions)
+          .map(([id, s]) => {
+            const exercise = exercises.find(e => e.id === id);
+            return `${exercise?.name}: ${s.reason}`;
+          })
+          .join('\n');
+        
+        Alert.alert(
+          'Today\'s Progression Suggestions',
+          `Based on your recovery (${(suggestions[Object.keys(suggestions)[0]].readiness * 10).toFixed(1)}/10):\n\n${summaryText}`,
+          [{ text: 'Got it!', style: 'default' }]
+        );
+      }
+    }
+    
+    return suggestions;
   };
 
   const confirmStartWorkout = async () => {
@@ -291,21 +382,70 @@ export default function RoutineDetailScreen() {
       console.log('Starting workout with:', { routineId, routineName });
       console.log('Exercises to initialize:', exercises);
       
+      let currentSuggestions = progressionSuggestions;
+      
+      // Get progression suggestions if user is logged in
+      if (userId) {
+        console.log('Getting fresh progression suggestions...');
+        currentSuggestions = await getProgressionSuggestions();
+        console.log('Fresh suggestions received:', currentSuggestions);
+      }
+      
       // Start the workout
       workout.startWorkout(routineId, routineName);
       
       // Initialize all exercises from the routine
-      exercises.forEach((exercise, index) => {
+      for (let index = 0; index < exercises.length; index++) {
+        const exercise = exercises[index];
+        // Get actual last weight from workout history
+        const lastWeight = await getLastExerciseWeight(exercise.id);
+        
+        // Use progression suggestion if available
+        const suggestion = currentSuggestions[exercise.id];
+        const originalWeight = lastWeight > 0 ? lastWeight.toString() : '';
+        const defaultWeight = suggestion 
+          ? suggestion.load.toString() 
+          : originalWeight;
+        
+        console.log(`📊 Looking for suggestion for ${exercise.name} with ID ${exercise.id}`);
+        console.log(`📊 Available suggestions:`, Object.keys(currentSuggestions));
+        console.log(`📊 Suggestion found:`, suggestion);
+        
+        if (suggestion) {
+          console.log(`📊 Using suggested weight for ${exercise.name}: ${suggestion.load}kg (was ${lastWeight}kg) - ${suggestion.reason}`);
+          
+          // Show alert with suggestion info  
+          if (suggestion.reason && suggestion.reason !== '→ Normal recovery, maintain weight') {
+            setTimeout(() => {
+              Alert.alert(
+                'Weight Suggestion',
+                `${exercise.name}: ${suggestion.reason}\n\nSuggested: ${suggestion.load}kg (was ${lastWeight}kg)`,
+                [{ text: 'OK' }]
+              );
+            }, 100);
+          }
+        } else {
+          console.log(`📊 No suggestion for ${exercise.name}, using last weight: ${lastWeight}kg`);
+        }
+        
         const defaultSets = Array.from({ length: exercise.sets }, (_, i) => ({
           id: (i + 1).toString(),
-          weight: exercise.weight?.replace('kg', '') || '',
+          weight: defaultWeight,
           reps: exercise.reps.toString().split('-')[1] || exercise.reps.toString().split('-')[0] || '10',
           completed: false,
           type: i === 0 ? 'Warmup' as const : 'Normal' as const,
         }));
         
-        workout.initializeExercise(exercise.id, exercise.name, defaultSets);
-      });
+        // Create progression suggestion object
+        const progressionSuggestion = suggestion ? {
+          originalWeight: lastWeight,
+          suggestedWeight: suggestion.load,
+          reason: suggestion.reason,
+          readiness: suggestion.readiness || 0.5
+        } : undefined;
+
+        workout.initializeExercise(exercise.id, exercise.name, defaultSets, progressionSuggestion);
+      }
       
       console.log('Workout started with exercises, navigating to WorkoutSession');
       navigation.navigate('WorkoutSession', {
@@ -375,13 +515,12 @@ export default function RoutineDetailScreen() {
 
   return (
     <SafeAreaView style={styles.safeContainer}>
-      {/* Delete Message for Web */}
-      {showDeleteMessage && Platform.OS === 'web' && (
+      {showDeleteMessage && Platform.OS === 'web' ? (
         <View style={styles.deleteMessageBanner}>
           <Icon name="info" size={24} color="#FFFFFF" />
           <Text style={styles.deleteMessageText}>{showDeleteMessage}</Text>
         </View>
-      )}
+      ) : null}
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity 
@@ -394,15 +533,14 @@ export default function RoutineDetailScreen() {
           <Text style={styles.headerTitle}>{routineData.name}</Text>
           <Text style={styles.headerSubtitle}>{routineData.exercises.length}개 운동</Text>
         </View>
-        {/* Only show delete button for user-created routines */}
-        {!mockRoutines[routineId] && (
+        {!mockRoutines[routineId] ? (
           <TouchableOpacity 
             style={styles.deleteButton}
             onPress={handleDeleteRoutine}
           >
             <Icon name="delete" size={24} color={Colors.error} />
           </TouchableOpacity>
-        )}
+        ) : null}
       </View>
 
       <View style={styles.container}>
@@ -420,9 +558,7 @@ export default function RoutineDetailScreen() {
             </View>
             <View style={styles.statItem}>
               <Icon name="trending-up" size={20} color={getDifficultyColor(routineData.difficulty)} />
-              <Text style={[styles.statText, { color: getDifficultyColor(routineData.difficulty) }]}>
-                {getDifficultyText(routineData.difficulty)}
-              </Text>
+              <Text style={[styles.statText, { color: getDifficultyColor(routineData.difficulty) }]}>{getDifficultyText(routineData.difficulty)}</Text>
             </View>
           </View>
           <Text style={styles.routineDescription}>{routineData.description}</Text>
@@ -481,9 +617,7 @@ export default function RoutineDetailScreen() {
                 <View style={styles.exerciseHeader}>
                   <Text style={styles.exerciseName}>{exercise.name}</Text>
                   <View style={[styles.difficultyBadge, { backgroundColor: getDifficultyColor(exercise.difficulty) + '20' }]}>
-                    <Text style={[styles.difficultyText, { color: getDifficultyColor(exercise.difficulty) }]}>
-                      {getDifficultyText(exercise.difficulty)}
-                    </Text>
+                    <Text style={[styles.difficultyText, { color: getDifficultyColor(exercise.difficulty) }]}>{getDifficultyText(exercise.difficulty)}</Text>
                   </View>
                 </View>
                 
@@ -496,12 +630,12 @@ export default function RoutineDetailScreen() {
                     <Icon name="repeat" size={16} color={Colors.textSecondary} />
                     <Text style={styles.exerciseDetailText}>{exercise.reps}회</Text>
                   </View>
-                  {exercise.weight && (
+                  {exercise.weight ? (
                     <View style={styles.exerciseDetailItem}>
                       <Icon name="line-weight" size={16} color={Colors.textSecondary} />
                       <Text style={styles.exerciseDetailText}>{exercise.weight}</Text>
                     </View>
-                  )}
+                  ) : null}
                   <View style={styles.exerciseDetailItem}>
                     <Icon name="schedule" size={16} color={Colors.textSecondary} />
                     <Text style={styles.exerciseDetailText}>{exercise.restTime}</Text>
@@ -573,10 +707,7 @@ export default function RoutineDetailScreen() {
             <View style={styles.sheetHandle} />
             
             <Text style={styles.confirmationTitle}>운동을 시작하시겠습니까?</Text>
-            <Text style={styles.confirmationSubtitle}>
-              {exercises.length}개 운동 • 예상 시간 {routineData.duration}
-            </Text>
-            
+            <Text style={styles.confirmationSubtitle}>{`${exercises.length}개 운동 • 예상 시간 ${routineData.duration}`}</Text>
             <View style={styles.confirmationInfo}>
               <View style={styles.confirmationItem}>
                 <Icon name="fitness-center" size={20} color={Colors.primary} />

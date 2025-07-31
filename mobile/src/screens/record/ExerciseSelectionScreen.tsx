@@ -153,7 +153,7 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
           <View style={styles.exerciseInfo}>
             <Text style={styles.exerciseName}>{item.exerciseName}</Text>
             <Text style={styles.exerciseDetails}>
-              {item.muscleGroup} • {item.difficulty}
+              {`${item.muscleGroup} • ${item.difficulty}`}
             </Text>
             {item.equipment && (
               <Text style={styles.exerciseEquipment}>{item.equipment}</Text>

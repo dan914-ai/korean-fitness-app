@@ -276,6 +276,28 @@ class StorageService {
     await Promise.all(keys.map(key => this.removeItem(key)));
   }
 
+  // Public method for generic key-value storage
+  async setGenericItem(key: string, value: any): Promise<void> {
+    try {
+      const jsonValue = JSON.stringify(value);
+      await AsyncStorage.setItem(key, jsonValue);
+    } catch (error) {
+      console.error(`Error saving ${key}:`, error);
+      throw error;
+    }
+  }
+
+  // Public method for generic key-value retrieval
+  async getGenericItem(key: string, defaultValue: any = null): Promise<any> {
+    try {
+      const jsonValue = await AsyncStorage.getItem(key);
+      return jsonValue != null ? JSON.parse(jsonValue) : defaultValue;
+    } catch (error) {
+      console.error(`Error loading ${key}:`, error);
+      return defaultValue;
+    }
+  }
+
   async getStorageInfo(): Promise<{ [key: string]: number }> {
     const info: { [key: string]: number } = {};
     const keys = Object.values(STORAGE_KEYS);

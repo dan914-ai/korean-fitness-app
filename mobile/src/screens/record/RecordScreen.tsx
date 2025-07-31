@@ -258,7 +258,7 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
                   
                   <View style={styles.routineExercises}>
                     {routine.exercises.slice(0, 3).map((exercise, index) => (
-                      <Text key={index} style={styles.exerciseItem}>• {exercise}</Text>
+                      <Text key={index} style={styles.exerciseItem}>{`• ${exercise}`}</Text>
                     ))}
                     {routine.totalExercises > 3 && (
                       <Text style={styles.moreExercises}>

@@ -286,7 +286,7 @@ export default function AchievementsScreen({ navigation }: any) {
                 {achievement.achievementName}
               </Text>
               <Text style={styles.recentAchievementDate}>
-                {analyticsService.formatDate(achievement.earnedAt)} • {achievement.points} 포인트
+                {`${analyticsService.formatDate(achievement.earnedAt)} • ${achievement.points} 포인트`}
               </Text>
             </View>
           </View>

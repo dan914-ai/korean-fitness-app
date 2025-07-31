@@ -19,7 +19,7 @@ import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../../navigation/types';
 import { useWorkout } from '../../contexts/WorkoutContext';
-import DraggableFlatList, { RenderItemParams } from 'react-native-draggable-flatlist';
+// import DraggableFlatList, { RenderItemParams } from 'react-native-draggable-flatlist';
 import { saveWorkoutToHistory } from '../../utils/workoutHistory';
 import ExercisePickerSheet from '../../components/workout/ExercisePickerSheet';
 
@@ -45,7 +45,9 @@ export default function WorkoutSessionScreen() {
   const { routineId } = route.params;
   
   // Debug: Check if workout context is working
-  console.log('Workout context state:', workout?.state);
+  if (__DEV__) {
+    console.log('Workout context state:', workout?.state);
+  }
 
   const [showExerciseList, setShowExerciseList] = useState(false);
   const [isDragEnabled, setIsDragEnabled] = useState(true); // Debug flag
@@ -84,14 +86,18 @@ export default function WorkoutSessionScreen() {
   React.useEffect(() => {
     if (!startTime) return;
     
+    console.log('WorkoutSessionScreen: Setting up duration interval, startTime:', startTime);
     const interval = setInterval(() => {
       const now = new Date();
       const diff = Math.floor((now.getTime() - new Date(startTime).getTime()) / 1000);
       setDuration(diff);
     }, 1000);
 
-    return () => clearInterval(interval);
-  }, [startTime]);
+    return () => {
+      console.log('WorkoutSessionScreen: Cleaning up duration interval');
+      clearInterval(interval);
+    };
+  }, [startTime?.getTime()]); // Use getTime() to avoid reference changes
 
   const formatDuration = (seconds: number): string => {
     const hours = Math.floor(seconds / 3600);
@@ -203,7 +209,7 @@ export default function WorkoutSessionScreen() {
     );
   };
 
-  const renderExerciseItem = ({ item, drag, isActive }: RenderItemParams<ExerciseItem>) => {
+  const renderExerciseItem = ({ item, drag, isActive }: { item: ExerciseItem, drag: () => void, isActive: boolean }) => {
     return (
       <Pressable
         style={({pressed}) => [
@@ -254,7 +260,6 @@ export default function WorkoutSessionScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-
       {/* Header isolated from gesture handlers */}
       <View style={styles.headerWrapper}>
         <View style={styles.header}>
@@ -277,7 +282,6 @@ export default function WorkoutSessionScreen() {
             <Text style={styles.headerSubtitle}>{formatDuration(duration)}</Text>
           </View>
           
-          
           {/* Timer display */}
           <View style={styles.timerContainer}>
             <Icon name="timer" size={20} color={Colors.textSecondary} />
@@ -290,37 +294,34 @@ export default function WorkoutSessionScreen() {
       <View style={styles.contentWrapper}>
         {/* Progress Bar */}
         <View style={styles.progressContainer}>
-        <View style={styles.progressBar}>
-          <Animated.View 
-            style={[
-              styles.progressFill,
-              { width: `${progress * 100}%` }
-            ]} 
-          />
+          <View style={styles.progressBar}>
+            <Animated.View 
+              style={[
+                styles.progressFill,
+                { width: `${progress * 100}%` }
+              ]} 
+            />
+          </View>
+          <Text style={styles.progressText}>{`${completedExercises}/${totalExercises} 운동 완료`}</Text>
         </View>
-        <Text style={styles.progressText}>
-          {completedExercises}/{totalExercises} 운동 완료
-        </Text>
-      </View>
 
-      {/* Stats */}
-      <View style={styles.statsContainer}>
-        <View style={styles.statItem}>
-          <Icon name="fitness-center" size={20} color={Colors.primary} />
-          <Text style={styles.statValue}>{totalVolume.toLocaleString()}kg</Text>
-          <Text style={styles.statLabel}>총 볼륨</Text>
-        </View>
-        <View style={styles.statItem}>
-          <Icon name="repeat" size={20} color={Colors.warning} />
-          <Text style={styles.statValue}>
-            {exercises && exercises.length > 0 ? exercises.reduce((total, ex) => total + ex.sets.filter(s => s.completed).length, 0) : 0}
-          </Text>
-          <Text style={styles.statLabel}>완료 세트</Text>
-        </View>
-        <View style={styles.statItem}>
-          <Icon name="schedule" size={20} color={Colors.info} />
-          <Text style={styles.statValue}>{formatDuration(duration)}</Text>
-          <Text style={styles.statLabel}>운동 시간</Text>
+        {/* Stats */}
+        <View style={styles.statsContainer}>
+          <View style={styles.statItem}>
+            <Icon name="fitness-center" size={20} color={Colors.primary} />
+            <Text style={styles.statValue}>{totalVolume ? `${totalVolume.toLocaleString()}kg` : '0kg'}</Text>
+            <Text style={styles.statLabel}>총 볼륨</Text>
+          </View>
+          <View style={styles.statItem}>
+            <Icon name="repeat" size={20} color={Colors.warning} />
+            <Text style={styles.statValue}>{exercises && exercises.length > 0 ? exercises.reduce((total, ex) => total + ex.sets.filter(s => s.completed).length, 0) : 0}</Text>
+            <Text style={styles.statLabel}>완료 세트</Text>
+          </View>
+          <View style={styles.statItem}>
+            <Icon name="schedule" size={20} color={Colors.info} />
+            <Text style={styles.statValue}>{formatDuration(duration)}</Text>
+            <Text style={styles.statLabel}>운동 시간</Text>
+          </View>
         </View>
       </View>
 
@@ -342,25 +343,13 @@ export default function WorkoutSessionScreen() {
         </View>
 
         {exerciseItems.length > 0 ? (
-          <DraggableFlatList
-            data={exerciseItems}
-            renderItem={renderExerciseItem}
-            keyExtractor={(item) => item.id}
-            onDragBegin={() => setIsDragging(true)}
-            onDragEnd={({ data }) => {
-              const newOrder = data.map(item => item.id);
-              workout.reorderExercises(newOrder);
-              setIsDragging(false);
-            }}
-            contentContainerStyle={styles.listContent}
-            showsVerticalScrollIndicator={false}
-            activationDistance={20}
-            containerStyle={{flex: 1}}
-            simultaneousHandlers={[]}
-            autoscrollThreshold={50}
-            dragItemOverflow={false}
-            scrollEnabled={!isDragging}
-          />
+          <ScrollView style={{flex: 1}} contentContainerStyle={styles.listContent}>
+            {exerciseItems.map((item) => (
+              <View key={item.id} style={{ marginBottom: 10 }}>
+                {renderExerciseItem({ item, drag: () => {}, isActive: false })}
+              </View>
+            ))}
+          </ScrollView>
         ) : (
           <View style={styles.emptyState}>
             <Icon name="fitness-center" size={48} color={Colors.textSecondary} />
@@ -420,14 +409,13 @@ export default function WorkoutSessionScreen() {
         </Pressable>
       </View>
 
-        {/* Exercise Picker Modal */}
-        <ExercisePickerSheet
-          visible={showExerciseList}
-          onClose={() => setShowExerciseList(false)}
-          selectedExercises={exerciseItems.map(item => item.id)}
-          onSelectExercises={handleSelectExercises}
-        />
-      </View>
+      {/* Exercise Picker Modal */}
+      <ExercisePickerSheet
+        visible={showExerciseList}
+        onClose={() => setShowExerciseList(false)}
+        selectedExercises={exerciseItems.map(item => item.id)}
+        onSelectExercises={handleSelectExercises}
+      />
     </SafeAreaView>
   );
 }

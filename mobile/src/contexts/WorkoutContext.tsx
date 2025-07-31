@@ -19,6 +19,13 @@ export interface WorkoutSet {
   targetWeight?: string; // Target weight for this set
 }
 
+export interface ProgressionSuggestion {
+  originalWeight: number;
+  suggestedWeight: number;
+  reason: string;
+  readiness: number;
+}
+
 export interface ExerciseData {
   exerciseId: string;
   exerciseName: string;
@@ -26,6 +33,7 @@ export interface ExerciseData {
   isCompleted: boolean;
   completedAt?: Date;
   order?: number; // Add order for reordering
+  progressionSuggestion?: ProgressionSuggestion; // Add progression data
 }
 
 export interface WorkoutState {
@@ -43,7 +51,7 @@ type WorkoutAction =
   | { type: 'START_WORKOUT'; payload: { routineId: string; routineName: string } }
   | { type: 'END_WORKOUT' }
   | { type: 'SET_CURRENT_EXERCISE'; payload: string }
-  | { type: 'INITIALIZE_EXERCISE'; payload: { exerciseId: string; exerciseName: string; defaultSets: WorkoutSet[] } }
+  | { type: 'INITIALIZE_EXERCISE'; payload: { exerciseId: string; exerciseName: string; defaultSets: WorkoutSet[]; progressionSuggestion?: ProgressionSuggestion } }
   | { type: 'UPDATE_EXERCISE_SETS'; payload: { exerciseId: string; sets: WorkoutSet[] } }
   | { type: 'COMPLETE_EXERCISE'; payload: string }
   | { type: 'UNCOMPLETE_EXERCISE'; payload: string }
@@ -123,7 +131,7 @@ function workoutReducer(state: WorkoutState, action: WorkoutAction): WorkoutStat
       break;
 
     case 'INITIALIZE_EXERCISE':
-      const { exerciseId, exerciseName, defaultSets } = action.payload;
+      const { exerciseId, exerciseName, defaultSets, progressionSuggestion } = action.payload;
       if (state.exercises[exerciseId]) {
         // Exercise already exists, don't overwrite
         return state;
@@ -138,6 +146,7 @@ function workoutReducer(state: WorkoutState, action: WorkoutAction): WorkoutStat
             sets: defaultSets,
             isCompleted: false,
             order: state.exerciseOrder.length,
+            progressionSuggestion,
           },
         },
         exerciseOrder: [...state.exerciseOrder, exerciseId],
@@ -271,7 +280,7 @@ interface WorkoutContextType {
   endWorkout: () => void;
   resetWorkout: () => void;
   setCurrentExercise: (exerciseId: string) => void;
-  initializeExercise: (exerciseId: string, exerciseName: string, defaultSets: WorkoutSet[]) => void;
+  initializeExercise: (exerciseId: string, exerciseName: string, defaultSets: WorkoutSet[], progressionSuggestion?: ProgressionSuggestion) => void;
   updateExerciseSets: (exerciseId: string, sets: WorkoutSet[]) => void;
   completeExercise: (exerciseId: string) => void;
   uncompleteExercise: (exerciseId: string) => void;
@@ -294,8 +303,10 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const loadWorkoutState = async () => {
       try {
+        console.log('WorkoutProvider: Starting to load workout state');
         const savedState = await AsyncStorage.getItem(WORKOUT_STATE_KEY);
         if (savedState) {
+          console.log('WorkoutProvider: Found saved state, parsing...');
           const parsedState = JSON.parse(savedState);
           // Convert date strings back to Date objects
           if (parsedState.startTime) {
@@ -311,11 +322,15 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
             }
           });
           dispatch({ type: 'LOAD_WORKOUT_STATE', payload: parsedState });
+          console.log('WorkoutProvider: State loaded successfully');
+        } else {
+          console.log('WorkoutProvider: No saved state found');
         }
       } catch (error) {
-        console.error('Error loading workout state:', error);
+        console.error('WorkoutProvider: Error loading workout state:', error);
       } finally {
         setIsLoading(false);
+        console.log('WorkoutProvider: Loading complete');
       }
     };
 
@@ -336,8 +351,8 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
     setCurrentExercise: (exerciseId: string) => {
       dispatch({ type: 'SET_CURRENT_EXERCISE', payload: exerciseId });
     },
-    initializeExercise: (exerciseId: string, exerciseName: string, defaultSets: WorkoutSet[]) => {
-      dispatch({ type: 'INITIALIZE_EXERCISE', payload: { exerciseId, exerciseName, defaultSets } });
+    initializeExercise: (exerciseId: string, exerciseName: string, defaultSets: WorkoutSet[], progressionSuggestion?: ProgressionSuggestion) => {
+      dispatch({ type: 'INITIALIZE_EXERCISE', payload: { exerciseId, exerciseName, defaultSets, progressionSuggestion } });
     },
     updateExerciseSets: (exerciseId: string, sets: WorkoutSet[]) => {
       dispatch({ type: 'UPDATE_EXERCISE_SETS', payload: { exerciseId, sets } });
@@ -373,10 +388,8 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
     },
   };
 
-  if (isLoading) {
-    // You might want to show a loading screen here
-    return null;
-  }
+  // Don't block rendering while loading - just use initial state
+  // This prevents the white screen issue
 
   return (
     <WorkoutContext.Provider value={contextValue}>

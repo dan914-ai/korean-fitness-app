@@ -22,7 +22,16 @@ type StatsScreenProps = StatsStackScreenProps<'StatsMain'>;
 
 // Enhanced Bar Chart Component
 const BarChart = ({ data, title, color = Colors.primary }: { data: any[], title: string, color?: string }) => {
-  const maxValue = Math.max(...data.map(d => d.value), 1);
+  if (!data || data.length === 0) {
+    return (
+      <View style={styles.chartContainer}>
+        <Text style={styles.chartTitle}>{title}</Text>
+        <Text style={styles.noDataText}>데이터가 없습니다</Text>
+      </View>
+    );
+  }
+
+  const maxValue = Math.max(...data.map(d => d.value || 0), 1);
   
   return (
     <View style={styles.chartContainer}>
@@ -30,13 +39,13 @@ const BarChart = ({ data, title, color = Colors.primary }: { data: any[], title:
       <View style={styles.barChartWrapper}>
         {data.map((item, index) => (
           <View key={index} style={styles.barColumn}>
-            <Text style={styles.barValue}>{item.value}</Text>
+            <Text style={styles.barValue}>{item.value || 0}</Text>
             <View style={styles.barBackground}>
               <View 
                 style={[
                   styles.bar, 
                   { 
-                    height: `${(item.value / maxValue) * 100}%`,
+                    height: `${((item.value || 0) / maxValue) * 100}%`,
                     backgroundColor: color,
                   }
                 ]} 
@@ -245,6 +254,7 @@ export default function StatsScreen({ navigation }: StatsScreenProps) {
       
       // Load workout history
       const workoutHistory = await getWorkoutHistory();
+      console.log('📊 StatsScreen - workoutHistory loaded:', workoutHistory.length, 'workouts');
       
       // Load InBody history
       const inbodyHistory = await getInBodyHistory();
@@ -255,6 +265,7 @@ export default function StatsScreen({ navigation }: StatsScreenProps) {
       periodStart.setDate(now.getDate() - selectedPeriod);
       
       const filteredWorkouts = workoutHistory.filter(w => new Date(w.date) >= periodStart);
+      console.log('📊 StatsScreen - filteredWorkouts for period:', filteredWorkouts.length, 'workouts');
       
       // Calculate workout stats
       const totalWorkouts = filteredWorkouts.length;
@@ -294,6 +305,7 @@ export default function StatsScreen({ navigation }: StatsScreenProps) {
         const count = filteredWorkouts.filter(w => new Date(w.date).getDay() === index).length;
         return { label: day, value: count };
       });
+      console.log('📊 StatsScreen - weeklyData:', weeklyData);
       
       // Muscle groups
       const muscleGroupMap: { [key: string]: number } = {};
@@ -308,7 +320,7 @@ export default function StatsScreen({ navigation }: StatsScreenProps) {
       
       filteredWorkouts.forEach(workout => {
         workout.exercises.forEach(exercise => {
-          const exerciseName = exercise.name.toLowerCase();
+          const exerciseName = exercise.exerciseName.toLowerCase();
           let matched = false;
           
           for (const [muscle, keywords] of Object.entries(muscleGroupKeywords)) {
@@ -372,7 +384,7 @@ export default function StatsScreen({ navigation }: StatsScreenProps) {
         });
       }
       
-      setWorkoutStats({
+      const finalStats = {
         totalWorkouts,
         totalVolume: Math.round(totalVolume / 1000), // Convert to tons
         averageDuration,
@@ -380,7 +392,10 @@ export default function StatsScreen({ navigation }: StatsScreenProps) {
         weeklyData,
         muscleGroups,
         volumeProgress,
-      });
+      };
+      
+      console.log('📊 StatsScreen - final stats:', finalStats);
+      setWorkoutStats(finalStats);
     } catch (error) {
       console.error('Error loading stats:', error);
     } finally {
@@ -873,5 +888,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: Colors.textSecondary,
     marginTop: 2,
+  },
+  noDataText: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    fontStyle: 'italic',
+    marginTop: 20,
   },
 });

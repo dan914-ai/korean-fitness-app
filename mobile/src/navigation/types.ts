@@ -36,6 +36,7 @@ export type HomeStackParamList = {
   WorkoutComplete: { workoutId: string };
   ExerciseSelect: undefined;
   ExerciseDetail: { exerciseId: string };
+  Notifications: undefined;
 };
 
 // Record Stack

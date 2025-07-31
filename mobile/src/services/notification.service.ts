@@ -4,14 +4,18 @@ import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// Configure notifications behavior
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: true,
-    shouldSetBadge: false,
-  }),
-});
+// Configure notifications behavior only for native platforms
+if (Platform.OS !== 'web') {
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowAlert: true,
+      shouldPlaySound: true,
+      shouldSetBadge: false,
+      shouldShowBanner: true,
+      shouldShowList: true,
+    }),
+  });
+}
 
 export interface NotificationSettings {
   workoutReminders: boolean;
@@ -26,10 +30,17 @@ export interface NotificationSettings {
 
 class NotificationService {
   private expoPushToken: string | null = null;
+  private isWebPlatform: boolean = Platform.OS === 'web';
 
   // Initialize notification service
   async initialize(): Promise<void> {
     try {
+      // Skip initialization on web platform
+      if (this.isWebPlatform) {
+        console.log('Notifications disabled on web platform');
+        return;
+      }
+
       // Request permissions
       const token = await this.registerForPushNotificationsAsync();
       if (token) {
@@ -48,6 +59,11 @@ class NotificationService {
 
   // Register for push notifications
   private async registerForPushNotificationsAsync(): Promise<string | null> {
+    // Skip on web platform
+    if (this.isWebPlatform) {
+      return null;
+    }
+
     let token: string | null = null;
 
     if (Platform.OS === 'android') {
@@ -168,6 +184,12 @@ class NotificationService {
   // Schedule workout reminders
   async scheduleWorkoutReminders(settings: NotificationSettings): Promise<void> {
     try {
+      // Skip on web platform
+      if (this.isWebPlatform) {
+        console.log('Workout reminders not available on web platform');
+        return;
+      }
+
       await this.cancelAllWorkoutReminders();
 
       const [hours, minutes] = settings.workoutRemindersTime.split(':').map(Number);
@@ -181,6 +203,7 @@ class NotificationService {
             sound: settings.soundEnabled ? 'default' : undefined,
           },
           trigger: {
+            type: 'calendar',
             hour: hours,
             minute: minutes,
             repeats: true,
@@ -199,6 +222,7 @@ class NotificationService {
               sound: settings.soundEnabled ? 'default' : undefined,
             },
             trigger: {
+              type: 'calendar',
               weekday,
               hour: hours,
               minute: minutes,
@@ -215,6 +239,11 @@ class NotificationService {
   // Cancel all workout reminders
   async cancelAllWorkoutReminders(): Promise<void> {
     try {
+      // Skip on web platform
+      if (this.isWebPlatform) {
+        return;
+      }
+
       const notifications = await Notifications.getAllScheduledNotificationsAsync();
       const workoutNotifications = notifications.filter(
         notification => notification.content.data?.type === 'workout_reminder'
@@ -231,13 +260,19 @@ class NotificationService {
   // Send immediate notification (for testing)
   async sendTestNotification(): Promise<void> {
     try {
+      // Skip on web platform
+      if (this.isWebPlatform) {
+        console.log('Test notifications not available on web platform');
+        return;
+      }
+
       await Notifications.scheduleNotificationAsync({
         content: {
           title: '테스트 알림',
           body: '알림이 정상적으로 작동합니다!',
           data: { type: 'test' },
         },
-        trigger: { seconds: 1 },
+        trigger: { type: 'timeInterval', seconds: 1 },
       });
     } catch (error) {
       console.error('Failed to send test notification:', error);
@@ -247,6 +282,12 @@ class NotificationService {
   // Send social notification
   async sendSocialNotification(type: 'like' | 'comment' | 'follow' | 'challenge', data: any): Promise<void> {
     try {
+      // Skip on web platform
+      if (this.isWebPlatform) {
+        console.log('Social notifications not available on web platform');
+        return;
+      }
+
       const settings = await this.getNotificationSettings();
       
       if (!settings.socialNotifications && type !== 'challenge') return;
@@ -281,7 +322,7 @@ class NotificationService {
           data: { type: 'social', subType: type, ...data },
           sound: settings.soundEnabled ? 'default' : undefined,
         },
-        trigger: { seconds: 1 },
+        trigger: { type: 'timeInterval', seconds: 1 },
       });
     } catch (error) {
       console.error('Failed to send social notification:', error);
@@ -291,6 +332,12 @@ class NotificationService {
   // Send achievement notification
   async sendAchievementNotification(achievement: { name: string; description: string }): Promise<void> {
     try {
+      // Skip on web platform
+      if (this.isWebPlatform) {
+        console.log('Achievement notifications not available on web platform');
+        return;
+      }
+
       const settings = await this.getNotificationSettings();
       if (!settings.achievementNotifications) return;
 
@@ -301,7 +348,7 @@ class NotificationService {
           data: { type: 'achievement', ...achievement },
           sound: settings.soundEnabled ? 'default' : undefined,
         },
-        trigger: { seconds: 1 },
+        trigger: { type: 'timeInterval', seconds: 1 },
       });
     } catch (error) {
       console.error('Failed to send achievement notification:', error);
@@ -311,6 +358,11 @@ class NotificationService {
   // Get all scheduled notifications
   async getScheduledNotifications(): Promise<Notifications.NotificationRequest[]> {
     try {
+      // Skip on web platform
+      if (this.isWebPlatform) {
+        return [];
+      }
+
       return await Notifications.getAllScheduledNotificationsAsync();
     } catch (error) {
       console.error('Failed to get scheduled notifications:', error);
@@ -321,6 +373,11 @@ class NotificationService {
   // Cancel all notifications
   async cancelAllNotifications(): Promise<void> {
     try {
+      // Skip on web platform
+      if (this.isWebPlatform) {
+        return;
+      }
+
       await Notifications.cancelAllScheduledNotificationsAsync();
     } catch (error) {
       console.error('Failed to cancel all notifications:', error);
@@ -332,6 +389,11 @@ class NotificationService {
     onNotificationReceived?: (notification: Notifications.Notification) => void,
     onNotificationResponse?: (response: Notifications.NotificationResponse) => void
   ): void {
+    // Skip on web platform
+    if (this.isWebPlatform) {
+      return;
+    }
+
     if (onNotificationReceived) {
       Notifications.addNotificationReceivedListener(onNotificationReceived);
     }

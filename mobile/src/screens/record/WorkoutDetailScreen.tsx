@@ -17,6 +17,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RecordStackParamList } from '../../navigation/types';
 import { getWorkoutById, WorkoutHistoryItem } from '../../utils/workoutHistory';
 import { exerciseService } from '../../services/exercise.service';
+import progressionService from '../../services/progression.service';
+import { supabase } from '../../config/supabase';
 
 const { width } = Dimensions.get('window');
 
@@ -28,6 +30,7 @@ type WorkoutDetailScreenProps = {
 interface MuscleGroupData {
   primary: string[];
   secondary: string[];
+  workoutType?: string;
 }
 
 export default function WorkoutDetailScreen() {
@@ -41,6 +44,8 @@ export default function WorkoutDetailScreen() {
     primary: [],
     secondary: [],
   });
+  const [sessionRPE, setSessionRPE] = useState<number | null>(null);
+  const [userId, setUserId] = useState<string | null>(null);
 
   useEffect(() => {
     loadWorkoutData();
@@ -48,10 +53,67 @@ export default function WorkoutDetailScreen() {
 
   const loadWorkoutData = async () => {
     try {
+      // Get user ID
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setUserId(user.id);
+      }
+
       const workoutData = await getWorkoutById(workoutId);
       setWorkout(workoutData);
       
       if (workoutData) {
+        // Load RPE data for this workout date
+        if (user) {
+          try {
+            const workoutDate = workoutData.date.split('T')[0]; // Get date without time
+            console.log('🔍 Loading RPE for workout date:', workoutDate);
+            console.log('🔍 User ID:', user.id);
+            
+            // Try multiple query approaches to find RPE data
+            const { data: rpeData, error } = await supabase
+              .from('user_session_data')
+              .select('session_rpe, created_at')
+              .eq('user_id', user.id)
+              .gte('created_at', workoutDate + ' 00:00:00')
+              .lt('created_at', workoutDate + ' 23:59:59')
+              .order('created_at', { ascending: false })
+              .limit(1);
+            
+            console.log('🔍 RPE query result:', rpeData, error);
+            
+            if (!error && rpeData && rpeData.length > 0) {
+              console.log('✅ Found RPE:', rpeData[0].session_rpe);
+              setSessionRPE(rpeData[0].session_rpe);
+            } else {
+              // Fallback: try to find RPE within the same day range
+              const { data: fallbackData, error: fallbackError } = await supabase
+                .from('user_session_data')
+                .select('session_rpe, created_at')
+                .eq('user_id', user.id)
+                .order('created_at', { ascending: false })
+                .limit(10);
+              
+              console.log('🔍 Fallback RPE data:', fallbackData);
+              
+              if (fallbackData && fallbackData.length > 0) {
+                // Find RPE for the closest date
+                const workoutDateTime = new Date(workoutDate);
+                const matchingRPE = fallbackData.find(item => {
+                  const rpeDate = new Date(item.created_at);
+                  return rpeDate.toDateString() === workoutDateTime.toDateString();
+                });
+                
+                if (matchingRPE) {
+                  console.log('✅ Found matching RPE via fallback:', matchingRPE.session_rpe);
+                  setSessionRPE(matchingRPE.session_rpe);
+                }
+              }
+            }
+          } catch (rpeError) {
+            console.error('❌ RPE loading error:', rpeError);
+          }
+        }
         // Analyze muscle groups from exercises
         const primaryMuscles = new Set<string>();
         const secondaryMuscles = new Set<string>();
@@ -61,12 +123,53 @@ export default function WorkoutDetailScreen() {
           if (exerciseInfo) {
             exerciseInfo.targetMuscles.primary.forEach(muscle => primaryMuscles.add(muscle));
             exerciseInfo.targetMuscles.secondary.forEach(muscle => secondaryMuscles.add(muscle));
+          } else {
+            // Fallback: analyze exercise name for muscle groups
+            const exerciseName = exercise.exerciseName.toLowerCase();
+            const muscleKeywords = {
+              '가슴': ['벤치', '체스트', '푸시업', '플라이', 'bench', 'chest', 'push'],
+              '등': ['로우', '풀업', '풀다운', '데드리프트', 'row', 'pull', 'back', 'lat'],
+              '어깨': ['숄더', '프레스', '레이즈', 'shoulder', 'press', 'raise', 'delt'],
+              '팔': ['컬', '트라이셉', '암', 'curl', 'tricep', 'bicep', 'arm'],
+              '다리': ['스쿼트', '레그', '런지', '카프', 'squat', 'leg', 'lunge', 'calf'],
+              '코어': ['크런치', '플랭크', '앱', 'crunch', 'plank', 'ab', 'core'],
+            };
+            
+            for (const [muscle, keywords] of Object.entries(muscleKeywords)) {
+              if (keywords.some(keyword => exerciseName.includes(keyword))) {
+                primaryMuscles.add(muscle);
+                break;
+              }
+            }
           }
         });
         
+        // Determine workout type based on muscle groups
+        let workoutType = '전신';
+        const primaryMuscleArray = Array.from(primaryMuscles);
+        
+        if (primaryMuscleArray.length > 0) {
+          const upperBodyMuscles = ['가슴', '등', '어깨', '팔'];
+          const lowerBodyMuscles = ['다리'];
+          
+          const hasUpperBody = primaryMuscleArray.some(muscle => upperBodyMuscles.includes(muscle));
+          const hasLowerBody = primaryMuscleArray.some(muscle => lowerBodyMuscles.includes(muscle));
+          
+          if (hasUpperBody && !hasLowerBody) {
+            workoutType = '상체';
+          } else if (!hasUpperBody && hasLowerBody) {
+            workoutType = '하체';
+          } else if (primaryMuscleArray.length === 1) {
+            workoutType = primaryMuscleArray[0];
+          } else {
+            workoutType = primaryMuscleArray.join(', ');
+          }
+        }
+        
         setMuscleGroups({
-          primary: Array.from(primaryMuscles),
+          primary: primaryMuscleArray,
           secondary: Array.from(secondaryMuscles),
+          workoutType,
         });
       }
     } catch (error) {
@@ -162,7 +265,7 @@ export default function WorkoutDetailScreen() {
             <Icon name="arrow-back" size={24} color="#FFFFFF" />
           </TouchableOpacity>
           <View style={styles.headerInfo}>
-            <Text style={styles.headerTitle}>{muscleGroups.primary.join(', ') || '전신'}</Text>
+            <Text style={styles.headerTitle}>{muscleGroups.workoutType || '전신'}</Text>
             <Text style={styles.headerDate}>{formatDate(workout.date)}</Text>
           </View>
           <TouchableOpacity style={styles.headerMenuButton}>
@@ -203,6 +306,49 @@ export default function WorkoutDetailScreen() {
               <Text style={styles.statValue}>{workout.totalVolume.toLocaleString()}<Text style={styles.statUnit}>kg</Text></Text>
               <Text style={styles.statLabel}>VOLUME</Text>
             </View>
+          </View>
+          <View style={styles.statsRow}>
+            <View style={styles.statItem}>
+              <Text style={[styles.statValue, styles.rpeValue]}>
+                {sessionRPE !== null ? sessionRPE : '?'}<Text style={styles.statUnit}>/10</Text>
+              </Text>
+              <Text style={styles.statLabel}>RPE (운동 강도)</Text>
+            </View>
+            <View style={styles.statItem}>
+              <Text style={[styles.statValue, styles.ratingValue]}>⭐</Text>
+              <Text style={styles.statLabel}>운동 완료</Text>
+            </View>
+          </View>
+          {/* Debug info */}
+          <View style={styles.debugInfo}>
+            <Text style={styles.debugText}>
+              Debug: RPE = {sessionRPE}, User = {userId ? 'logged in' : 'not logged in'}
+            </Text>
+            <Text style={styles.debugText}>
+              Workout Date: {workout.date}
+            </Text>
+            <TouchableOpacity 
+              style={styles.debugButton}
+              onPress={async () => {
+                if (userId) {
+                  try {
+                    const { data, error } = await supabase
+                      .from('user_session_data')
+                      .select('*')
+                      .eq('user_id', userId)
+                      .order('created_at', { ascending: false })
+                      .limit(5);
+                    
+                    console.log('🔍 All recent RPE data:', data);
+                    alert(`Found ${data?.length || 0} RPE records`);
+                  } catch (err) {
+                    console.error('Debug query error:', err);
+                  }
+                }
+              }}
+            >
+              <Text style={styles.debugButtonText}>Test RPE Query</Text>
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -385,6 +531,12 @@ const styles = StyleSheet.create({
   calorieValue: {
     color: '#FF6B6B',
   },
+  rpeValue: {
+    color: '#4ECDC4',
+  },
+  ratingValue: {
+    color: '#FFD700',
+  },
   statUnit: {
     fontSize: 18,
     fontWeight: 'normal',
@@ -497,5 +649,27 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     color: Colors.text,
+  },
+  debugInfo: {
+    backgroundColor: '#333',
+    padding: 10,
+    margin: 10,
+    borderRadius: 5,
+  },
+  debugText: {
+    color: '#FFF',
+    fontSize: 12,
+    marginBottom: 2,
+  },
+  debugButton: {
+    backgroundColor: '#4CAF50',
+    padding: 8,
+    borderRadius: 4,
+    marginTop: 5,
+  },
+  debugButtonText: {
+    color: '#FFF',
+    fontSize: 12,
+    textAlign: 'center',
   },
 });

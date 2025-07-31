@@ -145,3 +145,36 @@ export async function getWorkoutsByDateRange(startDate: Date, endDate: Date): Pr
     return [];
   }
 }
+
+// Get the last recorded weight for a specific exercise
+export async function getLastExerciseWeight(exerciseId: string): Promise<number> {
+  try {
+    const history = await getWorkoutHistory();
+    
+    // Sort workouts by date (most recent first)
+    const sortedHistory = history.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    
+    // Find the most recent workout that included this exercise
+    for (const workout of sortedHistory) {
+      const exercise = workout.exercises.find(ex => ex.exerciseId === exerciseId);
+      if (exercise && exercise.sets.length > 0) {
+        // Get the heaviest weight from the completed sets
+        const weights = exercise.sets
+          .map(set => parseFloat(set.weight) || 0)
+          .filter(weight => weight > 0);
+        
+        if (weights.length > 0) {
+          const maxWeight = Math.max(...weights);
+          console.log(`Found last weight for ${exerciseId}: ${maxWeight}kg from workout ${workout.date}`);
+          return maxWeight;
+        }
+      }
+    }
+    
+    console.log(`No previous weight data found for exercise: ${exerciseId}`);
+    return 0;
+  } catch (error) {
+    console.error('Error getting last exercise weight:', error);
+    return 0;
+  }
+}

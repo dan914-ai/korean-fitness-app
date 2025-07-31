@@ -303,7 +303,7 @@ export default function CreateRoutineScreen() {
           onSelectExercises={handleSelectExercises}
         />
 
-        <View style={{ height: 100 }} />
+        <View style={{ height: 100 }} />{/* Spacer */}
       </ScrollView>
     </SafeAreaView>
   );

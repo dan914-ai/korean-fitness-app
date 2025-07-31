@@ -224,7 +224,7 @@ export default function ExerciseHistoryScreen() {
                   <View style={styles.sessionInfo}>
                     <Text style={styles.sessionDate}>{session.date}</Text>
                     <Text style={styles.sessionStats}>
-                      {session.sets.length}세트 • {session.maxWeight} • {session.totalVolume}
+                      {`${session.sets.length}세트 • ${session.maxWeight} • ${session.totalVolume}`}
                     </Text>
                   </View>
                   <View style={styles.sessionDuration}>

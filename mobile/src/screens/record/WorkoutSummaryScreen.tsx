@@ -158,7 +158,7 @@ export default function WorkoutSummaryScreen() {
             <View>
               <Text style={styles.workoutName}>{workoutData.name}</Text>
               <Text style={styles.workoutTime}>
-                {workoutData.startTime} - {workoutData.endTime} • {workoutData.duration}
+                {`${workoutData.startTime} - ${workoutData.endTime} • ${workoutData.duration}`}
               </Text>
             </View>
             <View style={styles.intensityBadge}>
