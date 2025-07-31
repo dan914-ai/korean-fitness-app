@@ -13,7 +13,7 @@ import { Colors } from '../../constants/colors';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RecordStackParamList } from '../../navigation/types';
-import MuscleVisualization from '../../components/exercise/MuscleVisualization';
+// Removed MuscleVisualization import
 
 type WorkoutSummaryScreenProps = {
   navigation: StackNavigationProp<RecordStackParamList, 'WorkoutSummary'>;
@@ -169,14 +169,7 @@ export default function WorkoutSummaryScreen() {
             </View>
           </View>
 
-          {/* Muscle Visualization */}
-          <View style={styles.muscleSection}>
-            <Text style={styles.muscleSectionTitle}>운동 부위</Text>
-            <MuscleVisualization 
-              targetMuscles={workoutData.targetMuscles}
-              showLabels={true}
-            />
-          </View>
+          {/* Muscle Visualization section removed */}
         </View>
 
         {/* Stats Grid */}
@@ -373,16 +366,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: 'bold',
   },
-  muscleSection: {
-    marginTop: 20,
-  },
-  muscleSectionTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginBottom: 16,
-    textAlign: 'center',
-  },
+  // muscleSection and muscleSectionTitle removed
   statsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',

@@ -19,7 +19,7 @@ import { Colors } from '../../constants/colors';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../../navigation/types';
-import MuscleVisualization from '../../components/exercise/MuscleVisualization';
+// Removed MuscleVisualization import
 import { useWorkout } from '../../contexts/WorkoutContext';
 import { useWorkoutSession } from '../../hooks/useWorkoutSession';
 import DraggableFlatList, { RenderItemParams } from 'react-native-draggable-flatlist';
@@ -564,14 +564,7 @@ export default function RoutineDetailScreen() {
           <Text style={styles.routineDescription}>{routineData.description}</Text>
         </View>
 
-        {/* Muscle Anatomy */}
-        <View style={styles.anatomySection}>
-          <Text style={styles.sectionTitle}>주요 운동 부위</Text>
-          <MuscleVisualization 
-            targetMuscles={routineData.targetMuscles}
-            showLabels={true}
-          />
-        </View>
+        {/* Muscle Anatomy section removed */}
         </ScrollView>
 
         {/* Exercise List */}
@@ -865,11 +858,7 @@ const styles = StyleSheet.create({
     color: Colors.text,
     lineHeight: 24,
   },
-  anatomySection: {
-    backgroundColor: Colors.surface,
-    padding: 20,
-    marginBottom: 8,
-  },
+  // anatomySection removed
   exerciseSection: {
     backgroundColor: Colors.surface,
     padding: 20,
