@@ -84,12 +84,10 @@ class ProgressionService {
         currentLoad = 0;
       }
 
-      // Skip Edge Function for now since it's not deployed
-      console.log('Edge Function not available, using local logic');
+      // Try Edge Function first (ready for deployment)
+      console.log('Attempting to use Supabase Edge Function for progression');
       console.log('Input - userId:', userId, 'currentLoad:', currentLoad, 'exerciseType:', exerciseType);
       
-      // TODO: Re-enable Edge Function when deployed
-      /*
       try {
         // Call the Edge Function
         const { data, error } = await supabase.functions.invoke('progression-algorithm', {
@@ -112,7 +110,7 @@ class ProgressionService {
           return {
             suggested_load: data.suggested_load || currentLoad,
             readiness_index: data.readiness_index || 0.5,
-            reason: data.reasoning || data.reason || '중량 유지',
+            reason: data.reason || '중량 유지',
             recovery_metrics: data.recovery_metrics || {
               sleep: 5,
               energy: 5,
@@ -126,7 +124,6 @@ class ProgressionService {
         console.log('Error type:', edgeFunctionError.name);
         console.log('Error message:', edgeFunctionError.message);
       }
-      */
 
       // Fallback to local logic if Edge Function fails
       console.log('Using fallback local progression logic');
@@ -242,7 +239,7 @@ class ProgressionService {
         throw new Error('세션 RPE는 1과 10 사이여야 합니다');
       }
 
-      // Try Edge Function first
+      // Try Edge Function first (ready for deployment)
       console.log('Attempting to use Supabase Edge Function for RPE logging');
       
       try {
@@ -308,7 +305,7 @@ class ProgressionService {
         throw new Error('설문 데이터가 필요합니다');
       }
 
-      // Try Edge Function first
+      // Try Edge Function first (ready for deployment)
       console.log('Attempting to use Supabase Edge Function for DOMS survey');
       console.log('Saving DOMS data:', { user_id: userId, ...surveyData });
       
