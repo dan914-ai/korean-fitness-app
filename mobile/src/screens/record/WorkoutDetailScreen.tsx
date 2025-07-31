@@ -273,17 +273,7 @@ export default function WorkoutDetailScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Muscle Diagram */}
-        <View style={styles.muscleDiagram}>
-          <View style={styles.musclePlaceholder}>
-            <Icon name="accessibility" size={100} color="#333333" />
-            <Text style={styles.musclePlaceholderText}>Front</Text>
-          </View>
-          <View style={styles.musclePlaceholder}>
-            <Icon name="accessibility" size={100} color="#333333" />
-            <Text style={styles.musclePlaceholderText}>Back</Text>
-          </View>
-        </View>
+        {/* Muscle diagram section removed */}
 
         {/* Stats Grid */}
         <View style={styles.statsContainer}>
@@ -490,26 +480,7 @@ const styles = StyleSheet.create({
   headerMenuButton: {
     padding: 8,
   },
-  muscleDiagram: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    paddingVertical: 20,
-    minHeight: 200,
-  },
-  musclePlaceholder: {
-    width: width * 0.35,
-    height: 200,
-    marginHorizontal: 10,
-    backgroundColor: '#111111',
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  musclePlaceholderText: {
-    color: '#666666',
-    fontSize: 14,
-    marginTop: 8,
-  },
+  // muscle diagram styles removed
   statsContainer: {
     paddingHorizontal: 20,
     marginBottom: 20,
