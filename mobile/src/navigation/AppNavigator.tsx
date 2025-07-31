@@ -58,6 +58,9 @@ import OneRMCalculatorScreen from '../screens/calculators/OneRMCalculatorScreen'
 import CalorieCalculatorScreen from '../screens/calculators/CalorieCalculatorScreen';
 import MacroCalculatorScreen from '../screens/calculators/MacroCalculatorScreen';
 import { ExerciseTestScreen } from '../screens/ExerciseTestScreen';
+import RecoveryDashboardScreen from '../screens/home/RecoveryDashboardScreen';
+import DOMSSurveyScreen from '../screens/home/DOMSSurveyScreen';
+import RecoveryHistoryScreen from '../screens/home/RecoveryHistoryScreen';
 
 const RootStack = createStackNavigator<RootStackParamList>();
 const AuthStack = createStackNavigator<AuthStackParamList>();
@@ -131,6 +134,21 @@ function HomeStackNavigator() {
       <HomeStack.Screen 
         name="WorkoutComplete" 
         component={WorkoutCompleteScreen}
+        options={{ headerShown: false }}
+      />
+      <HomeStack.Screen 
+        name="RecoveryDashboard" 
+        component={RecoveryDashboardScreen}
+        options={{ headerShown: false }}
+      />
+      <HomeStack.Screen 
+        name="DOMSSurvey" 
+        component={DOMSSurveyScreen}
+        options={{ headerShown: false }}
+      />
+      <HomeStack.Screen 
+        name="RecoveryHistory" 
+        component={RecoveryHistoryScreen}
         options={{ headerShown: false }}
       />
     </HomeStack.Navigator>

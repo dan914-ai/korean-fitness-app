@@ -277,6 +277,14 @@ export default function HomeScreen() {
           
           <TouchableOpacity 
             style={styles.quickActionButton}
+            onPress={() => navigation.navigate('RecoveryDashboard')}
+          >
+            <Icon name="favorite" size={24} color="#FFFFFF" />
+            <Text style={styles.quickActionText}>회복관리</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity 
+            style={styles.quickActionButton}
             onPress={() => navigation.navigate('메뉴' as any, { screen: 'WorkoutPrograms' })}
           >
             <Icon name="school" size={24} color="#FFFFFF" />

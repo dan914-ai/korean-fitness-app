@@ -37,6 +37,9 @@ export type HomeStackParamList = {
   ExerciseSelect: undefined;
   ExerciseDetail: { exerciseId: string };
   Notifications: undefined;
+  RecoveryDashboard: undefined;
+  DOMSSurvey: undefined;
+  RecoveryHistory: undefined;
 };
 
 // Record Stack
