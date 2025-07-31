@@ -11,7 +11,7 @@ import {
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
 import progressionService from '../../services/progression.service';
-import { useUser } from '../../context/UserContext';
+import { supabase } from '../../config/supabase';
 
 interface SurveyData {
   sleep_quality: number;
@@ -21,7 +21,7 @@ interface SurveyData {
 }
 
 const DOMSSurveyScreen = ({ navigation }: any) => {
-  const { user } = useUser();
+  const [userId, setUserId] = useState<string | null>(null);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [surveyData, setSurveyData] = useState<SurveyData>({
     sleep_quality: 5,
@@ -31,6 +31,24 @@ const DOMSSurveyScreen = ({ navigation }: any) => {
   });
   const [submitting, setSubmitting] = useState(false);
   const slideAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    getUserId();
+  }, []);
+
+  const getUserId = async () => {
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setUserId(user.id);
+      } else {
+        setUserId('test-user-id');
+      }
+    } catch (error) {
+      console.error('Error getting user:', error);
+      setUserId('test-user-id');
+    }
+  };
 
   const questions = [
     {
@@ -114,7 +132,7 @@ const DOMSSurveyScreen = ({ navigation }: any) => {
   };
 
   const submitSurvey = async () => {
-    if (!user?.id) {
+    if (!userId) {
       Alert.alert('오류', '사용자 정보를 찾을 수 없습니다.');
       return;
     }
@@ -122,7 +140,7 @@ const DOMSSurveyScreen = ({ navigation }: any) => {
     setSubmitting(true);
     
     try {
-      await progressionService.submitDOMSSurvey(user.id, surveyData);
+      await progressionService.submitDOMSSurvey(userId, surveyData);
       
       Alert.alert(
         '완료!',

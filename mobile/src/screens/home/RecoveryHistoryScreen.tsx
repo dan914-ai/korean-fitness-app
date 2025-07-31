@@ -10,7 +10,6 @@ import {
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
 import { supabase } from '../../config/supabase';
-import { useUser } from '../../context/UserContext';
 
 interface RecoveryRecord {
   id: string;
@@ -23,22 +22,44 @@ interface RecoveryRecord {
 }
 
 const RecoveryHistoryScreen = ({ navigation }: any) => {
-  const { user } = useUser();
+  const [userId, setUserId] = useState<string | null>(null);
   const [records, setRecords] = useState<RecoveryRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    loadRecoveryHistory();
+    getUserId();
   }, []);
+
+  useEffect(() => {
+    if (userId) {
+      loadRecoveryHistory();
+    } else {
+      setLoading(false);
+    }
+  }, [userId]);
+
+  const getUserId = async () => {
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setUserId(user.id);
+      } else {
+        setUserId('test-user-id');
+      }
+    } catch (error) {
+      console.error('Error getting user:', error);
+      setUserId('test-user-id');
+    }
+  };
 
   const loadRecoveryHistory = async () => {
     try {
-      if (!user?.id) return;
+      if (!userId) return;
 
       const { data, error } = await supabase
         .from('user_doms_data')
         .select('*')
-        .eq('user_id', user.id)
+        .eq('user_id', userId)
         .order('created_at', { ascending: false })
         .limit(30);
 

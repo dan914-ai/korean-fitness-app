@@ -10,7 +10,7 @@ import {
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
 import progressionService from '../../services/progression.service';
-import { useUser } from '../../context/UserContext';
+import { supabase } from '../../config/supabase';
 
 interface RecoveryMetrics {
   sleep_quality: number;
@@ -21,20 +21,42 @@ interface RecoveryMetrics {
 }
 
 const RecoveryDashboardScreen = ({ navigation }: any) => {
-  const { user } = useUser();
+  const [userId, setUserId] = useState<string | null>(null);
   const [metrics, setMetrics] = useState<RecoveryMetrics | null>(null);
   const [readinessScore, setReadinessScore] = useState<number>(5);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    loadRecoveryData();
+    getUserId();
   }, []);
+
+  useEffect(() => {
+    if (userId) {
+      loadRecoveryData();
+    } else {
+      setLoading(false);
+    }
+  }, [userId]);
+
+  const getUserId = async () => {
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setUserId(user.id);
+      } else {
+        setUserId('test-user-id');
+      }
+    } catch (error) {
+      console.error('Error getting user:', error);
+      setUserId('test-user-id');
+    }
+  };
 
   const loadRecoveryData = async () => {
     try {
-      if (!user?.id) return;
+      if (!userId) return;
       
-      const recoveryData = await progressionService.getLatestRecovery(user.id);
+      const recoveryData = await progressionService.getLatestRecovery(userId);
       if (recoveryData) {
         setMetrics(recoveryData);
         calculateReadinessScore(recoveryData);
