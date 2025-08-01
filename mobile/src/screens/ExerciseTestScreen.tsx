@@ -21,9 +21,7 @@ export const ExerciseTestScreen: React.FC = () => {
 
   // Apply search filter
   const filteredExercises = exercisesWithGifs.filter(exercise =>
-    exercise.name.korean.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    exercise.name.english.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    exercise.name.romanization.toLowerCase().includes(searchQuery.toLowerCase())
+    exercise.name.korean.includes(searchQuery)
   );
 
   const openExerciseModal = (exercise: ExerciseData) => {
@@ -54,8 +52,6 @@ export const ExerciseTestScreen: React.FC = () => {
           </Text>
         </View>
         
-        <Text style={styles.exerciseRomanization}>{item.name.romanization}</Text>
-        <Text style={styles.exerciseEnglish}>{item.name.english}</Text>
         
         <View style={styles.exerciseDetails}>
           <Text style={styles.category}>

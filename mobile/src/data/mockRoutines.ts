@@ -30,7 +30,7 @@ export const mockRoutines: Record<string, Routine> = {
     difficulty: 'intermediate',
     exercises: [
       {
-        id: '1',
+        id: 'barbell_bench_press',
         name: '벤치프레스',
         targetMuscles: ['가슴', '어깨', '삼두'],
         sets: 4,
@@ -41,7 +41,7 @@ export const mockRoutines: Record<string, Routine> = {
         gifUrl: 'https://media.giphy.com/media/3o7TKMt1VjsNMc3OK4/giphy.gif',
       },
       {
-        id: '2',
+        id: 'incline-dumbbell-press',
         name: '인클라인 덤벨 프레스',
         targetMuscles: ['가슴', '어깨'],
         sets: 3,
@@ -52,7 +52,7 @@ export const mockRoutines: Record<string, Routine> = {
         gifUrl: 'https://media.giphy.com/media/3o7TKMt1VjsNMc3OK4/giphy.gif',
       },
       {
-        id: '3',
+        id: 'pull-ups',
         name: '풀업',
         targetMuscles: ['등', '이두'],
         sets: 3,
@@ -61,7 +61,7 @@ export const mockRoutines: Record<string, Routine> = {
         difficulty: 'advanced',
       },
       {
-        id: '4',
+        id: 'barbell-row',
         name: '바벨 로우',
         targetMuscles: ['등'],
         sets: 4,
@@ -71,9 +71,9 @@ export const mockRoutines: Record<string, Routine> = {
         difficulty: 'intermediate',
       },
       {
-        id: '5',
-        name: '숄더프레스',
-        targetMuscles: ['어깨'],
+        id: 'seated-dumbbell-shoulder-press',
+        name: '시티드 덤벨 숄더 프레스',
+        targetMuscles: ['어깨', '삼두'],
         sets: 3,
         reps: '10-15',
         weight: '15kg',
@@ -81,8 +81,8 @@ export const mockRoutines: Record<string, Routine> = {
         difficulty: 'beginner',
       },
       {
-        id: '6',
-        name: '사이드 레터럴 레이즈',
+        id: 'dumbbell-lateral-raise',
+        name: '덤벨 레터럴 레이즈',
         targetMuscles: ['어깨'],
         sets: 3,
         reps: '12-15',
@@ -91,7 +91,7 @@ export const mockRoutines: Record<string, Routine> = {
         difficulty: 'beginner',
       },
       {
-        id: '7',
+        id: 'bicep-curl',
         name: '바이셉 컬',
         targetMuscles: ['이두'],
         sets: 3,
@@ -101,7 +101,7 @@ export const mockRoutines: Record<string, Routine> = {
         difficulty: 'beginner',
       },
       {
-        id: '8',
+        id: 'tricep-extension',
         name: '트라이셉 익스텐션',
         targetMuscles: ['삼두'],
         sets: 3,

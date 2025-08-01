@@ -44,8 +44,28 @@ const ExerciseGifDisplay = React.memo(({ exerciseId }: { exerciseId: string }) =
   const isInitialLoad = useRef(true);
   
   // Get GIF URLs with fallback
-  const gifUrls = gifService.getGifUrlWithFallback(exerciseId);
+  const supabaseUrls = gifService.getGifUrlWithFallback(exerciseId);
+  
+  // Get fallback URL from exercise database if available
+  const exerciseData = exerciseService.getExerciseById(exerciseId) || 
+                      exerciseService.getExerciseById(exerciseId.replace(/_/g, '-')) ||
+                      exerciseService.getExerciseById(exerciseId.replace(/-/g, '_'));
+  
+  const fallbackGifUrl = exerciseData?.media?.gifUrl;
+  
+  // Combine all possible URLs: Supabase URLs first, then fallback
+  const allGifUrls = [...supabaseUrls];
+  if (fallbackGifUrl && fallbackGifUrl.includes('.gif')) {
+    // Only add if it's a direct GIF URL
+    allGifUrls.push(fallbackGifUrl);
+  }
+  
+  const gifUrls = allGifUrls;
   const currentGifUrl = gifUrls[currentGifIndex];
+  
+  // Debug log
+  console.log(`[GIF] URLs for ${exerciseId}:`, gifUrls);
+  console.log(`[GIF] Current URL (${currentGifIndex}):`, currentGifUrl);
   
   // Only reset state when exerciseId actually changes
   useEffect(() => {
@@ -76,8 +96,8 @@ const ExerciseGifDisplay = React.memo(({ exerciseId }: { exerciseId: string }) =
     isInitialLoad.current = false;
   };
   
-  const handleError = () => {
-    console.log(`[GIF] Load error: ${currentGifUrl}`);
+  const handleError = (error: any) => {
+    console.log(`[GIF] Load error: ${currentGifUrl}`, error?.nativeEvent?.error);
     setIsLoading(false);
     setIsReady(false);
     
@@ -90,6 +110,7 @@ const ExerciseGifDisplay = React.memo(({ exerciseId }: { exerciseId: string }) =
     } else {
       // All URLs failed
       console.log(`[GIF] All URLs failed for exercise: ${exerciseId}`);
+      console.log(`[GIF] Tried URLs:`, gifUrls);
       setHasError(true);
     }
   };
@@ -118,6 +139,8 @@ const ExerciseGifDisplay = React.memo(({ exerciseId }: { exerciseId: string }) =
         onLoadStart={handleLoadStart}
         onLoadEnd={handleLoadEnd}
         onError={handleError}
+        onLoad={() => console.log(`[GIF] Image onLoad fired for: ${currentGifUrl}`)}
+        defaultSource={{ uri: 'https://via.placeholder.com/300x300/333/fff?text=Loading...' }}
       />
       
       {/* Loading overlay - only show when genuinely loading a new image */}
@@ -198,7 +221,7 @@ export default function ExerciseTrackScreen() {
         }
       } catch (error) {
         console.error('Error loading routine data:', error);
-        alert('ERROR loading routine: ' + error.message);
+        alert('ERROR loading routine: ' + (error instanceof Error ? error.message : String(error)));
       }
     };
     
@@ -288,12 +311,23 @@ export default function ExerciseTrackScreen() {
   useEffect(() => {
     const fetchExerciseData = async () => {
       try {
+        console.log('🔍 Attempting to fetch exercise data for ID:', exerciseId);
         const data = exerciseService.getExerciseById(exerciseId);
         if (data) {
           setExerciseData(data);
           console.log('📚 Exercise data loaded:', data.name.korean);
         } else {
           console.warn('⚠️ No detailed exercise data found for ID:', exerciseId);
+          // Try with alternative IDs (handle underscore/hyphen variations)
+          const alternativeId = exerciseId.includes('_') 
+            ? exerciseId.replace(/_/g, '-') 
+            : exerciseId.replace(/-/g, '_');
+          console.log('🔄 Trying alternative ID:', alternativeId);
+          const altData = exerciseService.getExerciseById(alternativeId);
+          if (altData) {
+            setExerciseData(altData);
+            console.log('📚 Exercise data loaded with alternative ID:', altData.name.korean);
+          }
         }
       } catch (error) {
         console.error('💥 Error fetching exercise data:', error);

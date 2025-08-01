@@ -80,8 +80,6 @@ export const ExerciseDetailModal: React.FC<ExerciseDetailModalProps> = ({
           {/* Exercise Title */}
           <View style={styles.titleSection}>
             <Text style={styles.exerciseName}>{exercise.name.korean}</Text>
-            <Text style={styles.exerciseRomanization}>{exercise.name.romanization}</Text>
-            <Text style={styles.exerciseEnglish}>{exercise.name.english}</Text>
           </View>
 
           {/* Exercise GIF */}

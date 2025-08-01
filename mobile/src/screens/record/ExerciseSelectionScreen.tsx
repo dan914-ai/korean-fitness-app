@@ -88,9 +88,9 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
     let filtered = exercises;
 
     if (searchQuery) {
-      filtered = exercises.filter(exercise =>
-        exercise.exerciseName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        exercise.muscleGroup.toLowerCase().includes(searchQuery.toLowerCase())
+      filtered = exercises.filter(exercise => 
+        exercise.exerciseName.includes(searchQuery) ||
+        exercise.muscleGroup.includes(searchQuery)
       );
     }
 
@@ -362,6 +362,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: Colors.text,
+    marginBottom: 2,
+  },
+  exerciseSubname: {
+    fontSize: 14,
+    color: Colors.textLight,
     marginBottom: 4,
   },
   exerciseDetails: {

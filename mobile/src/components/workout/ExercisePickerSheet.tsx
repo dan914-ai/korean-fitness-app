@@ -64,6 +64,7 @@ export default function ExercisePickerSheet({
     }
   };
 
+
   // Filter exercises based on search and category
   const filteredExercises = exercises.filter(exercise => {
     // Filter by search query
@@ -71,8 +72,6 @@ export default function ExercisePickerSheet({
       const query = searchQuery.toLowerCase();
       const matchesSearch = 
         exercise.koreanName.includes(searchQuery) ||
-        exercise.englishName.toLowerCase().includes(query) ||
-        exercise.romanization.toLowerCase().includes(query) ||
         exercise.targetMuscles.primary.some(muscle => muscle.includes(searchQuery));
       
       if (!matchesSearch) return false;
@@ -193,7 +192,6 @@ export default function ExercisePickerSheet({
         
         <View style={styles.exerciseInfo}>
           <Text style={styles.exerciseName}>{item.koreanName}</Text>
-          <Text style={styles.exerciseSubname}>{item.romanization}</Text>
           <View style={styles.muscleTagsContainer}>
             {item.targetMuscles.primary.map((muscle, index) => (
               <View key={index} style={styles.muscleTag}>

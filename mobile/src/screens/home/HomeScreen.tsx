@@ -143,11 +143,11 @@ export default function HomeScreen() {
   const loadRecentWorkouts = async () => {
     try {
       const history = await getWorkoutHistory();
-      // Sort by date and get the 2 most recent workouts
+      // Sort by date and get the 4 most recent workouts
       const sortedHistory = history.sort((a, b) => 
         new Date(b.date).getTime() - new Date(a.date).getTime()
       );
-      setRecentWorkouts(sortedHistory.slice(0, 2));
+      setRecentWorkouts(sortedHistory.slice(0, 4));
     } catch (error) {
       console.error('최근 운동 로드 실패:', error);
     }
@@ -349,17 +349,17 @@ export default function HomeScreen() {
                     <Icon name="fitness-center" size={20} color={Colors.primary} />
                   </View>
                   <View style={styles.workoutInfo}>
-                    <Text style={styles.workoutTitle}>{workout.name}</Text>
+                    <Text style={styles.workoutTitle}>{workout.routineName || '무제 운동'}</Text>
                     <Text style={styles.workoutDate}>
                       {`${new Date(workout.date).toLocaleDateString('ko-KR', { 
                         month: 'long', 
                         day: 'numeric' 
-                      })} • ${workout.duration}분`}
+                      })} • ${Math.round(workout.duration / 60)}분`}
                     </Text>
                     <View style={styles.workoutExercises}>
                       {workout.exercises.slice(0, 2).map((exercise: any, idx: number) => (
                         <Text key={idx} style={styles.exerciseText}>
-                          {exercise.name} {exercise.sets.length}세트
+                          {exercise.exerciseName} {exercise.sets.length}세트
                         </Text>
                       ))}
                       {workout.exercises.length > 2 && (

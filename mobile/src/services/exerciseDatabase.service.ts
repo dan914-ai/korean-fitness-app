@@ -82,8 +82,8 @@ class ExerciseDatabaseService {
     return {
       ...apiExercise,
       koreanName: exercise.name.korean,
-      romanization: exercise.name.romanization,
-      englishName: exercise.name.english,
+      romanization: exercise.name.korean, // Always use Korean name
+      englishName: exercise.name.korean, // Always use Korean name
       targetMuscles: exercise.targetMuscles,
       bodyParts: exercise.bodyParts,
       gifUrl: exercise.media?.gifUrl || gifService.getGifUrl(exercise.id),

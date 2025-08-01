@@ -9,7 +9,12 @@
     "web": "expo start --web",
     "download-gifs": "npx tsx scripts/downloadGifs.ts download",
     "verify-gifs": "npx tsx scripts/downloadGifs.ts verify",
-    "gif-stats": "npx tsx scripts/downloadGifs.ts stats"
+    "gif-stats": "npx tsx scripts/downloadGifs.ts stats",
+    "download-shoulder-gifs": "npx tsx scripts/downloadShoulderGifs.ts",
+    "process-gifs": "npx tsx scripts/processGifsToDatabase.ts",
+    "integrate-exercises": "npx tsx scripts/integrateNewExercises.ts",
+    "add-shoulder-exercises": "npx tsx scripts/addShoulderExercises.ts",
+    "integrate-shoulder-exercises": "npx tsx scripts/integrateShoulderExercises.ts"
   },
   "dependencies": {
     "@expo/metro-runtime": "~5.0.4",

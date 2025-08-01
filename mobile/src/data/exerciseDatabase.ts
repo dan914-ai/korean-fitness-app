@@ -195,9 +195,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-16회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/cable-standing-crossover.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-crossover.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/cable-standing-crossover.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-crossover.gif'
+    },
     tags: ['가슴', '케이블', '고립운동', '초급자'],
     tips: {
       english: [
@@ -277,9 +277,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/close-grip-lat-pulldown-standard-bar-attachment.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/close-grip-lat-pulldown.gif'},
+      gifUrl: './assets/exercise-gifs/matched/close-grip-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/close-grip-lat-pulldown.gif'
+    },
     tags: ['등', '랫풀다운', '복합운동', '초급자', '머신'],
     tips: {
       english: [
@@ -359,9 +359,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/cable-neutral-grip-lat-pulldown.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-lat-pulldown.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/cable-neutral-grip-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-lat-pulldown.gif'
+    },
     tags: ['등', '랫풀다운', '뉴트럴그립', '복합운동', '머신'],
     tips: {
       english: [
@@ -443,9 +443,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/barbell-bent-over-row.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-row.gif'},
+      gifUrl: './assets/exercise-gifs/matched/barbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-row.gif'
+    },
     tags: ['등', '바벨', '복합운동', '중급자'],
     tips: {
       english: [
@@ -523,9 +523,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-12회 (중량)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/reverse-deficit-lunge.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-reverse-lunge.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/reverse-deficit-lunge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-reverse-lunge.gif'
+    },
     tags: ['다리', '런지', '플랫폼', '중급자'],
     tips: {
       english: [
@@ -607,9 +607,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-20회 (가벼운 중량)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/single-leg-calf-raise.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-calf-raise.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/single-leg-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-calf-raise.gif'
+    },
     tags: ['종아리', '고립운동', '단측성', '초급자'],
     tips: {
       english: [
@@ -689,10 +689,10 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/kettlebell-goblet-squat.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/kettlebell-goblet-squat.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/goblet-squat.gif'},
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/goblet-squat.gif'
+    },
     tags: ['다리', '스쿼트', '덤벨', '케틀벨', '초급자'],
     tips: {
       english: [
@@ -776,9 +776,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/10/dumbbell-sumo-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-sumo-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/10/dumbbell-sumo-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-sumo-squat.gif'
+    },
     tags: ['다리', '스모스쿼트', '덤벨', '초급자'],
     tips: {
       english: [
@@ -864,9 +864,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-6회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/military-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/military-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/military-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/military-press.gif'
+    },
     tags: ['어깨', '바벨', '복합운동', '중급자'],
     tips: {
       english: [
@@ -946,9 +946,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-row.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bent-over-dumbbell-row.gif'},
+      gifUrl: './assets/exercise-gifs/matched/bent-over-dumbbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bent-over-dumbbell-row.gif'
+    },
     tags: ['등', '덤벨', '단측성', '초급자'],
     tips: {
       english: [
@@ -1026,9 +1026,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/ring-muscle-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/ring-muscle-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/ring-muscle-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/ring-muscle-up.gif'
+    },
     tags: ['체조링', '맨몸운동', '고급자', '상체'],
     tips: {
       english: [
@@ -1106,9 +1106,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회 (중량)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/parallel-bar-tricep-dips.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/parallel-dips.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/parallel-bar-tricep-dips.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/parallel-dips.gif'
+    },
     tags: ['가슴', '삼두', '맨몸운동', '중급자'],
     tips: {
       english: [
@@ -1188,9 +1188,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/pin-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pin-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/pin-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pin-press.gif'
+    },
     tags: ['가슴', '바벨', '고급자', '파워'],
     tips: {
       english: [
@@ -1272,9 +1272,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/standing-landmine-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/standing-landmine-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-press.gif'
+    },
     tags: ['어깨', '랜드마인', '초급자'],
     tips: {
       english: [
@@ -1356,9 +1356,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/landmine-single-arm-row.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-landmine-row.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/landmine-single-arm-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-landmine-row.gif'
+    },
     tags: ['등', '랜드마인', '단측성', '중급자'],
     tips: {
       english: [
@@ -1436,9 +1436,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-25회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/deficit-push-ups.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-push-ups.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/deficit-push-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-push-ups.gif'
+    },
     tags: ['가슴', '맨몸운동', '중급자'],
     tips: {
       english: [
@@ -1522,9 +1522,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/cable-fly.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-chest-fly.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/cable-fly.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-chest-fly.gif'
+    },
     tags: ['가슴', '케이블', '고립운동', '초급자'],
     tips: {
       english: [
@@ -1608,9 +1608,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/dumbbell-front-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-front-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/dumbbell-front-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-front-squat.gif'
+    },
     tags: ['다리', '덤벨', '스쿼트', '중급자'],
     tips: {
       english: [
@@ -1690,9 +1690,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/barbell-floor-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/floor-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/barbell-floor-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/floor-press.gif'
+    },
     tags: ['팔', '삼두', '바벨', '중급자'],
     tips: {
       english: [
@@ -1776,9 +1776,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회 (중량)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/single-leg-hip-thrust-muscles.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-hip-thrust.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/single-leg-hip-thrust-muscles.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-hip-thrust.gif'
+    },
     tags: ['둔부', '단측성', '중급자'],
     tips: {
       english: [
@@ -1860,9 +1860,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/standing-cable-straight-arm-pushdown.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/standing-straight-arm-lat-pulldown.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/standing-cable-straight-arm-pushdown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/standing-straight-arm-lat-pulldown.gif'
+    },
     tags: ['등', '케이블', '중급자'],
     tips: {
       english: [
@@ -1946,9 +1946,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/elevated-glute-bridge.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/elevated-glute-bridge.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/elevated-glute-bridge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/elevated-glute-bridge.gif'
+    },
     tags: ['둔부', '초급자', '고립운동'],
     tips: {
       english: [
@@ -2032,9 +2032,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/12/landmine-deadlift-movement.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/12/landmine-deadlift-movement.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-deadlift.gif'
+    },
     tags: ['다리', '둔부', '랜드마인', '중급자'],
     tips: {
       english: [
@@ -2116,9 +2116,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/kettlebell-squat-clean.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-squat-clean.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/kettlebell-squat-clean.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-squat-clean.gif'
+    },
     tags: ['케틀벨', '고급자', '폭발적'],
     tips: {
       english: [
@@ -2202,9 +2202,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '18-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/smith-machine-calf-raise.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-calf-raise.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/smith-machine-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-calf-raise.gif'
+    },
     tags: ['종아리', '스미스머신', '초급자'],
     tips: {
       english: [
@@ -2284,9 +2284,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-16회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/dumbbell-face-pull.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-face-pull.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/dumbbell-face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-face-pull.gif'
+    },
     tags: ['어깨', '등', '덤벨', '초급자'],
     tips: {
       english: [
@@ -2370,9 +2370,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/suitcase-deadlift.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suitcase-deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/suitcase-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suitcase-deadlift.gif'
+    },
     tags: ['다리', '둔부', '단측성', '중급자'],
     tips: {
       english: [
@@ -2450,9 +2450,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-18회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/pec-deck.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pec-deck.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/pec-deck.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pec-deck.gif'
+    },
     tags: ['가슴', '머신', '고립운동', '초급자'],
     tips: {
       english: [
@@ -2534,9 +2534,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/nordic-hamstring-curl-movement.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/nordic-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/nordic-hamstring-curl-movement.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/nordic-curl.gif'
+    },
     tags: ['햄스트링', '편심성', '고급자', '맨몸운동'],
     tips: {
       english: [
@@ -2616,9 +2616,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/band-pull-apart.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/band-pull-apart.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/band-pull-apart.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/band-pull-apart.gif'
+    },
     tags: ['어깨', '등', '밴드', '웜업', '초급자'],
     tips: {
       english: [
@@ -2696,9 +2696,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/shoulder-push-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/shoulder-push-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/shoulder-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/shoulder-push-up.gif'
+    },
     tags: ['어깨', '맨몸운동', '중급자'],
     tips: {
       english: [
@@ -2782,9 +2782,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/dumbbell-hack-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-hack-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/dumbbell-hack-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-hack-squat.gif'
+    },
     tags: ['다리', '대퇴사두근', '덤벨', '중급자'],
     tips: {
       english: [
@@ -2864,9 +2864,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/chest-press-machine.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-press-machine.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/chest-press-machine.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-press-machine.gif'
+    },
     tags: ['가슴', '머신', '초급자', '안전'],
     tips: {
       english: [
@@ -2952,9 +2952,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/05/landmine-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/05/landmine-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-squat.gif'
+    },
     tags: ['다리', '랜드마인', '중급자'],
     tips: {
       english: [
@@ -3040,9 +3040,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-6회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/deficit-deadlift.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/deficit-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-deadlift.gif'
+    },
     tags: ['데드리프트', '고급자', '플랫폼'],
     tips: {
       english: [
@@ -3118,9 +3118,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/arnold-presses.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/arnold-press.gif'},
+      gifUrl: './assets/exercise-gifs/matched/arnold-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/arnold-press.gif'
+    },
     tags: ['어깨', '덤벨', '복합운동', '중급자', '삼각근'],
     tips: {
       english: [
@@ -3204,9 +3204,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/board-chest-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/board-bench-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/board-chest-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/board-bench-press.gif'
+    },
     tags: ['가슴', '바벨', '복합운동', '고급자', '파워리프팅'],
     tips: {
       english: [
@@ -3288,9 +3288,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-18회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/spider-curls.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/spider-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/spider-curls.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/spider-curl.gif'
+    },
     tags: ['팔', '덤벨', '고립운동', '초급자', '이두근'],
     tips: {
       english: [
@@ -3372,9 +3372,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-squat.gif'
+    },
     tags: ['다리', '덤벨', '복합운동', '초급자', '스쿼트'],
     tips: {
       english: [
@@ -3462,9 +3462,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/yates-row.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/yates-row.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/yates-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/yates-row.gif'
+    },
     tags: ['등', '바벨', '복합운동', '중급자', '광배근'],
     tips: {
       english: [
@@ -3552,9 +3552,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-18회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/cable-row.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-row.gif'},
+      gifUrl: './assets/exercise-gifs/matched/cable-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-row.gif'
+    },
     tags: ['등', '케이블', '복합운동', '초급자', '광배근'],
     tips: {
       english: [
@@ -3642,9 +3642,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/zercher-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zercher-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/zercher-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zercher-squat.gif'
+    },
     tags: ['다리', '바벨', '복합운동', '고급자', '코어'],
     tips: {
       english: [
@@ -3726,9 +3726,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/barbell-incline-bench-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-barbell-bench-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/barbell-incline-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-barbell-bench-press.gif'
+    },
     tags: ['가슴', '바벨', '복합운동', '중급자', '상부가슴'],
     tips: {
       english: [
@@ -3812,9 +3812,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/barbell-upright-row-standing.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/upright-row.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/barbell-upright-row-standing.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/upright-row.gif'
+    },
     tags: ['어깨', '바벨', '복합운동', '중급자', '승모근'],
     tips: {
       english: [
@@ -3898,9 +3898,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/inverted-row.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inverted-row.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/inverted-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inverted-row.gif'
+    },
     tags: ['등', '자중', '복합운동', '초급자', '광배근'],
     tips: {
       english: [
@@ -3984,9 +3984,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회 (각 다리)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/bodyweight-bulgarian-split-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bulgarian-split-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/bodyweight-bulgarian-split-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bulgarian-split-squat.gif'
+    },
     tags: ['다리', '자중', '복합운동', '중급자', '단측운동'],
     tips: {
       english: [
@@ -4068,9 +4068,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '2-3회 (각 팔)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/overhead-tricep-stretch.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-tricep-stretch.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/overhead-tricep-stretch.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-tricep-stretch.gif'
+    },
     tags: ['팔', '스트레칭', '정적스트레칭', '초급자', '삼두근'],
     tips: {
       english: [
@@ -4150,9 +4150,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/barbell-decline-bench-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-decline-bench-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/barbell-decline-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-decline-bench-press.gif'
+    },
     tags: ['가슴', '바벨', '복합운동', '고급자', '하부가슴'],
     tips: {
       english: [
@@ -4234,9 +4234,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '25-30회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/barbell-wrist-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-wrist-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/barbell-wrist-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-wrist-curl.gif'
+    },
     tags: ['팔', '바벨', '고립운동', '초급자', '전완근'],
     tips: {
       english: [
@@ -4318,9 +4318,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/barbell-pullover.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-pullover.gif'},
+      gifUrl: './assets/exercise-gifs/matched/barbell-pullover.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-pullover.gif'
+    },
     tags: ['가슴', '등', '바벨', '복합운동', '중급자'],
     tips: {
       english: [
@@ -4412,9 +4412,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/cable-pull-through.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pull-through.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/cable-pull-through.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pull-through.gif'
+    },
     tags: ['다리', '둔근', '케이블', '복합운동', '초급자'],
     tips: {
       english: [
@@ -4498,9 +4498,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-25회 (각 다리)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/weighted-step-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/step-ups.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/weighted-step-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/step-ups.gif'
+    },
     tags: ['다리', '자중', '복합운동', '초급자', '단측운동'],
     tips: {
       english: [
@@ -4584,9 +4584,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-6세트'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/sled-push-muscles.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sled-push.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/sled-push-muscles.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sled-push.gif'
+    },
     tags: ['전신', '기능적', '복합운동', '중급자', '컨디셔닝'],
     tips: {
       english: [
@@ -4668,9 +4668,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '18-22회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/overhead-cable-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/high-pulley-cable-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/overhead-cable-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/high-pulley-cable-curl.gif'
+    },
     tags: ['팔', '케이블', '고립운동', '초급자', '이두근'],
     tips: {
       english: [
@@ -4750,9 +4750,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회 (각 다리)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/pistol-squat-muscles.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pistol-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/pistol-squat-muscles.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pistol-squat.gif'
+    },
     tags: ['다리', '자중', '복합운동', '고급자', '단측운동'],
     tips: {
       english: [
@@ -4836,9 +4836,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '20-25회 (각 다리)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/knee-extension.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-knee-extension.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/knee-extension.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-knee-extension.gif'
+    },
     tags: ['다리', '의자', '고립운동', '초급자', '대퇴사두근'],
     tips: {
       english: [
@@ -4918,9 +4918,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '60-90초 유지'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/dead-hang.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dead-hang.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/dead-hang.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dead-hang.gif'
+    },
     tags: ['팔', '코어', '등척성', '초급자', '그립'],
     tips: {
       english: [
@@ -5000,9 +5000,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/plyometric-push-ups.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/plyometric-push-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/plyometric-push-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/plyometric-push-up.gif'
+    },
     tags: ['가슴', '팔', '자중', '복합운동', '고급자', '플라이오메트릭'],
     tips: {
       english: [
@@ -5086,9 +5086,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '20-25회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/cable-face-pull.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/face-pull.gif'},
+      gifUrl: './assets/exercise-gifs/matched/face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/face-pull.gif'
+    },
     tags: ['어깨', '등', '케이블', '복합운동', '중급자', '자세개선'],
     tips: {
       english: [
@@ -5172,9 +5172,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '18-22회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-tricep-kickback.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-tricep-kickback.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-tricep-kickback.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-tricep-kickback.gif'
+    },
     tags: ['팔', '덤벨', '고립운동', '초급자', '삼두근'],
     tips: {
       english: [
@@ -5262,9 +5262,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '18-22회 (각 팔)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/cross-body-hammer-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossbody-hammer-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/cross-body-hammer-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossbody-hammer-curl.gif'
+    },
     tags: ['팔', '덤벨', '고립운동', '초급자', '이두근'],
     tips: {
       english: [
@@ -5346,9 +5346,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '20-25회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/barbell-shrug-muscles.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-shrug.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/barbell-shrug-muscles.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-shrug.gif'
+    },
     tags: ['어깨', '등', '바벨', '고립운동', '초급자', '승모근'],
     tips: {
       english: [
@@ -5430,9 +5430,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '20회 이상'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/knee-push-ups.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-push-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/knee-push-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-push-up.gif'
+    },
     tags: ['가슴', '팔', '자중', '복합운동', '초급자', '수정운동'],
     tips: {
       english: [
@@ -5516,9 +5516,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/sphinx-push-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sphinx-push-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/sphinx-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sphinx-push-up.gif'
+    },
     tags: ['팔', '가슴', '자중', '복합운동', '고급자', '삼두근'],
     tips: {
       english: [
@@ -5604,9 +5604,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/front-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/front-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/front-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/front-squat.gif'
+    },
     tags: ['다리', '바벨', '복합운동', '중급자', '대퇴사두근'],
     tips: {
       english: [
@@ -5775,9 +5775,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/muscle-ups-movement.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/muscle-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/muscle-ups-movement.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/muscle-up.gif'
+    },
     tags: ['등', '가슴', '팔', '자중', '복합운동', '고급자', '폭발적'],
     tips: {
       english: [
@@ -5861,9 +5861,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/handstand-pushup.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/handstand-push-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/handstand-pushup.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/handstand-push-up.gif'
+    },
     tags: ['어깨', '팔', '코어', '자중', '복합운동', '고급자', '역립'],
     tips: {
       english: [
@@ -5943,9 +5943,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/barbell-cheat-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-cheat-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/barbell-cheat-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-cheat-curl.gif'
+    },
     tags: ['팔', '바벨', '복합운동', '고급자', '이두근', '치트'],
     tips: {
       english: [
@@ -6027,9 +6027,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-18회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/wide-grip-barbell-curls.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-barbell-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/wide-grip-barbell-curls.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-barbell-curl.gif'
+    },
     tags: ['팔', '바벨', '고립운동', '초급자', '이두근'],
     tips: {
       english: [
@@ -6109,9 +6109,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/eccentric-pull-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative-pull-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/eccentric-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative-pull-up.gif'
+    },
     tags: ['등', '팔', '자중', '복합운동', '초급자', '편심성'],
     tips: {
       english: [
@@ -6190,9 +6190,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/chin-ups.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chin-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/chin-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chin-up.gif'
+    },
     tags: ['등', '팔', '풀업바', '복합운동', '중급자'],
     tips: {
       english: [
@@ -6279,9 +6279,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/push-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-push-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/push-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-push-press.gif'
+    },
     tags: ['어깨', '전신', '폭발력', '복합운동', '중급자'],
     tips: {
       english: [
@@ -6362,10 +6362,10 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/tricep-overhead-extension.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/tricep-overhead-extension.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tricep-overhead-extension.gif'},
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tricep-overhead-extension.gif'
+    },
     tags: ['팔', '삼두근', '고립운동', '초급자'],
     tips: {
       english: [
@@ -6446,10 +6446,10 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/leg-extension.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/leg-extension.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/leg-extension.gif'},
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/leg-extension.gif'
+    },
     tags: ['다리', '대퇴사두근', '머신', '고립운동', '초급자'],
     tips: {
       english: [
@@ -6530,9 +6530,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/resistance-band-push-ups.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-push-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/resistance-band-push-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-push-up.gif'
+    },
     tags: ['가슴', '저항밴드', '복합운동', '중급자'],
     tips: {
       english: [
@@ -6617,10 +6617,10 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/smith-machine-squat.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/smith-machine-squat.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-squat.gif'},
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-squat.gif'
+    },
     tags: ['다리', '스미스머신', '복합운동', '중급자'],
     tips: {
       english: [
@@ -6707,10 +6707,10 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/pause-deadlift.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/pause-deadlift.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pause-deadlift.gif'},
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pause-deadlift.gif'
+    },
     tags: ['등', '다리', '바벨', '복합운동', '고급자'],
     tips: {
       english: [
@@ -6791,9 +6791,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/incline-dumbbell-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-dumbbell-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/incline-dumbbell-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-dumbbell-curl.gif'
+    },
     tags: ['팔', '이두근', '덤벨', '고립운동', '초급자'],
     tips: {
       english: [
@@ -6874,8 +6874,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/close-grip-pull-up.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/close-grip-pull-up.gif',
       gifUnavailable: true},
     tags: ['등', '팔', '풀업바', '복합운동', '고급자'],
     tips: {
@@ -6955,9 +6954,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-seated-zottman-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zottman-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-seated-zottman-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zottman-curl.gif'
+    },
     tags: ['팔', '이두근', '전완', '덤벨', '중급자'],
     tips: {
       english: [
@@ -7038,9 +7037,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-18회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/incline-push-up-bench.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-push-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/incline-push-up-bench.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-push-up.gif'
+    },
     tags: ['가슴', '맨몸', '초급자', '복합운동'],
     tips: {
       english: [
@@ -7121,9 +7120,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-bicep-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-bicep-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-bicep-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-bicep-curl.gif'
+    },
     tags: ['팔', '이두근', '덤벨', '고립운동', '초급자'],
     tips: {
       english: [
@@ -7204,8 +7203,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/forearm-push-up.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/forearm-push-up.gif',
       gifUnavailable: true},
     tags: ['팔', '삼두근', '맨몸', '복합운동', '중급자'],
     tips: {
@@ -7283,9 +7281,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/full-wrist-push-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wrist-push-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/full-wrist-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wrist-push-up.gif'
+    },
     tags: ['가슴', '손목', '무술', '고급자', '맨몸'],
     tips: {
       english: [
@@ -7368,8 +7366,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-18회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/assisted-push-up.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/assisted-push-up.gif',
       gifUnavailable: true},
     tags: ['가슴', '초급자', '보조운동', '복합운동'],
     tips: {
@@ -7451,9 +7448,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/barbell-reverse-wrist-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-reverse-wrist-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/barbell-reverse-wrist-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-reverse-wrist-curl.gif'
+    },
     tags: ['팔', '전완', '손목', '바벨', '고립운동'],
     tips: {
       english: [
@@ -7532,8 +7529,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/scapular-pull-up.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/scapular-pull-up.gif',
       gifUnavailable: true},
     tags: ['등', '어깨', '견갑골', '풀업바', '초급자'],
     tips: {
@@ -7619,8 +7615,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/power-clean.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/power-clean.gif',
       gifUnavailable: true},
     tags: ['전신', '폭발력', '바벨', '복합운동', '고급자'],
     tips: {
@@ -7704,9 +7699,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/neutral-grip-pull-ups-shoulder-width.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-pull-up.gif'},
+      gifUrl: './assets/exercise-gifs/matched/pull-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-pull-up.gif'
+    },
     tags: ['등', '팔', '중립그립', '풀업바', '초급자'],
     tips: {
       english: [
@@ -7791,10 +7786,10 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/clapping-push-up.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/clapping-push-up.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clapping-push-up.gif'},
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clapping-push-up.gif'
+    },
     tags: ['가슴', '폭발력', '플라이오메트릭', '고급자', '맨몸'],
     tips: {
       english: [
@@ -7875,9 +7870,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/weighted-push-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-push-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/weighted-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-push-up.gif'
+    },
     tags: ['가슴', '웨이트', '복합운동', '중급자'],
     tips: {
       english: [
@@ -7960,10 +7955,10 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/t-bar-row.gif'
-    ,
+      gifUrl: './assets/exercise-gifs/matched/t-bar-row.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/t-bar-row.gif'},
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/t-bar-row.gif'
+    },
     tags: ['등', 'T바', '복합운동', '초급자'],
     tips: {
       english: [
@@ -8046,8 +8041,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-25회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/donkey-calf-raise.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/donkey-calf-raise.gif',
       gifUnavailable: true},
     tags: ['다리', '종아리', '맨몸', '고립운동', '중급자'],
     tips: {
@@ -8131,9 +8125,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/svend-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/svend-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/svend-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/svend-press.gif'
+    },
     tags: ['가슴', '등척성', '원판', '고립운동', '초급자'],
     tips: {
       english: [
@@ -8216,8 +8210,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/dumbbell-sumo-deadlift.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/dumbbell-sumo-deadlift.gif',
       gifUnavailable: true},
     tags: ['다리', '등', '덤벨', '복합운동', '중급자'],
     tips: {
@@ -8299,9 +8292,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-pushdown.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps-pushdown.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-pushdown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps-pushdown.gif'
+    },
     tags: ['팔', '삼두근', '케이블', '고립운동', '초급자'],
     tips: {
       english: [
@@ -8384,9 +8377,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/band-reverse-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/band-reverse-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse-squat.gif'
+    },
     tags: ['다리', '엉덩이', '저항밴드', '재활운동', '초급자'],
     tips: {
       english: [
@@ -8463,10 +8456,10 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/seated-calf-raise.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/seated-calf-raise.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-calf-raise.gif'},
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-calf-raise.gif'
+    },
     tags: ['다리', '종아리', '가자미근', '고립운동', '초급자'],
     tips: {
       english: [
@@ -8551,8 +8544,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/dumbbell-hip-thrust.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/dumbbell-hip-thrust.gif',
       gifUnavailable: true},
     tags: ['엉덩이', '둔근', '덤벨', '복합운동', '중급자'],
     tips: {
@@ -8630,8 +8622,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/leg-press-calf-raise.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/leg-press-calf-raise.gif',
       gifUnavailable: true},
     tags: ['다리', '종아리', '레그프레스', '고립운동', '초급자'],
     tips: {
@@ -8713,9 +8704,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/barbell-sumo-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-sumo-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/barbell-sumo-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-sumo-squat.gif'
+    },
     tags: ['다리', '엉덩이', '바벨', '복합운동', '중급자'],
     tips: {
       english: [
@@ -8798,10 +8789,10 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/hang-clean.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/hang-clean.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hang-clean.gif'},
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hang-clean.gif'
+    },
     tags: ['전신', '폭발력', '바벨', '올림픽리프팅', '중급자'],
     tips: {
       english: [
@@ -8880,8 +8871,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/negative-push-up.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/negative-push-up.gif',
       gifUnavailable: true},
     tags: ['가슴', '편심성', '맨몸', '초급자'],
     tips: {
@@ -8961,8 +8951,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/reverse-curl.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/reverse-curl.gif',
       gifUnavailable: true},
     tags: ['팔', '이두근', '전완', '고립운동', '초급자'],
     tips: {
@@ -9046,9 +9035,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/pike-push-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pike-push-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/pike-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pike-push-up.gif'
+    },
     tags: ['어깨', '삼두근', '맨몸', '복합운동', '중급자'],
     tips: {
       english: [
@@ -9131,9 +9120,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/barbell-clean-and-press-muscles.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clean-and-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/barbell-clean-and-press-muscles.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clean-and-press.gif'
+    },
     tags: ['전신', '올림픽', '폭발적', '근력', '고급'],
     tips: {
       english: [
@@ -9223,9 +9212,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/kettlebell-sumo-deadlift.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-sumo-deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/kettlebell-sumo-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-sumo-deadlift.gif'
+    },
     tags: ['다리', '케틀벨', '데드리프트', '둔부', '중급'],
     tips: {
       english: [
@@ -9313,9 +9302,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '25-30회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/half-knee-bend-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/half-knee-bends.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/half-knee-bend-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/half-knee-bends.gif'
+    },
     tags: ['초급자', '맨몸', '재활', '다리', '기초'],
     tips: {
       english: [
@@ -9399,9 +9388,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/dumbbell-hammer-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hammer-curls.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/dumbbell-hammer-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hammer-curls.gif'
+    },
     tags: ['팔', '이두근', '덤벨', '초급자', '고립'],
     tips: {
       english: [
@@ -9495,9 +9484,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/frog-hip-thrust.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/frog-hip-thrust.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/frog-hip-thrust.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/frog-hip-thrust.gif'
+    },
     tags: ['둔부', '힙 스러스트', '내전근', '중급', '변형'],
     tips: {
       english: [
@@ -9585,9 +9574,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/dumbbell-incline-hammer-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-hammer-curls.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/dumbbell-incline-hammer-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-hammer-curls.gif'
+    },
     tags: ['팔', '이두근', '인클라인', '덤벨', '초급자'],
     tips: {
       english: [
@@ -9672,9 +9661,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/ez-bar-preacher-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/preacher-curls.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/ez-bar-preacher-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/preacher-curls.gif'
+    },
     tags: ['팔', '이두근', '프리처', '중급', '고립'],
     tips: {
       english: [
@@ -9757,9 +9746,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/weighted-pull-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-pull-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/weighted-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-pull-up.gif'
+    },
     tags: ['등', '풀업', '웨이티드', '고급', '복합'],
     tips: {
       english: [
@@ -9845,8 +9834,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '4-6회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/kettlebell-clean-and-jerk.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/kettlebell-clean-and-jerk.gif',
       gifUnavailable: true},
     tags: ['전신', '케틀벨', '올림픽', '폭발적', '고급'],
     tips: {
@@ -9931,9 +9919,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/01/chest-dip-movement.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dips.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/01/chest-dip-movement.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dips.gif'
+    },
     tags: ['가슴', '삼두근', '딥스', '자중', '중급'],
     tips: {
       english: [
@@ -10017,9 +10005,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/banded-face-pull.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/banded-face-pull.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/banded-face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/banded-face-pull.gif'
+    },
     tags: ['어깨', '등', '밴드', '초급', '자세교정'],
     tips: {
       english: [
@@ -10108,9 +10096,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회 (각 방향)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/push-up-with-rotation.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/push-ups-with-rotation.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/push-up-with-rotation.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/push-ups-with-rotation.gif'
+    },
     tags: ['가슴', '푸시업', '로테이션', '중급', '코어'],
     tips: {
       english: [
@@ -10198,9 +10186,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/crossfit-cluster.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossfit-cluster.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/crossfit-cluster.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossfit-cluster.gif'
+    },
     tags: ['전신', '크로스핏', '클러스터', '고급', '폭발적'],
     tips: {
       english: [
@@ -10287,9 +10275,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/inner-bicep-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inner-biceps-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/inner-bicep-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inner-biceps-curl.gif'
+    },
     tags: ['팔', '이두근', '이너', '중급', '고립'],
     tips: {
       english: [
@@ -10377,9 +10365,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/tuck-crunch.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tuck-crunch.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/tuck-crunch.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tuck-crunch.gif'
+    },
     tags: ['코어', '복근', '크런치', '중급', '매트'],
     tips: {
       english: [
@@ -10465,9 +10453,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/glute-bridge.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-glute-bridge.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/glute-bridge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-glute-bridge.gif'
+    },
     tags: ['둔부', '밴드', '브리지', '중급', '안정성'],
     tips: {
       english: [
@@ -10554,9 +10542,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/cable-drag-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-drag-curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/cable-drag-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-drag-curl.gif'
+    },
     tags: ['팔', '이두근', '케이블', '중급', '고립'],
     tips: {
       english: [
@@ -10650,9 +10638,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '20-25회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/knee-touch-crunch.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-touch-crunch.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/knee-touch-crunch.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-touch-crunch.gif'
+    },
     tags: ['코어', '복근', '크런치', '초급', '자중'],
     tips: {
       english: [
@@ -10744,9 +10732,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/low-bar-squat-form.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/low-bar-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/low-bar-squat-form.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/low-bar-squat.gif'
+    },
     tags: ['다리', '스쿼트', '로우바', '고급', '복합'],
     tips: {
       english: [
@@ -10834,9 +10822,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/captains-chair-leg-raise.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/captains-chair-leg-raise.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/captains-chair-leg-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/captains-chair-leg-raise.gif'
+    },
     tags: ['코어', '레그레이즈', '캡틴스체어', '중급', '복합'],
     tips: {
       english: [
@@ -10926,9 +10914,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/wide-grip-lat-pulldown.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-lat-pulldown.gif'},
+      gifUrl: './assets/exercise-gifs/matched/wide-grip-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-lat-pulldown.gif'
+    },
     tags: ['등', '랫풀다운', '와이드그립', '중급', '복합'],
     tips: {
       english: [
@@ -11015,9 +11003,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/alternate-heel-touchers.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/alternate-heel-touches.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/alternate-heel-touchers.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/alternate-heel-touches.gif'
+    },
     tags: ['코어', '복사근', '교대', '중급', '자중'],
     tips: {
       english: [
@@ -11099,9 +11087,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '30-45초'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/duck-walk.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/duck-walk.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/duck-walk.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/duck-walk.gif'
+    },
     tags: ['다리', '둔부', '자중', '초급', '운동성'],
     tips: {
       english: [
@@ -11189,9 +11177,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/overhead-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/overhead-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-squat.gif'
+    },
     tags: ['다리', '바벨', '복합운동', '고급자', '올림픽 리프팅'],
     tips: {
       english: [
@@ -11275,9 +11263,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/dumbbell-close-grip-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-close-grip-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/dumbbell-close-grip-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-close-grip-press.gif'
+    },
     tags: ['가슴', '덤벨', '복합운동', '중급자', '상완삼두근'],
     tips: {
       english: [
@@ -11359,9 +11347,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-push-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-push-press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-push-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-push-press.gif'
+    },
     tags: ['어깨', '덤벨', '복합운동', '중급자', '폭발력'],
     tips: {
       english: [
@@ -11447,9 +11435,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-rear-delt-row.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-rear-delt-row.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-rear-delt-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-rear-delt-row.gif'
+    },
     tags: ['어깨', '케이블', '복합운동', '초급자', '후면 삼각근'],
     tips: {
       english: [
@@ -11533,9 +11521,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/kettlebell-upright-row.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-upright-row.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/kettlebell-upright-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-upright-row.gif'
+    },
     tags: ['어깨', '케틀벨', '복합운동', '중급자', '승모근'],
     tips: {
       english: [
@@ -11627,9 +11615,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/straight-leg-deadlift.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/straight-leg-deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/straight-leg-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/straight-leg-deadlift.gif'
+    },
     tags: ['다리', '바벨', '복합운동', '중급자', '햄스트링'],
     tips: {
       english: [
@@ -11717,8 +11705,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '1-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/hang-clean-and-jerk.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/hang-clean-and-jerk.gif',
       gifUnavailable: true},
     tags: ['전신', '바벨', '복합운동', '고급자', '올림픽 리프팅', '폭발력'],
     tips: {
@@ -11807,9 +11794,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/barbell-push-jerk-muscles.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/push-jerk.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/barbell-push-jerk-muscles.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/push-jerk.gif'
+    },
     tags: ['전신', '바벨', '복합운동', '고급자', '올림픽 리프팅', '폭발력'],
     tips: {
       english: [
@@ -11891,9 +11878,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dive-bomber-push-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dive-bomber-push-ups.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dive-bomber-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dive-bomber-push-ups.gif'
+    },
     tags: ['가슴', '맨몸', '복합운동', '중급자', '요가', '체조'],
     tips: {
       english: [
@@ -11979,9 +11966,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-glute-bridge.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-glute-bridge.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-glute-bridge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-glute-bridge.gif'
+    },
     tags: ['둔부', '덤벨', '고립운동', '초급자', '저충격'],
     tips: {
       english: [
@@ -12067,9 +12054,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회 (각 다리)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/resistance-band-lunge.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-lunge.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/resistance-band-lunge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-lunge.gif'
+    },
     tags: ['다리', '저항 밴드', '복합운동', '초급자', '기능성'],
     tips: {
       english: [
@@ -12151,9 +12138,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/pendlay-row.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-pendlay-row.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/pendlay-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-pendlay-row.gif'
+    },
     tags: ['등', '바벨', '복합운동', '중급자', '폭발력'],
     tips: {
       english: [
@@ -12239,9 +12226,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/tire-flip.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tire-flip.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/tire-flip.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tire-flip.gif'
+    },
     tags: ['전신', '타이어', '복합운동', '고급자', '스트롱맨', '기능성'],
     tips: {
       english: [
@@ -12327,9 +12314,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '45-90초'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/body-saw-plank.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/body-saw-plank.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/body-saw-plank.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/body-saw-plank.gif'
+    },
     tags: ['코어', '맨몸', '고립운동', '중급자', '플랭크'],
     tips: {
       english: [
@@ -12417,9 +12404,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-pushdown.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pushdown.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-pushdown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pushdown.gif'
+    },
     tags: ['팔', '케이블', '고립운동', '초급자', '상완삼두근'],
     tips: {
       english: [
@@ -12596,9 +12583,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cobra-push-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cobra-push-up.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cobra-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cobra-push-up.gif'
+    },
     tags: ['가슴', '맨몸', '복합운동', '중급자', '유연성', '척추'],
     tips: {
       english: [
@@ -12688,9 +12675,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회 (각 다리)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/shrimp-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/shrimp-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/shrimp-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/shrimp-squat.gif'
+    },
     tags: ['다리', '맨몸', '복합운동', '고급자', '단측운동', '균형'],
     tips: {
       english: [
@@ -12778,9 +12765,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/frog-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/frog-squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/frog-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/frog-squat.gif'
+    },
     tags: ['다리', '맨몸', '복합운동', '초급자', '가동성', '기능성'],
     tips: {
       english: [
@@ -12866,9 +12853,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/cable-one-arm-lateral-raise.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-cable-lateral-raises.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/cable-one-arm-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-cable-lateral-raises.gif'
+    },
     tags: ['어깨', '케이블', '고립운동', '초급자', '삼각근'],
     tips: {
       english: [
@@ -12956,9 +12943,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/prone-y-raise-movement.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/prone-y-raises.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/prone-y-raise-movement.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/prone-y-raises.gif'
+    },
     tags: ['어깨', '등', '맨몸', '고립운동', '초급자', '자세 교정'],
     tips: {
       english: [
@@ -13044,9 +13031,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/band-pull-apart.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/band-pull-aparts.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/band-pull-apart.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/band-pull-aparts.gif'
+    },
     tags: ['어깨', '등', '저항 밴드', '복합운동', '초급자', '자세 교정'],
     tips: {
       english: [
@@ -13221,9 +13208,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '16-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/resistance-band-hip-thrust.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/banded-hip-thrust.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/resistance-band-hip-thrust.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/banded-hip-thrust.gif'
+    },
     tags: ['둔부', '저항 밴드', '복합운동', '초급자', '고볼륨'],
     tips: {
       english: [
@@ -13568,9 +13555,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/cable-reverse-grip-pushdown.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/underhand-tricep-pushdown.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/cable-reverse-grip-pushdown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/underhand-tricep-pushdown.gif'
+    },
     tags: ['팔', '케이블', '고립운동', '초급자', '상완삼두근'],
     tips: {
       english: [
@@ -14008,9 +13995,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회 (각 다리)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/bodyweight-forward-lunge.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/lunges.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/bodyweight-forward-lunge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/lunges.gif'
+    },
     tags: ['다리', '맨몸', '복합운동', '초급자', '단측운동'],
     tips: {
       english: [
@@ -14098,8 +14085,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/sissy-squat.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/sissy-squat.gif',
       gifUnavailable: true},
     tags: ['다리', '맨몸', '고립운동', '고급자', '대퇴사두근'],
     tips: {
@@ -14182,8 +14168,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '60초 홀드'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/hercules-hold.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/hercules-hold.gif',
       gifUnavailable: true},
     tags: ['등', '어깨', '팔', '케이블', '복합운동', '중급자', '홀드'],
     tips: {
@@ -14264,9 +14249,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-25회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/knuckle-push-ups.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knuckle_pushups.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/knuckle-push-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knuckle_pushups.gif'
+    },
     tags: ['가슴', '팔', '어깨', '맨몸', '복합운동', '중급자', '푸시업'],
     tips: {
       english: [
@@ -14342,9 +14327,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/finger-push-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/finger_pushups.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/finger-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/finger_pushups.gif'
+    },
     tags: ['가슴', '팔', '어깨', '맨몸', '복합운동', '전문가', '푸시업'],
     tips: {
       english: [
@@ -14428,8 +14413,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/decline-cable-fly.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/decline-cable-fly.gif',
       gifUnavailable: true},
     tags: ['가슴', '케이블', '고립운동', '중급자', '하부가슴'],
     tips: {
@@ -14516,9 +14500,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/negative-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative_squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/negative-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative_squat.gif'
+    },
     tags: ['다리', '바벨', '복합운동', '중급자', '에센트릭'],
     tips: {
       english: [
@@ -14600,9 +14584,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/dumbbell-hex-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hex_press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/dumbbell-hex-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hex_press.gif'
+    },
     tags: ['가슴', '덤벨', '고립운동', '중급자', '내측가슴'],
     tips: {
       english: [
@@ -14684,8 +14668,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6회 (각 다리)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/atg-split-squat.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/atg-split-squat.gif',
       gifUnavailable: true},
     tags: ['다리', '맨몸', '복합운동', '고급자', 'VMO', '가동성'],
     tips: {
@@ -14766,9 +14749,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '4-6회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/anderson-squat.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/anderson_squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/anderson-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/anderson_squat.gif'
+    },
     tags: ['다리', '바벨', '복합운동', '고급자', '폭발력'],
     tips: {
       english: [
@@ -14850,8 +14833,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '7-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/pin-squat.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/pin-squat.gif',
       gifUnavailable: true},
     tags: ['다리', '바벨', '복합운동', '중급자', '폭발력'],
     tips: {
@@ -14934,9 +14916,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/squat-tempo-4010.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/squat-tempo-4010.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_squat.gif'
+    },
     tags: ['다리', '바벨', '복합운동', '중급자', '템포'],
     tips: {
       english: [
@@ -15018,9 +15000,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/lat-pulldown.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/lat_pulldown.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/lat_pulldown.gif'
+    },
     tags: ['등', '어깨', '머신', '복합운동', '초급자'],
     tips: {
       english: [
@@ -15102,8 +15084,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '낮은 반복'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/suicide-grip-bench.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/suicide-grip-bench.gif',
       gifUnavailable: true},
     tags: ['가슴', '바벨', '복합운동', '고급자', '위험'],
     tips: {
@@ -15186,9 +15167,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/reverse-nordic-curl.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse_nordic_curl.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/reverse-nordic-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse_nordic_curl.gif'
+    },
     tags: ['다리', '맨몸', '고립운동', '중급자', '대퇴사두근'],
     tips: {
       english: [
@@ -15272,9 +15253,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '4-6회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/mixed-grip-deadlift.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/mixed_grip_deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/mixed-grip-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/mixed_grip_deadlift.gif'
+    },
     tags: ['등', '다리', '바벨', '복합운동', '중급자', '그립'],
     tips: {
       english: [
@@ -15360,9 +15341,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/block-pull-deadlift.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/block_pull_deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/block-pull-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/block_pull_deadlift.gif'
+    },
     tags: ['등', '다리', '바벨', '복합운동', '중급자', '부분범위'],
     tips: {
       english: [
@@ -15446,8 +15427,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/hack-squat.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/hack-squat.gif',
       gifUnavailable: true},
     tags: ['다리', '머신', '복합운동', '초급자', '대퇴사두근'],
     tips: {
@@ -15532,9 +15512,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/06/barbell-romanian-deadlift-movement.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/romanian_deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/06/barbell-romanian-deadlift-movement.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/romanian_deadlift.gif'
+    },
     tags: ['등', '다리', '바벨', '복합운동', '중급자', '후방연쇄'],
     tips: {
       english: [
@@ -15618,8 +15598,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/heel-elevated-squat.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/heel-elevated-squat.gif',
       gifUnavailable: true},
     tags: ['다리', '맨몸', '복합운동', '초급자', '대퇴사두근', '가동성'],
     tips: {
@@ -15704,8 +15683,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '45-60초'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/battle-ropes.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/battle-ropes.gif',
       gifUnavailable: true},
     tags: ['전신', '로프', '복합운동', '중급자', '심폐지구력'],
     tips: {
@@ -15788,9 +15766,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/military-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/military_press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/military-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/military_press.gif'
+    },
     tags: ['어깨', '팔', '바벨', '복합운동', '중급자'],
     tips: {
       english: [
@@ -15874,9 +15852,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/trap-bar-deadlift.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/trap_bar_deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/trap-bar-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/trap_bar_deadlift.gif'
+    },
     tags: ['등', '다리', '트랩바', '복합운동', '초급자', '전신'],
     tips: {
       english: [
@@ -15962,9 +15940,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '1-3회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/rack-pull.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/rack_pull.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/rack-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/rack_pull.gif'
+    },
     tags: ['등', '바벨', '복합운동', '중급자', '부분범위'],
     tips: {
       english: [
@@ -16048,9 +16026,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/wide-grip-bench-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide_grip_bench_press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/wide-grip-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide_grip_bench_press.gif'
+    },
     tags: ['가슴', '바벨', '복합운동', '중급자', '와이드그립'],
     tips: {
       english: [
@@ -16132,9 +16110,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/02/dumbbell-devils-press-movement.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell_devils_press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/02/dumbbell-devils-press-movement.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell_devils_press.gif'
+    },
     tags: ['전신', '덤벨', '복합운동', '고급자', '폭발력', '심폐지구력'],
     tips: {
       english: [
@@ -16216,8 +16194,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/drag-curl.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/drag-curl.gif',
       gifUnavailable: true},
     tags: ['팔', '바벨', '고립운동', '중급자', '이두근'],
     tips: {
@@ -16300,8 +16277,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/concentration-curl.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/concentration-curl.gif',
       gifUnavailable: true},
     tags: ['팔', '덤벨', '고립운동', '초급자', '이두근'],
     tips: {
@@ -16382,8 +16358,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '25-30초'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/bear-crawl.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/bear-crawl.gif',
       gifUnavailable: true},
     tags: ['전신', '맨몸', '복합운동', '초급자', '코어', '민첩성'],
     tips: {
@@ -16470,8 +16445,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-20회 (각 팔)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/kettlebell-single-arm-swing.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/kettlebell-single-arm-swing.gif',
       gifUnavailable: true},
     tags: ['전신', '케틀벨', '복합운동', '중급자', '폭발력', '편측'],
     tips: {
@@ -16554,8 +16528,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/diamond-push-up.gif'
-    ,
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/diamond-push-up.gif',
       gifUnavailable: true},
     tags: ['팔', '가슴', '맨몸', '복합운동', '중급자', '삼두근'],
     tips: {
@@ -16641,9 +16614,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wide-stance-squat/'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide_stance_squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wide-stance-squat/',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide_stance_squat.gif'
+    },
     tags: ['다리', '둔근', '복합운동', '중급', '넓은스탠스'],
     tips: {
       english: [
@@ -16729,9 +16702,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '4-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/barbell-bench-press.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_bench_press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/barbell-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_bench_press.gif'
+    },
     tags: ['가슴', '팔', '복합운동', '중급', '템포', '시간압박'],
     tips: {
       english: [
@@ -16820,9 +16793,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/squat-tempo-4010.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_squats.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/squat-tempo-4010.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_squats.gif'
+    },
     tags: ['다리', '둔근', '복합운동', '중급', '템포', '시간압박'],
     tips: {
       english: [
@@ -16914,9 +16887,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '~488개 (2배)'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/deck-of-cards-push-ups/'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deck_of_cards_pushups.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/deck-of-cards-push-ups/',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deck_of_cards_pushups.gif'
+    },
     tags: ['가슴', '팔', '맨몸', '중급', '지구력', '카드게임'],
     tips: {
       english: [
@@ -17095,9 +17068,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/suicide-grip-bench-press/'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suicide_grip_bench_press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/suicide-grip-bench-press/',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suicide_grip_bench_press.gif'
+    },
     tags: ['가슴', '팔', '복합운동', '고급', '위험', '특수그립'],
     tips: {
       english: [
@@ -17462,9 +17435,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-6회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/barbell-deadlift-front-view.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/barbell-deadlift-front-view.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_deadlift.gif'
+    },
     tags: ['등', '다리', '복합운동', '중급', '데드리프트', '기본운동'],
     tips: {
       english: [
@@ -17649,9 +17622,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/barbell-bench-press/'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_bench_press.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/barbell-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_bench_press.gif'
+    },
     tags: ['가슴', '팔', '복합운동', '중급', '벤치프레스', '기본운동'],
     tips: {
       english: [
@@ -17741,9 +17714,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/barbell-squat/'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/barbell-squat/',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_squat.gif'
+    },
     tags: ['다리', '둔근', '복합운동', '중급', '스쿼트', '기본운동'],
     tips: {
       english: [
@@ -17835,9 +17808,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-5회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/sumo-deadlift/'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sumo_deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/sumo-deadlift/',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sumo_deadlift.gif'
+    },
     tags: ['등', '다리', '복합운동', '중급', '데드리프트', '넓은스탠스'],
     tips: {
       english: [
@@ -18206,9 +18179,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/kettlebell-deadlift/'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell_deadlift.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/kettlebell-deadlift/',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell_deadlift.gif'
+    },
     tags: ['등', '다리', '복합운동', '초급', '케틀벨', '데드리프트'],
     tips: {
       english: [
@@ -18302,9 +18275,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/12/how-to-do-a-jumping-pull-up.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/jumping_pull_ups.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/12/how-to-do-a-jumping-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/jumping_pull_ups.gif'
+    },
     tags: ['등', '팔', '다리', '복합운동', '중급', '맨몸', '점프'],
     tips: {
       english: [
@@ -18398,9 +18371,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-20회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/kneeling-squat/'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kneeling_squat.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/kneeling-squat/',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kneeling_squat.gif'
+    },
     tags: ['다리', '둔근', '복합운동', '중급', '무릎꿇기', '관절친화적'],
     tips: {
       english: [
@@ -18490,9 +18463,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-6회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/11/dumbbell-push-jerk.gif'
-    ,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell_push_jerk.gif'},
+      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/11/dumbbell-push-jerk.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell_push_jerk.gif'
+    },
     tags: ['어깨', '가슴', '팔', '다리', '복합운동', '고급', '덤벨', '폭발력'],
     tips: {
       english: [
@@ -18535,6 +18508,14539 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
   // Exercise database now includes 230+ exercises with comprehensive Korean translations
   // Systematically extracted from InspireUSA Foundation website (pages 1-85)
   // Features: Korean names, romanization, target muscles, instructions, sets/reps, tips, common mistakes
+,
+
+  {
+    id: 'alternate-heel-touches',
+    name: {
+      english: 'Alternate Heel Touches',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/alternate-heel-touches.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/alternate-heel-touches.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'arnold-press',
+    name: {
+      english: 'Arnold Press',
+      korean: '아놀드 프레스',
+      romanization: 'anoldeu peuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/arnold-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/arnold-press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'assisted-push-up',
+    name: {
+      english: 'Assisted Push Up',
+      korean: '보조 푸시업',
+      romanization: 'bajo pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '10-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/assisted-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/assisted-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '초급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'band-pull-apart',
+    name: {
+      english: 'Band Pull Apart',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['저항밴드'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/band-pull-apart.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/band-pull-apart.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '저항밴드'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'banded-face-pull',
+    name: {
+      english: 'Banded Face Pull',
+      korean: '밴드 페이스 풀',
+      romanization: 'baendeu peiseu pul'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['저항밴드'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/banded-face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/banded-face-pull.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '저항밴드'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-cheat-curl',
+    name: {
+      english: 'Barbell Cheat Curl',
+      korean: '바벨 치트 컬',
+      romanization: 'babel chiteu keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell-cheat-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-cheat-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-decline-bench-press',
+    name: {
+      english: 'Barbell Decline Bench Press',
+      korean: '바벨 디클라인 벤치프레스',
+      romanization: 'babel dikullain benchipreuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell-decline-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-decline-bench-press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-power-clean',
+    name: {
+      english: 'Barbell Power Clean',
+      korean: '바벨 파워 클린',
+      romanization: 'babel pawo keullin'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell-power-clean.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-power-clean.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-pullover',
+    name: {
+      english: 'Barbell Pullover',
+      korean: '바벨 풀오버',
+      romanization: 'babel pul-obeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell-pullover.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-pullover.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-push-press',
+    name: {
+      english: 'Barbell Push Press',
+      korean: '바벨 푸시 프레스',
+      romanization: 'babel pusi peuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell-push-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-push-press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-reverse-wrist-curl',
+    name: {
+      english: 'Barbell Reverse Wrist Curl',
+      korean: '바벨 리버스 손목 컬',
+      romanization: 'babel ribeseu sonmok keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell-reverse-wrist-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-reverse-wrist-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-row',
+    name: {
+      english: 'Barbell Row',
+      korean: '바벨 로우',
+      romanization: 'babel rou'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-row.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-shrug',
+    name: {
+      english: 'Barbell Shrug',
+      korean: '바벨 슈러그',
+      romanization: 'babel syureo-geu'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell-shrug.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-shrug.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-sumo-squat',
+    name: {
+      english: 'Barbell Sumo Squat',
+      korean: '바벨 스모 스쿼트',
+      romanization: 'babel seumo seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell-sumo-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-sumo-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-wrist-curl',
+    name: {
+      english: 'Barbell Wrist Curl',
+      korean: '바벨 손목 컬',
+      romanization: 'babel sonmok keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell-wrist-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-wrist-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell_bench_press',
+    name: {
+      english: 'Barbell_bench_press',
+      korean: '바벨 벤치프레스',
+      romanization: 'babel benchipreuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell_bench_press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_bench_press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell_squat',
+    name: {
+      english: 'Barbell_squat',
+      korean: '바벨 스쿼트',
+      romanization: 'babel seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/barbell_squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'bent-over-dumbbell-row',
+    name: {
+      english: 'Bent Over Dumbbell Row',
+      korean: '벤트오버 덤벨 로우',
+      romanization: 'benteubeo deombel rou'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/bent-over-dumbbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bent-over-dumbbell-row.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'block_pull_deadlift',
+    name: {
+      english: 'Block_pull_deadlift',
+      korean: '블록 풀 데드리프트',
+      romanization: 'beullok pul dedeuripteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 하체, 햄스트링',
+      korean: '등, 하체, 햄스트링을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '하체'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '하체', '햄스트링'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/block_pull_deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/block_pull_deadlift.gif'
+    },
+    tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'board-bench-press',
+    name: {
+      english: 'Board Bench Press',
+      korean: '보드 벤치프레스',
+      romanization: 'bodeu benchipreuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/board-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/board-bench-press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'bulgarian-split-squat',
+    name: {
+      english: 'Bulgarian Split Squat',
+      korean: '불가리안 스플릿 스쿼트',
+      romanization: 'bulgar-ian seupeullit seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/bulgarian-split-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bulgarian-split-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'cable-chest-fly',
+    name: {
+      english: 'Cable Chest Fly',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/cable-chest-fly.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-chest-fly.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '케이블'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'cable-crossover',
+    name: {
+      english: 'Cable Crossover',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/cable-crossover.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-crossover.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '케이블'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'cable-drag-curl',
+    name: {
+      english: 'Cable Drag Curl',
+      korean: '케이블 드래그 컬',
+      romanization: 'keibeul deuraegeu keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/cable-drag-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-drag-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '케이블'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'cable-pull-through',
+    name: {
+      english: 'Cable Pull Through',
+      korean: '케이블 풀 스루',
+      romanization: 'keibeul pul seureu'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/cable-pull-through.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pull-through.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '케이블'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'cable-row',
+    name: {
+      english: 'Cable Row',
+      korean: '케이블 로우',
+      romanization: 'keibeul rou'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/cable-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-row.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '케이블'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'chest-press-machine',
+    name: {
+      english: 'Chest Press Machine',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/chest-press-machine.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-press-machine.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '머신'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'chin-up',
+    name: {
+      english: 'Chin Up',
+      korean: '친업',
+      romanization: 'chineop'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/chin-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chin-up.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'clapping-push-up',
+    name: {
+      english: 'Clapping Push Up',
+      korean: '클래핑 푸시업',
+      romanization: 'keullaeping pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/clapping-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clapping-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'clean-and-press',
+    name: {
+      english: 'Clean And Press',
+      korean: '클린 앤 프레스',
+      romanization: 'keullin aen peuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/clean-and-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clean-and-press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'close-grip-lat-pulldown',
+    name: {
+      english: 'Close Grip Lat Pulldown',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/close-grip-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/close-grip-lat-pulldown.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'close-grip-pull-up',
+    name: {
+      english: 'Close Grip Pull Up',
+      korean: '클로즈 그립 풀업',
+      romanization: 'keullojeu geurip puleop'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/close-grip-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/close-grip-pull-up.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'crossbody-hammer-curl',
+    name: {
+      english: 'Crossbody Hammer Curl',
+      korean: '크로스바디 해머 컬',
+      romanization: 'keuroseubaodi haemeo keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/crossbody-hammer-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossbody-hammer-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'crossfit-cluster',
+    name: {
+      english: 'Crossfit Cluster',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/crossfit-cluster.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossfit-cluster.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dead-hang',
+    name: {
+      english: 'Dead Hang',
+      korean: '데드 행',
+      romanization: 'dedeu haeng'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/dead-hang.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dead-hang.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'deck_of_cards_pushups',
+    name: {
+      english: 'Deck_of_cards_pushups',
+      korean: '덱 오브 카드 푸시업',
+      romanization: 'dek obeu kadeu pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/deck_of_cards_pushups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deck_of_cards_pushups.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'deficit-deadlift',
+    name: {
+      english: 'Deficit Deadlift',
+      korean: '데피싯 데드리프트',
+      romanization: 'depisit dedeuripteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 하체, 햄스트링',
+      korean: '등, 하체, 햄스트링을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '하체'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '하체', '햄스트링'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/deficit-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-deadlift.gif'
+    },
+    tags: ['등', '하체', '햄스트링', '복합운동', '고급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'deficit-push-ups',
+    name: {
+      english: 'Deficit Push Ups',
+      korean: '데피싯 푸시업',
+      romanization: 'depisit pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/deficit-push-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-push-ups.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '고급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'deficit-reverse-lunge',
+    name: {
+      english: 'Deficit Reverse Lunge',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/deficit-reverse-lunge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-reverse-lunge.gif'
+    },
+    tags: ['전신', '복합운동', '고급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dips',
+    name: {
+      english: 'Dips',
+      korean: '딥스',
+      romanization: 'dipseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 삼두, 어깨',
+      korean: '가슴, 삼두, 어깨을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '삼두'],
+      secondary: ['어깨'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '삼두', '어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/dips.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dips.gif'
+    },
+    tags: ['가슴', '삼두', '어깨', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'donkey-calf-raise',
+    name: {
+      english: 'Donkey Calf Raise',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A isolation exercise targeting 전신',
+      korean: '전신을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/donkey-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/donkey-calf-raise.gif'
+    },
+    tags: ['전신', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'duck-walk',
+    name: {
+      english: 'Duck Walk',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/duck-walk.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/duck-walk.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dumbbell-bicep-curl',
+    name: {
+      english: 'Dumbbell Bicep Curl',
+      korean: '덤벨 바이셉 컬',
+      romanization: 'deombel baisep keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/dumbbell-bicep-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-bicep-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dumbbell-face-pull',
+    name: {
+      english: 'Dumbbell Face Pull',
+      korean: '덤벨 페이스 풀',
+      romanization: 'deombel peiseu pul'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/dumbbell-face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-face-pull.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dumbbell-front-squat',
+    name: {
+      english: 'Dumbbell Front Squat',
+      korean: '덤벨 프론트 스쿼트',
+      romanization: 'deombel peuronteu seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/dumbbell-front-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-front-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dumbbell-hack-squat',
+    name: {
+      english: 'Dumbbell Hack Squat',
+      korean: '덤벨 핵 스쿼트',
+      romanization: 'deombel haek seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/dumbbell-hack-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-hack-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dumbbell-hip-thrust',
+    name: {
+      english: 'Dumbbell Hip Thrust',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/dumbbell-hip-thrust.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-hip-thrust.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dumbbell-squat',
+    name: {
+      english: 'Dumbbell Squat',
+      korean: '덤벨 스쿼트',
+      romanization: 'deombel seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/dumbbell-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dumbbell-sumo-deadlift',
+    name: {
+      english: 'Dumbbell Sumo Deadlift',
+      korean: '덤벨 스모 데드리프트',
+      romanization: 'deombel seumo dedeuripteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 하체, 햄스트링',
+      korean: '등, 하체, 햄스트링을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '하체'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['등', '하체', '햄스트링'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/dumbbell-sumo-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-sumo-deadlift.gif'
+    },
+    tags: ['등', '하체', '햄스트링', '복합운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dumbbell-sumo-squat',
+    name: {
+      english: 'Dumbbell Sumo Squat',
+      korean: '덤벨 스모 스쿼트',
+      romanization: 'deombel seumo seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/dumbbell-sumo-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-sumo-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dumbbell-tricep-kickback',
+    name: {
+      english: 'Dumbbell Tricep Kickback',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/dumbbell-tricep-kickback.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-tricep-kickback.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'elevated-glute-bridge',
+    name: {
+      english: 'Elevated Glute Bridge',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/elevated-glute-bridge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/elevated-glute-bridge.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'face-pull',
+    name: {
+      english: 'Face Pull',
+      korean: '페이스 풀',
+      romanization: 'peiseu pul'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/face-pull.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'floor-press',
+    name: {
+      english: 'Floor Press',
+      korean: '플로어 프레스',
+      romanization: 'peulloeo peuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/floor-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/floor-press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'forearm-push-up',
+    name: {
+      english: 'Forearm Push Up',
+      korean: '포암 푸시업',
+      romanization: 'poam pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/forearm-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/forearm-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'frog-hip-thrust',
+    name: {
+      english: 'Frog Hip Thrust',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/frog-hip-thrust.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/frog-hip-thrust.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'front-squat',
+    name: {
+      english: 'Front Squat',
+      korean: '프론트 스쿼트',
+      romanization: 'peuronteu seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/front-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/front-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'goblet-squat',
+    name: {
+      english: 'Goblet Squat',
+      korean: '고블릿 스쿼트',
+      romanization: 'gobeullit seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/goblet-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/goblet-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'hack_squat',
+    name: {
+      english: 'Hack_squat',
+      korean: '핵 스쿼트',
+      romanization: 'haek seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/hack_squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hack_squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'half-knee-bends',
+    name: {
+      english: 'Half Knee Bends',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '10-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/half-knee-bends.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/half-knee-bends.gif'
+    },
+    tags: ['전신', '복합운동', '초급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'hammer-curls',
+    name: {
+      english: 'Hammer Curls',
+      korean: '해머 컬',
+      romanization: 'haemeo keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/hammer-curls.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hammer-curls.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'handstand-push-up',
+    name: {
+      english: 'Handstand Push Up',
+      korean: '핸드스탠드 푸시업',
+      romanization: 'haendeuseutaendeu pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/handstand-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/handstand-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '고급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'hang-clean-and-jerk',
+    name: {
+      english: 'Hang Clean And Jerk',
+      korean: '행 클린 앤 저크',
+      romanization: 'haeng keullin aen jeokeu'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/hang-clean-and-jerk.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hang-clean-and-jerk.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'hang-clean',
+    name: {
+      english: 'Hang Clean',
+      korean: '행 클린',
+      romanization: 'haeng keullin'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/hang-clean.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hang-clean.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'hercules_hold',
+    name: {
+      english: 'Hercules_hold',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/hercules_hold.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hercules_hold.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'high-pulley-cable-curl',
+    name: {
+      english: 'High Pulley Cable Curl',
+      korean: '하이 풀리 케이블 컬',
+      romanization: 'hai pulli keibeul keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/high-pulley-cable-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/high-pulley-cable-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '케이블'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'incline-barbell-bench-press',
+    name: {
+      english: 'Incline Barbell Bench Press',
+      korean: '인클라인 바벨 벤치프레스',
+      romanization: 'inkullain babel benchipreuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/incline-barbell-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-barbell-bench-press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'incline-dumbbell-curl',
+    name: {
+      english: 'Incline Dumbbell Curl',
+      korean: '인클라인 덤벨 컬',
+      romanization: 'inkullain deombel keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/incline-dumbbell-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-dumbbell-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'incline-hammer-curls',
+    name: {
+      english: 'Incline Hammer Curls',
+      korean: '인클라인 해머 컬',
+      romanization: 'inkullain haemeo keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/incline-hammer-curls.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-hammer-curls.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'incline-push-up',
+    name: {
+      english: 'Incline Push Up',
+      korean: '인클라인 푸시업',
+      romanization: 'inkullain pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '10-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/incline-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '초급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'inner-biceps-curl',
+    name: {
+      english: 'Inner Biceps Curl',
+      korean: '이너 바이셉 컬',
+      romanization: 'ineo baisep keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/inner-biceps-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inner-biceps-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'inverted-row',
+    name: {
+      english: 'Inverted Row',
+      korean: '인버티드 로우',
+      romanization: 'inbeotideu rou'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/inverted-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inverted-row.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'kettlebell-clean-and-jerk',
+    name: {
+      english: 'Kettlebell Clean And Jerk',
+      korean: '케틀벨 클린 앤 저크',
+      romanization: 'keteulbel keullin aen jeokeu'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['케틀벨'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/kettlebell-clean-and-jerk.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-clean-and-jerk.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '케틀벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'kettlebell-squat-clean',
+    name: {
+      english: 'Kettlebell Squat Clean',
+      korean: '케틀벨 스쿼트 클린',
+      romanization: 'keteulbel seukwoteu keullin'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['케틀벨'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/kettlebell-squat-clean.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-squat-clean.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '케틀벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'kettlebell-sumo-deadlift',
+    name: {
+      english: 'Kettlebell Sumo Deadlift',
+      korean: '케틀벨 스모 데드리프트',
+      romanization: 'keteulbel seumo dedeuripteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 하체, 햄스트링',
+      korean: '등, 하체, 햄스트링을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '하체'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어']
+    },
+    equipment: ['케틀벨'],
+    category: 'compound',
+    bodyParts: ['등', '하체', '햄스트링'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/kettlebell-sumo-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-sumo-deadlift.gif'
+    },
+    tags: ['등', '하체', '햄스트링', '복합운동', '중급', '케틀벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'kettlebell_deadlift',
+    name: {
+      english: 'Kettlebell_deadlift',
+      korean: '케틀벨 데드리프트',
+      romanization: 'keteulbel dedeuripteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 하체, 햄스트링',
+      korean: '등, 하체, 햄스트링을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '하체'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어']
+    },
+    equipment: ['케틀벨'],
+    category: 'compound',
+    bodyParts: ['등', '하체', '햄스트링'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/kettlebell_deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell_deadlift.gif'
+    },
+    tags: ['등', '하체', '햄스트링', '복합운동', '중급', '케틀벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'knee-push-up',
+    name: {
+      english: 'Knee Push Up',
+      korean: '니 푸시업',
+      romanization: 'ni pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '10-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/knee-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '초급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'knee-touch-crunch',
+    name: {
+      english: 'Knee Touch Crunch',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '10-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/knee-touch-crunch.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-touch-crunch.gif'
+    },
+    tags: ['전신', '복합운동', '초급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'kneeling_squat',
+    name: {
+      english: 'Kneeling_squat',
+      korean: '니링 스쿼트',
+      romanization: 'niling seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '10-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/kneeling_squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kneeling_squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '초급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'landmine-deadlift',
+    name: {
+      english: 'Landmine Deadlift',
+      korean: '랜드마인 데드리프트',
+      romanization: 'raendeumain dedeuripteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 하체, 햄스트링',
+      korean: '등, 하체, 햄스트링을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '하체'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '하체', '햄스트링'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/landmine-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-deadlift.gif'
+    },
+    tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'landmine-press',
+    name: {
+      english: 'Landmine Press',
+      korean: '랜드마인 프레스',
+      romanization: 'raendeumain peuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/landmine-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'landmine-squat',
+    name: {
+      english: 'Landmine Squat',
+      korean: '랜드마인 스쿼트',
+      romanization: 'raendeumain seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/landmine-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'leg-extension',
+    name: {
+      english: 'Leg Extension',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A isolation exercise targeting 전신',
+      korean: '전신을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/leg-extension.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/leg-extension.gif'
+    },
+    tags: ['전신', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'leg-press-calf-raise',
+    name: {
+      english: 'Leg Press Calf Raise',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A isolation exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/leg-press-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/leg-press-calf-raise.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'low-bar-squat',
+    name: {
+      english: 'Low Bar Squat',
+      korean: '로우바 스쿼트',
+      romanization: 'rouba seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/low-bar-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/low-bar-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'military-press',
+    name: {
+      english: 'Military Press',
+      korean: '밀리터리 프레스',
+      romanization: 'milliteoli peuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/military-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/military-press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'mixed_grip_deadlift',
+    name: {
+      english: 'Mixed_grip_deadlift',
+      korean: '믹스드 그립 데드리프트',
+      romanization: 'mikseudeu geurip dedeuripteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 하체, 햄스트링',
+      korean: '등, 하체, 햄스트링을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '하체'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '하체', '햄스트링'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/mixed_grip_deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/mixed_grip_deadlift.gif'
+    },
+    tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'muscle-up',
+    name: {
+      english: 'Muscle Up',
+      korean: '머슬업',
+      romanization: 'meoseureop'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/muscle-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/muscle-up.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'negative-pull-up',
+    name: {
+      english: 'Negative Pull Up',
+      korean: '네거티브 풀업',
+      romanization: 'negeobeub puleop'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/negative-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative-pull-up.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'negative-push-up',
+    name: {
+      english: 'Negative Push Up',
+      korean: '네거티브 푸시업',
+      romanization: 'negeobeub pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/negative-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'neutral-grip-lat-pulldown',
+    name: {
+      english: 'Neutral Grip Lat Pulldown',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/neutral-grip-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-lat-pulldown.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'neutral-grip-pull-up',
+    name: {
+      english: 'Neutral Grip Pull Up',
+      korean: '뉴트럴 그립 풀업',
+      romanization: 'nyuteueal geurip puleop'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/neutral-grip-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-pull-up.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'nordic-curl',
+    name: {
+      english: 'Nordic Curl',
+      korean: '노르딕 컬',
+      romanization: 'noreuaik keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/nordic-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/nordic-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'overhead-squat',
+    name: {
+      english: 'Overhead Squat',
+      korean: '오버헤드 스쿼트',
+      romanization: 'obeohedeu seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/overhead-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'overhead-tricep-stretch',
+    name: {
+      english: 'Overhead Tricep Stretch',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/overhead-tricep-stretch.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-tricep-stretch.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'parallel-dips',
+    name: {
+      english: 'Parallel Dips',
+      korean: '패러렐 딥스',
+      romanization: 'paereorel dipseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 삼두, 어깨',
+      korean: '가슴, 삼두, 어깨을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '삼두'],
+      secondary: ['어깨'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '삼두', '어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/parallel-dips.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/parallel-dips.gif'
+    },
+    tags: ['가슴', '삼두', '어깨', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'pause-deadlift',
+    name: {
+      english: 'Pause Deadlift',
+      korean: '포즈 데드리프트',
+      romanization: 'pojeu dedeuripteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 하체, 햄스트링',
+      korean: '등, 하체, 햄스트링을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '하체'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '하체', '햄스트링'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/pause-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pause-deadlift.gif'
+    },
+    tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'pec-deck',
+    name: {
+      english: 'Pec Deck',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/pec-deck.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pec-deck.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'pike-push-up',
+    name: {
+      english: 'Pike Push Up',
+      korean: '파이크 푸시업',
+      romanization: 'paikeu pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/pike-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pike-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'pin-press',
+    name: {
+      english: 'Pin Press',
+      korean: '핀 프레스',
+      romanization: 'pin peuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/pin-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pin-press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'pistol-squat',
+    name: {
+      english: 'Pistol Squat',
+      korean: '피스톨 스쿼트',
+      romanization: 'piseutol seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/pistol-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pistol-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '고급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'plyometric-push-up',
+    name: {
+      english: 'Plyometric Push Up',
+      korean: '플라이오메트릭 푸시업',
+      romanization: 'peullai-ometeulik pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/plyometric-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/plyometric-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'preacher-curls',
+    name: {
+      english: 'Preacher Curls',
+      korean: '프리처 컬',
+      romanization: 'peuricheo keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/preacher-curls.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/preacher-curls.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'push-ups-with-rotation',
+    name: {
+      english: 'Push Ups With Rotation',
+      korean: '회전 푸시업',
+      romanization: 'hoejeon pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/push-ups-with-rotation.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/push-ups-with-rotation.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'rack_pull',
+    name: {
+      english: 'Rack_pull',
+      korean: '랙 풀',
+      romanization: 'raek pul'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/rack_pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/rack_pull.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'resistance-band-glute-bridge',
+    name: {
+      english: 'Resistance Band Glute Bridge',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['저항밴드'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/resistance-band-glute-bridge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-glute-bridge.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '저항밴드'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'resistance-band-push-up',
+    name: {
+      english: 'Resistance Band Push Up',
+      korean: '저항밴드 푸시업',
+      romanization: 'jeoihangbaendeu pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['저항밴드'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/resistance-band-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '저항밴드'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'reverse-curl',
+    name: {
+      english: 'Reverse Curl',
+      korean: '리버스 컬',
+      romanization: 'ribeoseu keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/reverse-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'reverse-squat',
+    name: {
+      english: 'Reverse Squat',
+      korean: '리버스 스쿼트',
+      romanization: 'ribeoseu seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/reverse-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'ring-muscle-up',
+    name: {
+      english: 'Ring Muscle Up',
+      korean: '링 머슬업',
+      romanization: 'ring meoseureop'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/ring-muscle-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/ring-muscle-up.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'scapular-pull-up',
+    name: {
+      english: 'Scapular Pull Up',
+      korean: '견갑골 풀업',
+      romanization: 'gyeongapgol puleop'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/scapular-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/scapular-pull-up.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'seated-calf-raise',
+    name: {
+      english: 'Seated Calf Raise',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A isolation exercise targeting 전신',
+      korean: '전신을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/seated-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-calf-raise.gif'
+    },
+    tags: ['전신', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'seated-knee-extension',
+    name: {
+      english: 'Seated Knee Extension',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A isolation exercise targeting 전신',
+      korean: '전신을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['전신'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '10-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/seated-knee-extension.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-knee-extension.gif'
+    },
+    tags: ['전신', '고립운동', '초급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'shoulder-push-up',
+    name: {
+      english: 'Shoulder Push Up',
+      korean: '숄더 푸시업',
+      romanization: 'syoldeo pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/shoulder-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/shoulder-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'single-arm-landmine-row',
+    name: {
+      english: 'Single Arm Landmine Row',
+      korean: '싱글암 랜드마인 로우',
+      romanization: 'singgeulam raendeumain rou'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/single-arm-landmine-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-landmine-row.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'single-leg-calf-raise',
+    name: {
+      english: 'Single Leg Calf Raise',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A isolation exercise targeting 전신',
+      korean: '전신을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/single-leg-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-calf-raise.gif'
+    },
+    tags: ['전신', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'single-leg-hip-thrust',
+    name: {
+      english: 'Single Leg Hip Thrust',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/single-leg-hip-thrust.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-hip-thrust.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'sissy_squat',
+    name: {
+      english: 'Sissy_squat',
+      korean: '시시 스쿼트',
+      romanization: 'sisi seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/sissy_squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sissy_squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'sled-push',
+    name: {
+      english: 'Sled Push',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/sled-push.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sled-push.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'smith-machine-calf-raise',
+    name: {
+      english: 'Smith Machine Calf Raise',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A isolation exercise targeting 전신',
+      korean: '전신을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'isolation',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/smith-machine-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-calf-raise.gif'
+    },
+    tags: ['전신', '고립운동', '중급', '머신'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'smith-machine-squat',
+    name: {
+      english: 'Smith Machine Squat',
+      korean: '스미스 머신 스쿼트',
+      romanization: 'seumssi meosin seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/smith-machine-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '머신'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'sphinx-push-up',
+    name: {
+      english: 'Sphinx Push Up',
+      korean: '스핑크스 푸시업',
+      romanization: 'seupeingkeuseu pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/sphinx-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sphinx-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'spider-curl',
+    name: {
+      english: 'Spider Curl',
+      korean: '스파이더 컬',
+      romanization: 'seupaideo keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/spider-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/spider-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'standing-straight-arm-lat-pulldown',
+    name: {
+      english: 'Standing Straight Arm Lat Pulldown',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/standing-straight-arm-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/standing-straight-arm-lat-pulldown.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'step-ups',
+    name: {
+      english: 'Step Ups',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/step-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/step-ups.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'suicide_grip_bench_press',
+    name: {
+      english: 'Suicide_grip_bench_press',
+      korean: '수어사이드 그립 벤치프레스',
+      romanization: 'sueosaideu geurip benchipreuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/suicide_grip_bench_press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suicide_grip_bench_press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'suitcase-deadlift',
+    name: {
+      english: 'Suitcase Deadlift',
+      korean: '수트케이스 데드리프트',
+      romanization: 'suteukeiseu dedeuripteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 하체, 햄스트링',
+      korean: '등, 하체, 햄스트링을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '하체'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '하체', '햄스트링'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/suitcase-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suitcase-deadlift.gif'
+    },
+    tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'sumo_deadlift',
+    name: {
+      english: 'Sumo_deadlift',
+      korean: '스모 데드리프트',
+      romanization: 'seumo dedeuripteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 하체, 햄스트링',
+      korean: '등, 하체, 햄스트링을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '하체'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '하체', '햄스트링'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/sumo_deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sumo_deadlift.gif'
+    },
+    tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'svend-press',
+    name: {
+      english: 'Svend Press',
+      korean: '스벤드 프레스',
+      romanization: 'seubeneu peuleseu'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/svend-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/svend-press.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 't-bar-row',
+    name: {
+      english: 'T Bar Row',
+      korean: 'T바 로우',
+      romanization: 'tibar rou'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/t-bar-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/t-bar-row.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'trap_bar_deadlift',
+    name: {
+      english: 'Trap_bar_deadlift',
+      korean: '트랩바 데드리프트',
+      romanization: 'teuraepba dedeuripteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 하체, 햄스트링',
+      korean: '등, 하체, 햄스트링을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '하체'],
+      secondary: ['햄스트링'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '하체', '햄스트링'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/trap_bar_deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/trap_bar_deadlift.gif'
+    },
+    tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'tricep-overhead-extension',
+    name: {
+      english: 'Tricep Overhead Extension',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A isolation exercise targeting 전신',
+      korean: '전신을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/tricep-overhead-extension.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tricep-overhead-extension.gif'
+    },
+    tags: ['전신', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'triceps-pushdown',
+    name: {
+      english: 'Triceps Pushdown',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/triceps-pushdown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps-pushdown.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'tuck-crunch',
+    name: {
+      english: 'Tuck Crunch',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/tuck-crunch.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tuck-crunch.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'upright-row',
+    name: {
+      english: 'Upright Row',
+      korean: '업라이트 로우',
+      romanization: 'eobeuraiteu rou'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/upright-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/upright-row.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'weighted-pull-up',
+    name: {
+      english: 'Weighted Pull Up',
+      korean: '웨이티드 풀업',
+      romanization: 'weitideu puleop'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/weighted-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-pull-up.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '고급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'weighted-push-up',
+    name: {
+      english: 'Weighted Push Up',
+      korean: '웨이티드 푸시업',
+      romanization: 'weitideu pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '6-10회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/weighted-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '고급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'wide-grip-barbell-curl',
+    name: {
+      english: 'Wide Grip Barbell Curl',
+      korean: '와이드 그립 바벨 컬',
+      romanization: 'waideu geurip babel keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/wide-grip-barbell-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-barbell-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'wide-grip-lat-pulldown',
+    name: {
+      english: 'Wide Grip Lat Pulldown',
+      korean: '운동명 번역 필요',
+      romanization: 'beonyeok pilyeo'
+    },
+    description: {
+      english: 'A compound exercise targeting 전신',
+      korean: '전신을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전신'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['전신'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/wide-grip-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-lat-pulldown.gif'
+    },
+    tags: ['전신', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'wide_stance_squat',
+    name: {
+      english: 'Wide_stance_squat',
+      korean: '와이드 스탠스 스쿼트',
+      romanization: 'waideu seutaenseu seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/wide_stance_squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide_stance_squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'wrist-push-up',
+    name: {
+      english: 'Wrist Push Up',
+      korean: '손목 푸시업',
+      romanization: 'sonmok pusieop'
+    },
+    description: {
+      english: 'A compound exercise targeting 가슴, 어깨, 삼두',
+      korean: '가슴, 어깨, 삼두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['가슴', '어깨'],
+      secondary: ['삼두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['가슴', '어깨', '삼두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/wrist-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wrist-push-up.gif'
+    },
+    tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'yates-row',
+    name: {
+      english: 'Yates Row',
+      korean: '예이츠 로우',
+      romanization: 'yeiteu rou'
+    },
+    description: {
+      english: 'A compound exercise targeting 등, 승모근, 이두',
+      korean: '등, 승모근, 이두을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['등', '승모근'],
+      secondary: ['이두'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['등', '승모근', '이두'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/yates-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/yates-row.gif'
+    },
+    tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'zercher-squat',
+    name: {
+      english: 'Zercher Squat',
+      korean: '제처 스쿼트',
+      romanization: 'jecheo seukwoteu'
+    },
+    description: {
+      english: 'A compound exercise targeting 하체, 대퇴, 둔근',
+      korean: '하체, 대퇴, 둔근을 대상으로 하는 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['하체', '대퇴'],
+      secondary: ['둔근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'compound',
+    bodyParts: ['하체', '대퇴', '둔근'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/zercher-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zercher-squat.gif'
+    },
+    tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'zottman-curl',
+    name: {
+      english: 'Zottman Curl',
+      korean: '조트만 컬',
+      romanization: 'joteuman keol'
+    },
+    description: {
+      english: 'A isolation exercise targeting 이두, 팔',
+      korean: '이두, 팔을 대상으로 하는 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['이두', '팔'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['체중'],
+    category: 'isolation',
+    bodyParts: ['이두', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on muscle engagement',
+        'Return to starting position'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '근육 참여에 집중',
+        '시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/all/zottman-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zottman-curl.gif'
+    },
+    tags: ['이두', '팔', '고립운동', '중급', '체중'],
+    tips: {
+      english: [
+        'Maintain proper form throughout the movement',
+        'Focus on controlled tempo',
+        'Breathe properly during the exercise'
+      ],
+      korean: [
+        '동작 전체에서 올바른 자세 유지',
+        '통제된 템포에 집중',
+        '운동 중 올바른 호흡'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Rushing through the movement',
+        'Poor form and technique'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '동작을 서두르기',
+        '잘못된 자세와 기술'
+      ]
+    },
+    alternatives: []
+  }
+,
+
+  {
+    id: 'dumbbell-lateral-raise',
+    name: {
+      english: 'Dumbbell Lateral Raise',
+      korean: '덤벨 레터럴 레이즈',
+      romanization: 'deombel reteoreal reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 측면삼각근, 어깨',
+      korean: '측면삼각근, 어깨을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['측면삼각근', '어깨'],
+      secondary: ['승모근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/dumbbell-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-lateral-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '초급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'dumbbell-bent-over-lateral-raise',
+    name: {
+      english: 'Dumbbell Bent Over Lateral Raise',
+      korean: '덤벨 벤트오버 레터럴 레이즈',
+      romanization: 'deombel bentobeo reteoreal reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 후면삼각근, 어깨',
+      korean: '후면삼각근, 어깨을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['후면삼각근', '어깨'],
+      secondary: ['승모근', '능형근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/dumbbell-bent-over-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-bent-over-lateral-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'leaning-single-arm-dumbbell-lateral-raise',
+    name: {
+      english: 'Leaning Single Arm Dumbbell Lateral Raise',
+      korean: '리닝 원암 덤벨 레터럴 레이즈',
+      romanization: 'rining wonam deombel reteoreal reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 측면삼각근, 어깨',
+      korean: '측면삼각근, 어깨을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['측면삼각근', '어깨'],
+      secondary: ['코어'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/leaning-single-arm-dumbbell-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/leaning-single-arm-dumbbell-lateral-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'machine-lateral-raise',
+    name: {
+      english: 'Machine Lateral Raise',
+      korean: '머신 레터럴 레이즈',
+      romanization: 'meosin reteoreal reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 측면삼각근, 어깨',
+      korean: '측면삼각근, 어깨을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['측면삼각근', '어깨'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/machine-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-lateral-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '초급', '머신'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'machine-lateral-raise-2',
+    name: {
+      english: 'Machine Lateral Raise (Variation 2)',
+      korean: '머신 레터럴 레이즈 2',
+      romanization: 'meosin reteoreal reijeu i'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 측면삼각근, 어깨',
+      korean: '측면삼각근, 어깨을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['측면삼각근', '어깨'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/machine-lateral-raise-2.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-lateral-raise-2.gif'
+    },
+    tags: ['어깨', '고립운동', '초급', '머신'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'machine-rear-delt-fly',
+    name: {
+      english: 'Machine Rear Delt Fly',
+      korean: '머신 리어 델트 플라이',
+      romanization: 'meosin rieo delteu peullai'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 후면삼각근',
+      korean: '후면삼각근을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['후면삼각근'],
+      secondary: ['능형근', '승모근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/machine-rear-delt-fly.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-rear-delt-fly.gif'
+    },
+    tags: ['어깨', '고립운동', '초급', '머신'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'machine-shoulder-press',
+    name: {
+      english: 'Machine Shoulder Press',
+      korean: '머신 숄더 프레스',
+      romanization: 'meosin syoldeo peuleseu'
+    },
+    description: {
+      english: 'A compound shoulder exercise targeting 전면삼각근, 어깨',
+      korean: '전면삼각근, 어깨을 대상으로 하는 어깨 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근', '어깨'],
+      secondary: ['삼두근', '승모근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/machine-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-shoulder-press.gif'
+    },
+    tags: ['어깨', '팔', '복합운동', '초급', '머신'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'machine-shoulder-press-2',
+    name: {
+      english: 'Machine Shoulder Press (Variation 2)',
+      korean: '머신 숄더 프레스 2',
+      romanization: 'meosin syoldeo peuleseu i'
+    },
+    description: {
+      english: 'A compound shoulder exercise targeting 전면삼각근, 어깨',
+      korean: '전면삼각근, 어깨을 대상으로 하는 어깨 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근', '어깨'],
+      secondary: ['삼두근', '승모근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/machine-shoulder-press-2.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-shoulder-press-2.gif'
+    },
+    tags: ['어깨', '팔', '복합운동', '초급', '머신'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-shoulder-press',
+    name: {
+      english: 'Barbell Shoulder Press',
+      korean: '바벨 숄더프레스',
+      romanization: 'babel syoldeopeuleseu'
+    },
+    description: {
+      english: 'A compound shoulder exercise targeting 전면삼각근, 어깨',
+      korean: '전면삼각근, 어깨을 대상으로 하는 어깨 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근', '어깨'],
+      secondary: ['삼두근', '승모근', '코어'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/barbell-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-shoulder-press.gif'
+    },
+    tags: ['어깨', '팔', '복합운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'barbell-front-raise',
+    name: {
+      english: 'Barbell Front Raise',
+      korean: '바벨 프론트 레이즈',
+      romanization: 'babel peuronteu reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 전면삼각근',
+      korean: '전면삼각근을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근'],
+      secondary: ['코어'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/barbell-front-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-front-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '중급', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'smith-behind-neck-shoulder-press',
+    name: {
+      english: 'Smith Behind Neck Shoulder Press',
+      korean: '스미스 비하인드 넥 숄더 프레스',
+      romanization: 'seumssi bihaindeu nek syoldeo peuleseu'
+    },
+    description: {
+      english: 'A compound shoulder exercise targeting 전면삼각근, 어깨',
+      korean: '전면삼각근, 어깨을 대상으로 하는 어깨 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근', '어깨'],
+      secondary: ['삼두근', '승모근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['스미스머신'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/smith-behind-neck-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-behind-neck-shoulder-press.gif'
+    },
+    tags: ['어깨', '팔', '복합운동', '고급', '스미스머신'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'standing-smith-shoulder-press',
+    name: {
+      english: 'Standing Smith Shoulder Press',
+      korean: '스탠딩 스미스 숄더 프레스',
+      romanization: 'seutaending seumssi syoldeo peuleseu'
+    },
+    description: {
+      english: 'A compound shoulder exercise targeting 전면삼각근, 어깨',
+      korean: '전면삼각근, 어깨을 대상으로 하는 어깨 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근', '어깨'],
+      secondary: ['삼두근', '승모근', '코어'],
+      stabilizers: ['코어']
+    },
+    equipment: ['스미스머신'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/standing-smith-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/standing-smith-shoulder-press.gif'
+    },
+    tags: ['어깨', '팔', '복합운동', '중급', '스미스머신'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'seated-dumbbell-lateral-raise',
+    name: {
+      english: 'Seated Dumbbell Lateral Raise',
+      korean: '시티드 덤벨 레터럴 레이즈',
+      romanization: 'sitideu deombel reteoreal reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 측면삼각근, 어깨',
+      korean: '측면삼각근, 어깨을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['측면삼각근', '어깨'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨', '벤치'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/seated-dumbbell-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-dumbbell-lateral-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '초급', '덤벨', '벤치'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'seated-dumbbell-shoulder-press',
+    name: {
+      english: 'Seated Dumbbell Shoulder Press',
+      korean: '시티드 덤벨 숄더 프레스',
+      romanization: 'sitideu deombel syoldeo peuleseu'
+    },
+    description: {
+      english: 'A compound shoulder exercise targeting 전면삼각근, 어깨',
+      korean: '전면삼각근, 어깨을 대상으로 하는 어깨 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근', '어깨'],
+      secondary: ['삼두근', '승모근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨', '벤치'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/seated-dumbbell-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-dumbbell-shoulder-press.gif'
+    },
+    tags: ['어깨', '팔', '복합운동', '초급', '덤벨', '벤치'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'seated-dumbbell-front-raise',
+    name: {
+      english: 'Seated Dumbbell Front Raise',
+      korean: '시티드 덤벨 프론트 레이즈',
+      romanization: 'sitideu deombel peuronteu reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 전면삼각근',
+      korean: '전면삼각근을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨', '벤치'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/seated-dumbbell-front-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-dumbbell-front-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '초급', '덤벨', '벤치'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'seated-barbell-shoulder-press',
+    name: {
+      english: 'Seated Barbell Shoulder Press',
+      korean: '시티드 바벨 숄더 프레스',
+      romanization: 'sitideu babel syoldeo peuleseu'
+    },
+    description: {
+      english: 'A compound shoulder exercise targeting 전면삼각근, 어깨',
+      korean: '전면삼각근, 어깨을 대상으로 하는 어깨 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근', '어깨'],
+      secondary: ['삼두근', '승모근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨', '벤치'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/seated-barbell-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-barbell-shoulder-press.gif'
+    },
+    tags: ['어깨', '팔', '복합운동', '중급', '바벨', '벤치'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'seated-smith-shoulder-press',
+    name: {
+      english: 'Seated Smith Shoulder Press',
+      korean: '시티드 스미스 숄더 프레스',
+      romanization: 'sitideu seumssi syoldeo peuleseu'
+    },
+    description: {
+      english: 'A compound shoulder exercise targeting 전면삼각근, 어깨',
+      korean: '전면삼각근, 어깨을 대상으로 하는 어깨 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근', '어깨'],
+      secondary: ['삼두근', '승모근'],
+      stabilizers: ['코어']
+    },
+    equipment: ['스미스머신', '벤치'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/seated-smith-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-smith-shoulder-press.gif'
+    },
+    tags: ['어깨', '팔', '복합운동', '초급', '스미스머신', '벤치'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'seated-ez-bar-front-raise',
+    name: {
+      english: 'Seated EZ Bar Front Raise',
+      korean: '시티드 이지바 프론트 레이즈',
+      romanization: 'sitideu ijiba peuronteu reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 전면삼각근',
+      korean: '전면삼각근을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['EZ바', '벤치'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/seated-ez-bar-front-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-ez-bar-front-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '중급', 'EZ바', '벤치'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'single-arm-dumbbell-shoulder-press',
+    name: {
+      english: 'Single Arm Dumbbell Shoulder Press',
+      korean: '원암 덤벨 숄더 프레스',
+      romanization: 'wonam deombel syoldeo peuleseu'
+    },
+    description: {
+      english: 'A compound shoulder exercise targeting 전면삼각근, 어깨',
+      korean: '전면삼각근, 어깨을 대상으로 하는 어깨 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근', '어깨'],
+      secondary: ['삼두근', '코어'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/single-arm-dumbbell-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-dumbbell-shoulder-press.gif'
+    },
+    tags: ['어깨', '팔', '복합운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'single-arm-dumbbell-press',
+    name: {
+      english: 'Single Arm Dumbbell Press',
+      korean: '원암 덤벨 프레스',
+      romanization: 'wonam deombel peuleseu'
+    },
+    description: {
+      english: 'A compound shoulder exercise targeting 전면삼각근, 어깨',
+      korean: '전면삼각근, 어깨을 대상으로 하는 어깨 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근', '어깨'],
+      secondary: ['삼두근', '코어'],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/single-arm-dumbbell-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-dumbbell-press.gif'
+    },
+    tags: ['어깨', '팔', '복합운동', '중급', '덤벨'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'single-arm-cable-lateral-raise',
+    name: {
+      english: 'Single Arm Cable Lateral Raise',
+      korean: '원암 케이블 레터럴 레이즈',
+      romanization: 'wonam keibeul reteoreal reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 측면삼각근, 어깨',
+      korean: '측면삼각근, 어깨을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['측면삼각근', '어깨'],
+      secondary: ['코어'],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/single-arm-cable-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-cable-lateral-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '중급', '케이블'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'incline-leaning-dumbbell-lateral-raise',
+    name: {
+      english: 'Incline Leaning Dumbbell Lateral Raise',
+      korean: '인클라인 리닝 덤벨 레터럴 레이즈',
+      romanization: 'inkullain rining deombel reteoreal reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 측면삼각근, 어깨',
+      korean: '측면삼각근, 어깨을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['측면삼각근', '어깨'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨', '인클라인벤치'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/incline-leaning-dumbbell-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-leaning-dumbbell-lateral-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '중급', '덤벨', '인클라인벤치'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'cable-kneeling-shoulder-press',
+    name: {
+      english: 'Cable Kneeling Shoulder Press',
+      korean: '케이블 닐링 숄더 프레스',
+      romanization: 'keibeul nilling syoldeo peuleseu'
+    },
+    description: {
+      english: 'A compound shoulder exercise targeting 전면삼각근, 어깨',
+      korean: '전면삼각근, 어깨을 대상으로 하는 어깨 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근', '어깨'],
+      secondary: ['삼두근', '코어'],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블'],
+    category: 'compound',
+    bodyParts: ['어깨', '팔'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-12회',
+      intermediate: '8-10회',
+      advanced: '6-8회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/cable-kneeling-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-kneeling-shoulder-press.gif'
+    },
+    tags: ['어깨', '팔', '복합운동', '중급', '케이블'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'cable-front-raise',
+    name: {
+      english: 'Cable Front Raise',
+      korean: '케이블 프론트 레이즈',
+      romanization: 'keibeul peuronteu reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 전면삼각근',
+      korean: '전면삼각근을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근'],
+      secondary: ['코어'],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/cable-front-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-front-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '초급', '케이블'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'plate-front-raise',
+    name: {
+      english: 'Plate Front Raise',
+      korean: '플레이트 프론트 레이즈',
+      romanization: 'peulleiteu peuronteu reijeu'
+    },
+    description: {
+      english: 'A isolation shoulder exercise targeting 전면삼각근',
+      korean: '전면삼각근을 대상으로 하는 어깨 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['전면삼각근'],
+      secondary: ['코어'],
+      stabilizers: ['코어']
+    },
+    equipment: ['플레이트'],
+    category: 'isolation',
+    bodyParts: ['어깨'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on shoulder muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '어깨 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '12-15회',
+      intermediate: '10-12회',
+      advanced: '8-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/shoulders/plate-front-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/plate-front-raise.gif'
+    },
+    tags: ['어깨', '고립운동', '초급', '플레이트'],
+    tips: {
+      english: [
+        'Maintain proper shoulder alignment',
+        'Avoid using momentum',
+        'Focus on controlled movement',
+        'Keep core engaged throughout'
+      ],
+      korean: [
+        '올바른 어깨 정렬 유지',
+        '반동 사용 금지',
+        '통제된 움직임에 집중',
+        '전체 동작에서 코어 참여'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using too much weight',
+        'Poor shoulder posture',
+        'Rushing through the movement',
+        'Neglecting warm-up'
+      ],
+      korean: [
+        '너무 무거운 중량 사용',
+        '잘못된 어깨 자세',
+        '동작을 서두르기',
+        '워밍업 소홀'
+      ]
+    },
+    alternatives: []
+  }
+,
+
+  {
+    id: 'machine-wide-pulldown',
+    name: {
+      english: 'Machine Wide Pulldown',
+      korean: '머신 와이드 풀다운',
+      romanization: '머신 와이드 풀다운'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 등',
+      korean: '광배근, 등을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '등'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/machine-wide-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-wide-pulldown.gif'
+    },
+    tags: ['등', '복합운동', '머신'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'machine-t-bar-row',
+    name: {
+      english: 'Machine T-Bar Row',
+      korean: '머신 티바 로우',
+      romanization: '머신 티바 로우'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 능형근',
+      korean: '광배근, 능형근을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '능형근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/machine-t-bar-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-t-bar-row.gif'
+    },
+    tags: ['등', '복합운동', '머신'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'machine-pullover',
+    name: {
+      english: 'Machine Pullover',
+      korean: '머신 풀오버',
+      romanization: '머신 풀오버'
+    },
+    description: {
+      english: 'A isolation back exercise targeting 광배근, 대흉근',
+      korean: '광배근, 대흉근을 대상으로 하는 등 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '대흉근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'isolation',
+    bodyParts: ['등'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/machine-pullover.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-pullover.gif'
+    },
+    tags: ['등', '고립운동', '머신'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'machine-high-row',
+    name: {
+      english: 'Machine High Row',
+      korean: '머신 하이 로우',
+      romanization: '머신 하이 로우'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 능형근',
+      korean: '광배근, 능형근을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '능형근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/machine-high-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-high-row.gif'
+    },
+    tags: ['등', '복합운동', '머신'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'behind-neck-pulldown',
+    name: {
+      english: 'Behind Neck Pulldown',
+      korean: '비하인드 넥 풀다운',
+      romanization: '비하인드 넥 풀다운'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 등',
+      korean: '광배근, 등을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '등'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블머신'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'advanced',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/behind-neck-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/behind-neck-pulldown.gif'
+    },
+    tags: ['등', '복합운동', '케이블머신'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'smith-barbell-row',
+    name: {
+      english: 'Smith Barbell Row',
+      korean: '스미스 바벨 로우',
+      romanization: '스미스 바벨 로우'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 능형근',
+      korean: '광배근, 능형근을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '능형근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['스미스머신'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/smith-barbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-barbell-row.gif'
+    },
+    tags: ['등', '복합운동', '스미스머신'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'assisted-pull-ups',
+    name: {
+      english: 'Assisted Pull Ups',
+      korean: '어시스트 풀업',
+      romanization: '어시스트 풀업'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 등',
+      korean: '광배근, 등을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '등'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['어시스트머신'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/assisted-pull-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/assisted-pull-ups.gif'
+    },
+    tags: ['등', '복합운동', '어시스트머신'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'underhand-barbell-row',
+    name: {
+      english: 'Underhand Barbell Row',
+      korean: '언더그립 바벨 로우',
+      romanization: '언더그립 바벨 로우'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 이두근',
+      korean: '광배근, 이두근을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '이두근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/underhand-barbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/underhand-barbell-row.gif'
+    },
+    tags: ['등', '복합운동', '바벨'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'single-arm-lat-pulldown',
+    name: {
+      english: 'Single Arm Lat Pulldown',
+      korean: '원암 랫 풀다운',
+      romanization: '원암 랫 풀다운'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 등',
+      korean: '광배근, 등을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '등'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블머신'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/single-arm-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-lat-pulldown.gif'
+    },
+    tags: ['등', '복합운동', '케이블머신'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'chest-supported-dumbbell-row',
+    name: {
+      english: 'Chest Supported Dumbbell Row',
+      korean: '체스트 서포티드 덤벨 로우',
+      romanization: '체스트 서포티드 덤벨 로우'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 능형근',
+      korean: '광배근, 능형근을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '능형근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['덤벨', '인클라인벤치'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/chest-supported-dumbbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-supported-dumbbell-row.gif'
+    },
+    tags: ['등', '복합운동', '덤벨', '인클라인벤치'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'chest-supported-barbell-row',
+    name: {
+      english: 'Chest Supported Barbell Row',
+      korean: '체스트 서포티드 바벨 로우',
+      romanization: '체스트 서포티드 바벨 로우'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 능형근',
+      korean: '광배근, 능형근을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '능형근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['바벨', '인클라인벤치'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/chest-supported-barbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-supported-barbell-row.gif'
+    },
+    tags: ['등', '복합운동', '바벨', '인클라인벤치'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'chest-supported-t-bar-row-machine',
+    name: {
+      english: 'Chest Supported T-Bar Row Machine',
+      korean: '체스트 서포티드 티바 로우 머신',
+      romanization: '체스트 서포티드 티바 로우 머신'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 능형근',
+      korean: '광배근, 능형근을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '능형근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['머신'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/chest-supported-t-bar-row-machine.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-supported-t-bar-row-machine.gif'
+    },
+    tags: ['등', '복합운동', '머신'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'cable-rope-arm-pulldown',
+    name: {
+      english: 'Cable Rope Arm Pulldown',
+      korean: '케이블 로프 암 풀다운',
+      romanization: '케이블 로프 암 풀다운'
+    },
+    description: {
+      english: 'A isolation back exercise targeting 광배근, 후면삼각근',
+      korean: '광배근, 후면삼각근을 대상으로 하는 등 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '후면삼각근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블', '로프'],
+    category: 'isolation',
+    bodyParts: ['등'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/cable-rope-arm-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-rope-arm-pulldown.gif'
+    },
+    tags: ['등', '고립운동', '케이블', '로프'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'cable-seated-row',
+    name: {
+      english: 'Cable Seated Row',
+      korean: '케이블 시티드 로우',
+      romanization: '케이블 시티드 로우'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 능형근',
+      korean: '광배근, 능형근을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '능형근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블머신'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/cable-seated-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-seated-row.gif'
+    },
+    tags: ['등', '복합운동', '케이블머신'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'cable-pullover',
+    name: {
+      english: 'Cable Pullover',
+      korean: '케이블 풀오버',
+      romanization: '케이블 풀오버'
+    },
+    description: {
+      english: 'A isolation back exercise targeting 광배근, 대흉근',
+      korean: '광배근, 대흉근을 대상으로 하는 등 고립 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '대흉근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['케이블머신'],
+    category: 'isolation',
+    bodyParts: ['등'],
+    difficulty: 'intermediate',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '12-15회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/cable-pullover.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pullover.gif'
+    },
+    tags: ['등', '고립운동', '케이블머신'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  },
+
+  {
+    id: 'plate-row',
+    name: {
+      english: 'Plate Row',
+      korean: '플레이트 로우',
+      romanization: '플레이트 로우'
+    },
+    description: {
+      english: 'A compound back exercise targeting 광배근, 능형근',
+      korean: '광배근, 능형근을 대상으로 하는 등 복합 운동'
+    },
+    targetMuscles: {
+      primary: ['광배근', '능형근'],
+      secondary: [],
+      stabilizers: ['코어']
+    },
+    equipment: ['플레이트'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Set up in proper starting position',
+        'Perform the movement with controlled form',
+        'Focus on back muscle engagement',
+        'Return to starting position with control'
+      ],
+      korean: [
+        '적절한 시작 자세로 준비',
+        '통제된 동작으로 운동 수행',
+        '등 근육 참여에 집중',
+        '통제하며 시작 자세로 돌아가기'
+      ]
+    },
+    sets: {
+      recommended: '3-4세트',
+      beginner: '2-3세트',
+      intermediate: '3-4세트',
+      advanced: '4-5세트'
+    },
+    reps: {
+      recommended: '8-12회',
+      beginner: '10-15회',
+      intermediate: '8-12회',
+      advanced: '6-10회'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/back/plate-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/plate-row.gif'
+    },
+    tags: ['등', '복합운동', '플레이트'],
+    tips: {
+      english: [
+        'Maintain proper back alignment',
+        'Control the negative portion',
+        'Squeeze at peak contraction'
+      ],
+      korean: [
+        '올바른 등 정렬 유지',
+        '네거티브 동작 통제',
+        '최대 수축 시 조이기'
+      ]
+    },
+    commonMistakes: {
+      english: [
+        'Using momentum',
+        'Not engaging lats properly',
+        'Rounding the back'
+      ],
+      korean: [
+        '반동 사용',
+        '광배근 참여 부족',
+        '등 둥글게 하기'
+      ]
+    },
+    alternatives: []
+  }
 ];
 
 // Exercise categories for filtering
