@@ -137,6 +137,74 @@ export const BODY_PARTS_KR = {
 // Exercise database with extracted data
 export const EXERCISE_DATABASE: ExerciseData[] = [
   {
+    id: 'wide-grip-lat-pulldown',
+    name: {
+      english: 'Wide-Grip Lat Pulldown',
+      korean: '와이드 그립 풀다운',
+      romanization: 'waideu geurip puldaun'
+    },
+    description: {
+      english: 'A back exercise performed on a cable machine with a wide grip to target the latissimus dorsi.',
+      korean: '케이블 머신에서 넓은 그립으로 광배근을 타겟으로 하는 등 운동입니다.'
+    },
+    targetMuscles: {
+      primary: ['latissimus dorsi'],
+      secondary: ['middle back', 'biceps', 'rear deltoids']
+    },
+    equipment: ['cable machine', 'lat pulldown bar'],
+    category: 'compound',
+    bodyParts: ['등'],
+    difficulty: 'beginner',
+    instructions: {
+      english: [
+        'Sit at a lat pulldown machine and grasp the bar with a wide overhand grip',
+        'Keep your chest up and lean back slightly',
+        'Pull the bar down to your upper chest',
+        'Squeeze your shoulder blades together at the bottom',
+        'Slowly return to the starting position'
+      ],
+      korean: [
+        '랫 풀다운 머신에 앉아 바를 넓은 오버핸드 그립으로 잡습니다',
+        '가슴을 펴고 약간 뒤로 기대세요',
+        '바를 가슴 위쪽으로 당겨내립니다',
+        '하단에서 견갑골을 함께 조입니다',
+        '천천히 시작 위치로 돌아갑니다'
+      ]
+    },
+    sets: {
+      recommended: '3-4 sets',
+      beginner: '2-3 sets',
+      intermediate: '3-4 sets',
+      advanced: '4-5 sets'
+    },
+    reps: {
+      recommended: '8-12 reps',
+      beginner: '10-12 reps',
+      intermediate: '8-12 reps',
+      advanced: '6-10 reps'
+    },
+    media: {
+      gifUrl: './assets/exercise-gifs/pectorals/barbell_bench_press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/barbell_bench_press.gif'
+    },
+    tags: ['back', 'cable', 'pull', 'compound'],
+    tips: {
+      english: [
+        'Focus on pulling with your elbows, not your hands',
+        'Keep your core engaged throughout the movement',
+        'Avoid using momentum or swinging'
+      ],
+      korean: [
+        '손이 아닌 팔꿈치로 당기는 것에 집중하세요',
+        '운동 내내 코어를 단단히 유지하세요',
+        '반동이나 스윙을 사용하지 마세요'
+      ]
+    },
+    variations: ['close-grip lat pulldown', 'reverse-grip lat pulldown', 'v-bar pulldown'],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  },
+  {
     id: 'cable-crossover',
     name: {
       english: 'Cable Crossover',
@@ -6656,7 +6724,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     id: 'pause-deadlift',
     name: {
       english: 'Pause Deadlift',
-      korean: '일시정지 데드리프트',
+      korean: '일자정지 데드리프트',
       romanization: 'ilsijeongji dedeulipeuteu'
     },
     description: {
@@ -6824,7 +6892,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
   {
     id: 'close-grip-pull-up',
     name: {
-      english: 'Close Grip Pull-Up',
+      english: 'Close-Grip Pull-Up',
       korean: '클로즈 그립 풀업',
       romanization: 'keullojeu geurip puleop'
     },
@@ -7906,7 +7974,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     id: 't-bar-row',
     name: {
       english: 'T-Bar Row',
-      korean: 'T바 로우',
+      korean: '티바로우',
       romanization: 'tiba lou'
     },
     description: {
@@ -17714,8 +17782,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '3-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/barbell-squat/',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/barbell_squat.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/barbell_bench_press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/barbell_bench_press.gif'
     },
     tags: ['다리', '둔근', '복합운동', '중급', '스쿼트', '기본운동'],
     tips: {
@@ -20619,7 +20687,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
   {
     id: 'chin-up',
     name: {
-      english: 'Chin Up',
+      english: 'Chin-Up',
       korean: '친업',
       romanization: 'chineop'
     },
@@ -20931,7 +20999,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
   {
     id: 'close-grip-pull-up',
     name: {
-      english: 'Close Grip Pull Up',
+      english: 'Close-Grip Pull-Up',
       korean: '클로즈 그립 풀업',
       romanization: 'keullojeu geurip puleop'
     },
@@ -25377,7 +25445,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
   {
     id: 'negative-pull-up',
     name: {
-      english: 'Negative Pull Up',
+      english: 'Negative Pull-Up',
       korean: '네거티브 풀업',
       romanization: 'negeobeub puleop'
     },
@@ -26002,7 +26070,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     id: 'pause-deadlift',
     name: {
       english: 'Pause Deadlift',
-      korean: '포즈 데드리프트',
+      korean: '일자정지 데드리프트',
       romanization: 'pojeu dedeuripteu'
     },
     description: {
