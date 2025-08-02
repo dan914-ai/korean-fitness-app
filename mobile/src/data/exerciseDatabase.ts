@@ -195,8 +195,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-16회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/cable-standing-crossover.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-crossover.gif'
+      gifUrl: './assets/exercise-gifs/back/cable-face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/cable-crossover.gif'
     },
     tags: ['가슴', '케이블', '고립운동', '초급자'],
     tips: {
@@ -277,8 +277,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/matched/close-grip-lat-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/close-grip-lat-pulldown.gif'
+      gifUrl: './assets/exercise-gifs/back/lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/close-grip-lat-pulldown.gif'
     },
     tags: ['등', '랫풀다운', '복합운동', '초급자', '머신'],
     tips: {
@@ -360,7 +360,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/cable-neutral-grip-lat-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-lat-pulldown.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/neutral-grip-lat-pulldown.gif'
     },
     tags: ['등', '랫풀다운', '뉴트럴그립', '복합운동', '머신'],
     tips: {
@@ -443,8 +443,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/matched/barbell-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-row.gif'
+      gifUrl: './assets/exercise-gifs/back/t-bar-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/barbell-row.gif'
     },
     tags: ['등', '바벨', '복합운동', '중급자'],
     tips: {
@@ -524,7 +524,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/reverse-deficit-lunge.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-reverse-lunge.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/deficit-reverse-lunge.gif'
     },
     tags: ['다리', '런지', '플랫폼', '중급자'],
     tips: {
@@ -608,7 +608,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/single-leg-calf-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-calf-raise.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/calves/single-leg-calf-raise.gif'
     },
     tags: ['종아리', '고립운동', '단측성', '초급자'],
     tips: {
@@ -691,7 +691,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/kettlebell-goblet-squat.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/goblet-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/goblet-squat.gif'
     },
     tags: ['다리', '스쿼트', '덤벨', '케틀벨', '초급자'],
     tips: {
@@ -776,8 +776,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/10/dumbbell-sumo-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-sumo-squat.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/incline-dumbbell-fly.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/dumbbell-sumo-squat.gif'
     },
     tags: ['다리', '스모스쿼트', '덤벨', '초급자'],
     tips: {
@@ -864,8 +864,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-6회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/military-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/military-press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/smith-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/military-press.gif'
     },
     tags: ['어깨', '바벨', '복합운동', '중급자'],
     tips: {
@@ -946,8 +946,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/matched/bent-over-dumbbell-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bent-over-dumbbell-row.gif'
+      gifUrl: './assets/exercise-gifs/back/chest-supported-dumbbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/bent-over-dumbbell-row.gif'
     },
     tags: ['등', '덤벨', '단측성', '초급자'],
     tips: {
@@ -1027,7 +1027,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/ring-muscle-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/ring-muscle-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/ring-muscle-up.gif'
     },
     tags: ['체조링', '맨몸운동', '고급자', '상체'],
     tips: {
@@ -1107,7 +1107,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/02/parallel-bar-tricep-dips.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/parallel-dips.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/parallel-dips.gif'
     },
     tags: ['가슴', '삼두', '맨몸운동', '중급자'],
     tips: {
@@ -1189,7 +1189,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/pin-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pin-press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/pin-press.gif'
     },
     tags: ['가슴', '바벨', '고급자', '파워'],
     tips: {
@@ -1273,7 +1273,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/standing-landmine-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/landmine-press.gif'
     },
     tags: ['어깨', '랜드마인', '초급자'],
     tips: {
@@ -1357,7 +1357,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2024/01/landmine-single-arm-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-landmine-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/single-arm-landmine-row.gif'
     },
     tags: ['등', '랜드마인', '단측성', '중급자'],
     tips: {
@@ -1437,7 +1437,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/deficit-push-ups.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-push-ups.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/deficit-push-ups.gif'
     },
     tags: ['가슴', '맨몸운동', '중급자'],
     tips: {
@@ -1522,8 +1522,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/cable-fly.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-chest-fly.gif'
+      gifUrl: './assets/exercise-gifs/back/chest-supported-barbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/cable-chest-fly.gif'
     },
     tags: ['가슴', '케이블', '고립운동', '초급자'],
     tips: {
@@ -1609,7 +1609,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/dumbbell-front-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-front-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/dumbbell-front-squat.gif'
     },
     tags: ['다리', '덤벨', '스쿼트', '중급자'],
     tips: {
@@ -1691,7 +1691,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/barbell-floor-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/floor-press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/floor-press.gif'
     },
     tags: ['팔', '삼두', '바벨', '중급자'],
     tips: {
@@ -1777,7 +1777,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/single-leg-hip-thrust-muscles.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-hip-thrust.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/single-leg-hip-thrust.gif'
     },
     tags: ['둔부', '단측성', '중급자'],
     tips: {
@@ -1861,7 +1861,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/standing-cable-straight-arm-pushdown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/standing-straight-arm-lat-pulldown.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/standing-straight-arm-lat-pulldown.gif'
     },
     tags: ['등', '케이블', '중급자'],
     tips: {
@@ -1947,7 +1947,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/elevated-glute-bridge.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/elevated-glute-bridge.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/elevated-glute-bridge.gif'
     },
     tags: ['둔부', '초급자', '고립운동'],
     tips: {
@@ -2033,7 +2033,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/12/landmine-deadlift-movement.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/landmine-deadlift.gif'
     },
     tags: ['다리', '둔부', '랜드마인', '중급자'],
     tips: {
@@ -2117,7 +2117,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/kettlebell-squat-clean.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-squat-clean.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/kettlebell-squat-clean.gif'
     },
     tags: ['케틀벨', '고급자', '폭발적'],
     tips: {
@@ -2203,7 +2203,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/smith-machine-calf-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-calf-raise.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/calves/smith-machine-calf-raise.gif'
     },
     tags: ['종아리', '스미스머신', '초급자'],
     tips: {
@@ -2285,7 +2285,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/dumbbell-face-pull.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-face-pull.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/dumbbell-face-pull.gif'
     },
     tags: ['어깨', '등', '덤벨', '초급자'],
     tips: {
@@ -2371,7 +2371,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/suitcase-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suitcase-deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/suitcase-deadlift.gif'
     },
     tags: ['다리', '둔부', '단측성', '중급자'],
     tips: {
@@ -2451,7 +2451,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/pec-deck.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pec-deck.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/pec-deck.gif'
     },
     tags: ['가슴', '머신', '고립운동', '초급자'],
     tips: {
@@ -2535,7 +2535,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/nordic-hamstring-curl-movement.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/nordic-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/nordic-curl.gif'
     },
     tags: ['햄스트링', '편심성', '고급자', '맨몸운동'],
     tips: {
@@ -2617,7 +2617,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/band-pull-apart.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/band-pull-apart.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/band-pull-apart.gif'
     },
     tags: ['어깨', '등', '밴드', '웜업', '초급자'],
     tips: {
@@ -2697,7 +2697,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/shoulder-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/shoulder-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/shoulder-push-up.gif'
     },
     tags: ['어깨', '맨몸운동', '중급자'],
     tips: {
@@ -2783,7 +2783,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/dumbbell-hack-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-hack-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/dumbbell-hack-squat.gif'
     },
     tags: ['다리', '대퇴사두근', '덤벨', '중급자'],
     tips: {
@@ -2864,8 +2864,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/chest-press-machine.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-press-machine.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/machine-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/chest-press-machine.gif'
     },
     tags: ['가슴', '머신', '초급자', '안전'],
     tips: {
@@ -2953,7 +2953,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/05/landmine-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/landmine-squat.gif'
     },
     tags: ['다리', '랜드마인', '중급자'],
     tips: {
@@ -3041,7 +3041,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/deficit-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/deficit-deadlift.gif'
     },
     tags: ['데드리프트', '고급자', '플랫폼'],
     tips: {
@@ -3118,8 +3118,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/matched/arnold-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/arnold-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/arnold-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/arnold-press.gif'
     },
     tags: ['어깨', '덤벨', '복합운동', '중급자', '삼각근'],
     tips: {
@@ -3205,7 +3205,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/board-chest-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/board-bench-press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/board-bench-press.gif'
     },
     tags: ['가슴', '바벨', '복합운동', '고급자', '파워리프팅'],
     tips: {
@@ -3289,7 +3289,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/spider-curls.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/spider-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/spider-curl.gif'
     },
     tags: ['팔', '덤벨', '고립운동', '초급자', '이두근'],
     tips: {
@@ -3373,7 +3373,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/dumbbell-squat.gif'
     },
     tags: ['다리', '덤벨', '복합운동', '초급자', '스쿼트'],
     tips: {
@@ -3463,7 +3463,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/yates-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/yates-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/yates-row.gif'
     },
     tags: ['등', '바벨', '복합운동', '중급자', '광배근'],
     tips: {
@@ -3552,8 +3552,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '15-18회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/matched/cable-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-row.gif'
+      gifUrl: './assets/exercise-gifs/back/cable-seated-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/cable-row.gif'
     },
     tags: ['등', '케이블', '복합운동', '초급자', '광배근'],
     tips: {
@@ -3643,7 +3643,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/zercher-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zercher-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/zercher-squat.gif'
     },
     tags: ['다리', '바벨', '복합운동', '고급자', '코어'],
     tips: {
@@ -3726,8 +3726,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/09/barbell-incline-bench-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-barbell-bench-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/seated-barbell-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/incline-barbell-bench-press.gif'
     },
     tags: ['가슴', '바벨', '복합운동', '중급자', '상부가슴'],
     tips: {
@@ -3813,7 +3813,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/barbell-upright-row-standing.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/upright-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/traps/upright-row.gif'
     },
     tags: ['어깨', '바벨', '복합운동', '중급자', '승모근'],
     tips: {
@@ -3899,7 +3899,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/inverted-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inverted-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/inverted-row.gif'
     },
     tags: ['등', '자중', '복합운동', '초급자', '광배근'],
     tips: {
@@ -3985,7 +3985,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/bodyweight-bulgarian-split-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bulgarian-split-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/bulgarian-split-squat.gif'
     },
     tags: ['다리', '자중', '복합운동', '중급자', '단측운동'],
     tips: {
@@ -4069,7 +4069,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/08/overhead-tricep-stretch.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-tricep-stretch.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/overhead-tricep-stretch.gif'
     },
     tags: ['팔', '스트레칭', '정적스트레칭', '초급자', '삼두근'],
     tips: {
@@ -4150,8 +4150,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/barbell-decline-bench-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-decline-bench-press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/decline-barbell-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/barbell-decline-bench-press.gif'
     },
     tags: ['가슴', '바벨', '복합운동', '고급자', '하부가슴'],
     tips: {
@@ -4235,7 +4235,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/barbell-wrist-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-wrist-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/forearms/barbell-wrist-curl.gif'
     },
     tags: ['팔', '바벨', '고립운동', '초급자', '전완근'],
     tips: {
@@ -4318,8 +4318,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/matched/barbell-pullover.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-pullover.gif'
+      gifUrl: './assets/exercise-gifs/back/barbell-pullover.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/barbell-pullover.gif'
     },
     tags: ['가슴', '등', '바벨', '복합운동', '중급자'],
     tips: {
@@ -4413,7 +4413,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/cable-pull-through.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pull-through.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/cable-pull-through.gif'
     },
     tags: ['다리', '둔근', '케이블', '복합운동', '초급자'],
     tips: {
@@ -4499,7 +4499,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/weighted-step-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/step-ups.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/step-ups.gif'
     },
     tags: ['다리', '자중', '복합운동', '초급자', '단측운동'],
     tips: {
@@ -4585,7 +4585,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/sled-push-muscles.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sled-push.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/sled-push.gif'
     },
     tags: ['전신', '기능적', '복합운동', '중급자', '컨디셔닝'],
     tips: {
@@ -4669,7 +4669,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/overhead-cable-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/high-pulley-cable-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/high-pulley-cable-curl.gif'
     },
     tags: ['팔', '케이블', '고립운동', '초급자', '이두근'],
     tips: {
@@ -4751,7 +4751,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/pistol-squat-muscles.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pistol-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/pistol-squat.gif'
     },
     tags: ['다리', '자중', '복합운동', '고급자', '단측운동'],
     tips: {
@@ -4837,7 +4837,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/knee-extension.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-knee-extension.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/seated-knee-extension.gif'
     },
     tags: ['다리', '의자', '고립운동', '초급자', '대퇴사두근'],
     tips: {
@@ -4919,7 +4919,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/dead-hang.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dead-hang.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/dead-hang.gif'
     },
     tags: ['팔', '코어', '등척성', '초급자', '그립'],
     tips: {
@@ -5001,7 +5001,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/plyometric-push-ups.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/plyometric-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/plyometric-push-up.gif'
     },
     tags: ['가슴', '팔', '자중', '복합운동', '고급자', '플라이오메트릭'],
     tips: {
@@ -5086,8 +5086,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '20-25회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/matched/face-pull.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/face-pull.gif'
+      gifUrl: './assets/exercise-gifs/back/face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/face-pull.gif'
     },
     tags: ['어깨', '등', '케이블', '복합운동', '중급자', '자세개선'],
     tips: {
@@ -5173,7 +5173,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-tricep-kickback.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-tricep-kickback.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/dumbbell-tricep-kickback.gif'
     },
     tags: ['팔', '덤벨', '고립운동', '초급자', '삼두근'],
     tips: {
@@ -5263,7 +5263,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/cross-body-hammer-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossbody-hammer-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/crossbody-hammer-curl.gif'
     },
     tags: ['팔', '덤벨', '고립운동', '초급자', '이두근'],
     tips: {
@@ -5347,7 +5347,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/barbell-shrug-muscles.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-shrug.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/traps/barbell-shrug.gif'
     },
     tags: ['어깨', '등', '바벨', '고립운동', '초급자', '승모근'],
     tips: {
@@ -5431,7 +5431,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/knee-push-ups.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/knee-push-up.gif'
     },
     tags: ['가슴', '팔', '자중', '복합운동', '초급자', '수정운동'],
     tips: {
@@ -5517,7 +5517,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/06/sphinx-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sphinx-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/sphinx-push-up.gif'
     },
     tags: ['팔', '가슴', '자중', '복합운동', '고급자', '삼두근'],
     tips: {
@@ -5605,7 +5605,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/front-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/front-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/front-squat.gif'
     },
     tags: ['다리', '바벨', '복합운동', '중급자', '대퇴사두근'],
     tips: {
@@ -5688,7 +5688,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/close-grip-lat-pulldown.gif'
+      gifUrl: './assets/exercise-gifs/back/lat-pulldown.gif'
     },
     tags: ['등', '머신', '복합운동', '초급자', '광배근'],
     tips: {
@@ -5776,7 +5776,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/muscle-ups-movement.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/muscle-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/muscle-up.gif'
     },
     tags: ['등', '가슴', '팔', '자중', '복합운동', '고급자', '폭발적'],
     tips: {
@@ -5862,7 +5862,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/handstand-pushup.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/handstand-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/handstand-push-up.gif'
     },
     tags: ['어깨', '팔', '코어', '자중', '복합운동', '고급자', '역립'],
     tips: {
@@ -5944,7 +5944,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/barbell-cheat-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-cheat-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/barbell-cheat-curl.gif'
     },
     tags: ['팔', '바벨', '복합운동', '고급자', '이두근', '치트'],
     tips: {
@@ -6028,7 +6028,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/wide-grip-barbell-curls.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-barbell-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/wide-grip-barbell-curl.gif'
     },
     tags: ['팔', '바벨', '고립운동', '초급자', '이두근'],
     tips: {
@@ -6109,8 +6109,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/eccentric-pull-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative-pull-up.gif'
+      gifUrl: './assets/exercise-gifs/back/pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/negative-pull-up.gif'
     },
     tags: ['등', '팔', '자중', '복합운동', '초급자', '편심성'],
     tips: {
@@ -6191,7 +6191,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/chin-ups.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chin-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/chin-up.gif'
     },
     tags: ['등', '팔', '풀업바', '복합운동', '중급자'],
     tips: {
@@ -6280,7 +6280,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/push-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-push-press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/barbell-push-press.gif'
     },
     tags: ['어깨', '전신', '폭발력', '복합운동', '중급자'],
     tips: {
@@ -6364,7 +6364,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/07/tricep-overhead-extension.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tricep-overhead-extension.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/tricep-overhead-extension.gif'
     },
     tags: ['팔', '삼두근', '고립운동', '초급자'],
     tips: {
@@ -6448,7 +6448,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/leg-extension.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/leg-extension.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/leg-extension.gif'
     },
     tags: ['다리', '대퇴사두근', '머신', '고립운동', '초급자'],
     tips: {
@@ -6531,7 +6531,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/resistance-band-push-ups.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/resistance-band-push-up.gif'
     },
     tags: ['가슴', '저항밴드', '복합운동', '중급자'],
     tips: {
@@ -6619,7 +6619,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/smith-machine-squat.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/smith-machine-squat.gif'
     },
     tags: ['다리', '스미스머신', '복합운동', '중급자'],
     tips: {
@@ -6709,7 +6709,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/pause-deadlift.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pause-deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/pause-deadlift.gif'
     },
     tags: ['등', '다리', '바벨', '복합운동', '고급자'],
     tips: {
@@ -6792,7 +6792,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/incline-dumbbell-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-dumbbell-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/incline-dumbbell-curl.gif'
     },
     tags: ['팔', '이두근', '덤벨', '고립운동', '초급자'],
     tips: {
@@ -6955,7 +6955,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-seated-zottman-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zottman-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/zottman-curl.gif'
     },
     tags: ['팔', '이두근', '전완', '덤벨', '중급자'],
     tips: {
@@ -7038,7 +7038,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/incline-push-up-bench.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/incline-push-up.gif'
     },
     tags: ['가슴', '맨몸', '초급자', '복합운동'],
     tips: {
@@ -7121,7 +7121,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/dumbbell-bicep-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-bicep-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/dumbbell-bicep-curl.gif'
     },
     tags: ['팔', '이두근', '덤벨', '고립운동', '초급자'],
     tips: {
@@ -7282,7 +7282,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/full-wrist-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wrist-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/forearms/wrist-push-up.gif'
     },
     tags: ['가슴', '손목', '무술', '고급자', '맨몸'],
     tips: {
@@ -7449,7 +7449,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/barbell-reverse-wrist-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-reverse-wrist-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/forearms/barbell-reverse-wrist-curl.gif'
     },
     tags: ['팔', '전완', '손목', '바벨', '고립운동'],
     tips: {
@@ -7699,8 +7699,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-15회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/matched/pull-ups.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-pull-up.gif'
+      gifUrl: './assets/exercise-gifs/back/pull-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/neutral-grip-pull-up.gif'
     },
     tags: ['등', '팔', '중립그립', '풀업바', '초급자'],
     tips: {
@@ -7788,7 +7788,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/04/clapping-push-up.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clapping-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/clapping-push-up.gif'
     },
     tags: ['가슴', '폭발력', '플라이오메트릭', '고급자', '맨몸'],
     tips: {
@@ -7871,7 +7871,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/weighted-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/weighted-push-up.gif'
     },
     tags: ['가슴', '웨이트', '복합운동', '중급자'],
     tips: {
@@ -7955,9 +7955,9 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/matched/t-bar-row.gif',
+      gifUrl: './assets/exercise-gifs/back/t-bar-row.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/t-bar-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/t-bar-row.gif'
     },
     tags: ['등', 'T바', '복합운동', '초급자'],
     tips: {
@@ -8126,7 +8126,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/svend-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/svend-press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/svend-press.gif'
     },
     tags: ['가슴', '등척성', '원판', '고립운동', '초급자'],
     tips: {
@@ -8293,7 +8293,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-pushdown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps-pushdown.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/triceps-pushdown.gif'
     },
     tags: ['팔', '삼두근', '케이블', '고립운동', '초급자'],
     tips: {
@@ -8378,7 +8378,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/band-reverse-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/reverse-squat.gif'
     },
     tags: ['다리', '엉덩이', '저항밴드', '재활운동', '초급자'],
     tips: {
@@ -8458,7 +8458,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/seated-calf-raise.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-calf-raise.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/calves/seated-calf-raise.gif'
     },
     tags: ['다리', '종아리', '가자미근', '고립운동', '초급자'],
     tips: {
@@ -8705,7 +8705,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/03/barbell-sumo-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-sumo-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/barbell-sumo-squat.gif'
     },
     tags: ['다리', '엉덩이', '바벨', '복합운동', '중급자'],
     tips: {
@@ -8791,7 +8791,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/hang-clean.gif',
       gifUnavailable: true,
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hang-clean.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/hang-clean.gif'
     },
     tags: ['전신', '폭발력', '바벨', '올림픽리프팅', '중급자'],
     tips: {
@@ -9036,7 +9036,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/pike-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pike-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/pike-push-up.gif'
     },
     tags: ['어깨', '삼두근', '맨몸', '복합운동', '중급자'],
     tips: {
@@ -9121,7 +9121,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/barbell-clean-and-press-muscles.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clean-and-press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/clean-and-press.gif'
     },
     tags: ['전신', '올림픽', '폭발적', '근력', '고급'],
     tips: {
@@ -9213,7 +9213,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/kettlebell-sumo-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-sumo-deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/kettlebell-sumo-deadlift.gif'
     },
     tags: ['다리', '케틀벨', '데드리프트', '둔부', '중급'],
     tips: {
@@ -9303,7 +9303,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/half-knee-bend-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/half-knee-bends.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/half-knee-bends.gif'
     },
     tags: ['초급자', '맨몸', '재활', '다리', '기초'],
     tips: {
@@ -9389,7 +9389,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/dumbbell-hammer-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hammer-curls.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/hammer-curls.gif'
     },
     tags: ['팔', '이두근', '덤벨', '초급자', '고립'],
     tips: {
@@ -9485,7 +9485,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/frog-hip-thrust.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/frog-hip-thrust.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/frog-hip-thrust.gif'
     },
     tags: ['둔부', '힙 스러스트', '내전근', '중급', '변형'],
     tips: {
@@ -9575,7 +9575,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/02/dumbbell-incline-hammer-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-hammer-curls.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/incline-hammer-curls.gif'
     },
     tags: ['팔', '이두근', '인클라인', '덤벨', '초급자'],
     tips: {
@@ -9662,7 +9662,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/ez-bar-preacher-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/preacher-curls.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/preacher-curls.gif'
     },
     tags: ['팔', '이두근', '프리처', '중급', '고립'],
     tips: {
@@ -9747,7 +9747,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/weighted-pull-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-pull-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/weighted-pull-up.gif'
     },
     tags: ['등', '풀업', '웨이티드', '고급', '복합'],
     tips: {
@@ -9919,8 +9919,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/01/chest-dip-movement.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dips.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/dips.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/dips.gif'
     },
     tags: ['가슴', '삼두근', '딥스', '자중', '중급'],
     tips: {
@@ -10006,7 +10006,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/banded-face-pull.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/banded-face-pull.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/banded-face-pull.gif'
     },
     tags: ['어깨', '등', '밴드', '초급', '자세교정'],
     tips: {
@@ -10097,7 +10097,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/push-up-with-rotation.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/push-ups-with-rotation.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/push-ups-with-rotation.gif'
     },
     tags: ['가슴', '푸시업', '로테이션', '중급', '코어'],
     tips: {
@@ -10187,7 +10187,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/crossfit-cluster.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossfit-cluster.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/crossfit-cluster.gif'
     },
     tags: ['전신', '크로스핏', '클러스터', '고급', '폭발적'],
     tips: {
@@ -10276,7 +10276,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/inner-bicep-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inner-biceps-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/inner-biceps-curl.gif'
     },
     tags: ['팔', '이두근', '이너', '중급', '고립'],
     tips: {
@@ -10366,7 +10366,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/tuck-crunch.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tuck-crunch.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/abdominals/tuck-crunch.gif'
     },
     tags: ['코어', '복근', '크런치', '중급', '매트'],
     tips: {
@@ -10454,7 +10454,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/glute-bridge.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-glute-bridge.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/resistance-band-glute-bridge.gif'
     },
     tags: ['둔부', '밴드', '브리지', '중급', '안정성'],
     tips: {
@@ -10543,7 +10543,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/cable-drag-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-drag-curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/cable-drag-curl.gif'
     },
     tags: ['팔', '이두근', '케이블', '중급', '고립'],
     tips: {
@@ -10639,7 +10639,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/knee-touch-crunch.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-touch-crunch.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/abdominals/knee-touch-crunch.gif'
     },
     tags: ['코어', '복근', '크런치', '초급', '자중'],
     tips: {
@@ -10733,7 +10733,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/low-bar-squat-form.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/low-bar-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/low-bar-squat.gif'
     },
     tags: ['다리', '스쿼트', '로우바', '고급', '복합'],
     tips: {
@@ -10823,7 +10823,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/captains-chair-leg-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/captains-chair-leg-raise.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/abdominals/captains-chair-leg-raise.gif'
     },
     tags: ['코어', '레그레이즈', '캡틴스체어', '중급', '복합'],
     tips: {
@@ -10914,8 +10914,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/matched/wide-grip-lat-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-lat-pulldown.gif'
+      gifUrl: './assets/exercise-gifs/back/wide-grip-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/wide-grip-lat-pulldown.gif'
     },
     tags: ['등', '랫풀다운', '와이드그립', '중급', '복합'],
     tips: {
@@ -11004,7 +11004,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/alternate-heel-touchers.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/alternate-heel-touches.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/abdominals/alternate-heel-touches.gif'
     },
     tags: ['코어', '복사근', '교대', '중급', '자중'],
     tips: {
@@ -11088,7 +11088,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/duck-walk.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/duck-walk.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cardio/duck-walk.gif'
     },
     tags: ['다리', '둔부', '자중', '초급', '운동성'],
     tips: {
@@ -11178,7 +11178,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/overhead-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/overhead-squat.gif'
     },
     tags: ['다리', '바벨', '복합운동', '고급자', '올림픽 리프팅'],
     tips: {
@@ -11263,8 +11263,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-15회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/12/dumbbell-close-grip-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-close-grip-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/single-arm-dumbbell-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/dumbbell-close-grip-press.gif'
     },
     tags: ['가슴', '덤벨', '복합운동', '중급자', '상완삼두근'],
     tips: {
@@ -11348,7 +11348,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-push-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-push-press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/dumbbell-push-press.gif'
     },
     tags: ['어깨', '덤벨', '복합운동', '중급자', '폭발력'],
     tips: {
@@ -11436,7 +11436,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-rear-delt-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-rear-delt-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/cable-rear-delt-row.gif'
     },
     tags: ['어깨', '케이블', '복합운동', '초급자', '후면 삼각근'],
     tips: {
@@ -11522,7 +11522,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/kettlebell-upright-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-upright-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/kettlebell-upright-row.gif'
     },
     tags: ['어깨', '케틀벨', '복합운동', '중급자', '승모근'],
     tips: {
@@ -11616,7 +11616,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/straight-leg-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/straight-leg-deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/straight-leg-deadlift.gif'
     },
     tags: ['다리', '바벨', '복합운동', '중급자', '햄스트링'],
     tips: {
@@ -11795,7 +11795,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/barbell-push-jerk-muscles.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/push-jerk.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/push-jerk.gif'
     },
     tags: ['전신', '바벨', '복합운동', '고급자', '올림픽 리프팅', '폭발력'],
     tips: {
@@ -11879,7 +11879,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dive-bomber-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dive-bomber-push-ups.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/dive-bomber-push-ups.gif'
     },
     tags: ['가슴', '맨몸', '복합운동', '중급자', '요가', '체조'],
     tips: {
@@ -11967,7 +11967,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/dumbbell-glute-bridge.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-glute-bridge.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/dumbbell-glute-bridge.gif'
     },
     tags: ['둔부', '덤벨', '고립운동', '초급자', '저충격'],
     tips: {
@@ -12055,7 +12055,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/resistance-band-lunge.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-lunge.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/resistance-band-lunge.gif'
     },
     tags: ['다리', '저항 밴드', '복합운동', '초급자', '기능성'],
     tips: {
@@ -12139,7 +12139,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/03/pendlay-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-pendlay-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/barbell-pendlay-row.gif'
     },
     tags: ['등', '바벨', '복합운동', '중급자', '폭발력'],
     tips: {
@@ -12227,7 +12227,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/tire-flip.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tire-flip.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/tire-flip.gif'
     },
     tags: ['전신', '타이어', '복합운동', '고급자', '스트롱맨', '기능성'],
     tips: {
@@ -12315,7 +12315,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/body-saw-plank.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/body-saw-plank.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/abdominals/body-saw-plank.gif'
     },
     tags: ['코어', '맨몸', '고립운동', '중급자', '플랭크'],
     tips: {
@@ -12405,7 +12405,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cable-pushdown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pushdown.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/cable-pushdown.gif'
     },
     tags: ['팔', '케이블', '고립운동', '초급자', '상완삼두근'],
     tips: {
@@ -12494,7 +12494,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '10-12회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/barbell-bent-over-row.gif'
+      gifUrl: './assets/exercise-gifs/back/t-bar-row.gif'
     },
     tags: ['등', '바벨', '복합운동', '중급자', '자유 중량'],
     tips: {
@@ -12584,7 +12584,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/cobra-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cobra-push-up.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/cobra-push-up.gif'
     },
     tags: ['가슴', '맨몸', '복합운동', '중급자', '유연성', '척추'],
     tips: {
@@ -12676,7 +12676,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/shrimp-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/shrimp-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/shrimp-squat.gif'
     },
     tags: ['다리', '맨몸', '복합운동', '고급자', '단측운동', '균형'],
     tips: {
@@ -12766,7 +12766,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/frog-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/frog-squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/frog-squat.gif'
     },
     tags: ['다리', '맨몸', '복합운동', '초급자', '가동성', '기능성'],
     tips: {
@@ -12854,7 +12854,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/cable-one-arm-lateral-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-cable-lateral-raises.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/single-arm-cable-lateral-raises.gif'
     },
     tags: ['어깨', '케이블', '고립운동', '초급자', '삼각근'],
     tips: {
@@ -12944,7 +12944,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/11/prone-y-raise-movement.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/prone-y-raises.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/prone-y-raises.gif'
     },
     tags: ['어깨', '등', '맨몸', '고립운동', '초급자', '자세 교정'],
     tips: {
@@ -13032,7 +13032,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/band-pull-apart.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/band-pull-aparts.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/band-pull-aparts.gif'
     },
     tags: ['어깨', '등', '저항 밴드', '복합운동', '초급자', '자세 교정'],
     tips: {
@@ -13209,7 +13209,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/10/resistance-band-hip-thrust.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/banded-hip-thrust.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/banded-hip-thrust.gif'
     },
     tags: ['둔부', '저항 밴드', '복합운동', '초급자', '고볼륨'],
     tips: {
@@ -13470,7 +13470,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '12-18회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/05/chest-press-machine.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/machine-shoulder-press.gif'
     },
     tags: ['가슴', '머신', '복합운동', '초급자', '안전'],
     tips: {
@@ -13556,7 +13556,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/cable-reverse-grip-pushdown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/underhand-tricep-pushdown.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/underhand-tricep-pushdown.gif'
     },
     tags: ['팔', '케이블', '고립운동', '초급자', '상완삼두근'],
     tips: {
@@ -13996,7 +13996,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/07/bodyweight-forward-lunge.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/lunges.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/lunges.gif'
     },
     tags: ['다리', '맨몸', '복합운동', '초급자', '단측운동'],
     tips: {
@@ -14250,7 +14250,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/knuckle-push-ups.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knuckle_pushups.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/knuckle_pushups.gif'
     },
     tags: ['가슴', '팔', '어깨', '맨몸', '복합운동', '중급자', '푸시업'],
     tips: {
@@ -14328,7 +14328,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/11/finger-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/finger_pushups.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/finger_pushups.gif'
     },
     tags: ['가슴', '팔', '어깨', '맨몸', '복합운동', '전문가', '푸시업'],
     tips: {
@@ -14501,7 +14501,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/10/negative-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative_squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/negative_squat.gif'
     },
     tags: ['다리', '바벨', '복합운동', '중급자', '에센트릭'],
     tips: {
@@ -14585,7 +14585,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/dumbbell-hex-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hex_press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/hex_press.gif'
     },
     tags: ['가슴', '덤벨', '고립운동', '중급자', '내측가슴'],
     tips: {
@@ -14750,7 +14750,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/anderson-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/anderson_squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/anderson_squat.gif'
     },
     tags: ['다리', '바벨', '복합운동', '고급자', '폭발력'],
     tips: {
@@ -14917,7 +14917,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/squat-tempo-4010.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/tempo_squat.gif'
     },
     tags: ['다리', '바벨', '복합운동', '중급자', '템포'],
     tips: {
@@ -15001,7 +15001,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/lat-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/lat_pulldown.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/lat_pulldown.gif'
     },
     tags: ['등', '어깨', '머신', '복합운동', '초급자'],
     tips: {
@@ -15168,7 +15168,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/08/reverse-nordic-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse_nordic_curl.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/reverse_nordic_curl.gif'
     },
     tags: ['다리', '맨몸', '고립운동', '중급자', '대퇴사두근'],
     tips: {
@@ -15254,7 +15254,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/mixed-grip-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/mixed_grip_deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/mixed_grip_deadlift.gif'
     },
     tags: ['등', '다리', '바벨', '복합운동', '중급자', '그립'],
     tips: {
@@ -15342,7 +15342,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/block-pull-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/block_pull_deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/block_pull_deadlift.gif'
     },
     tags: ['등', '다리', '바벨', '복합운동', '중급자', '부분범위'],
     tips: {
@@ -15513,7 +15513,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/06/barbell-romanian-deadlift-movement.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/romanian_deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/romanian_deadlift.gif'
     },
     tags: ['등', '다리', '바벨', '복합운동', '중급자', '후방연쇄'],
     tips: {
@@ -15767,7 +15767,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/military-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/military_press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/military_press.gif'
     },
     tags: ['어깨', '팔', '바벨', '복합운동', '중급자'],
     tips: {
@@ -15941,7 +15941,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/rack-pull.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/rack_pull.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/rack_pull.gif'
     },
     tags: ['등', '바벨', '복합운동', '중급자', '부분범위'],
     tips: {
@@ -16027,7 +16027,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/wide-grip-bench-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide_grip_bench_press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/wide_grip_bench_press.gif'
     },
     tags: ['가슴', '바벨', '복합운동', '중급자', '와이드그립'],
     tips: {
@@ -16111,7 +16111,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/02/dumbbell-devils-press-movement.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell_devils_press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/dumbbell_devils_press.gif'
     },
     tags: ['전신', '덤벨', '복합운동', '고급자', '폭발력', '심폐지구력'],
     tips: {
@@ -16615,7 +16615,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wide-stance-squat/',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide_stance_squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/wide_stance_squat.gif'
     },
     tags: ['다리', '둔근', '복합운동', '중급', '넓은스탠스'],
     tips: {
@@ -16703,7 +16703,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/barbell-bench-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_bench_press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/tempo_bench_press.gif'
     },
     tags: ['가슴', '팔', '복합운동', '중급', '템포', '시간압박'],
     tips: {
@@ -16794,7 +16794,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/09/squat-tempo-4010.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tempo_squats.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/tempo_squats.gif'
     },
     tags: ['다리', '둔근', '복합운동', '중급', '템포', '시간압박'],
     tips: {
@@ -16888,7 +16888,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/deck-of-cards-push-ups/',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deck_of_cards_pushups.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/deck_of_cards_pushups.gif'
     },
     tags: ['가슴', '팔', '맨몸', '중급', '지구력', '카드게임'],
     tips: {
@@ -17069,7 +17069,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/suicide-grip-bench-press/',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suicide_grip_bench_press.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/suicide_grip_bench_press.gif'
     },
     tags: ['가슴', '팔', '복합운동', '고급', '위험', '특수그립'],
     tips: {
@@ -17436,7 +17436,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2023/01/barbell-deadlift-front-view.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/barbell_deadlift.gif'
     },
     tags: ['등', '다리', '복합운동', '중급', '데드리프트', '기본운동'],
     tips: {
@@ -17622,8 +17622,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '5-8회'
     },
     media: {
-      gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2022/04/barbell-bench-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_bench_press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/barbell-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/barbell_bench_press.gif'
     },
     tags: ['가슴', '팔', '복합운동', '중급', '벤치프레스', '기본운동'],
     tips: {
@@ -17715,7 +17715,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/barbell-squat/',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/barbell_squat.gif'
     },
     tags: ['다리', '둔근', '복합운동', '중급', '스쿼트', '기본운동'],
     tips: {
@@ -17809,7 +17809,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/sumo-deadlift/',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sumo_deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/sumo_deadlift.gif'
     },
     tags: ['등', '다리', '복합운동', '중급', '데드리프트', '넓은스탠스'],
     tips: {
@@ -18180,7 +18180,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/kettlebell-deadlift/',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell_deadlift.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/kettlebell_deadlift.gif'
     },
     tags: ['등', '다리', '복합운동', '초급', '케틀벨', '데드리프트'],
     tips: {
@@ -18276,7 +18276,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/12/how-to-do-a-jumping-pull-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/jumping_pull_ups.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/jumping_pull_ups.gif'
     },
     tags: ['등', '팔', '다리', '복합운동', '중급', '맨몸', '점프'],
     tips: {
@@ -18372,7 +18372,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/kneeling-squat/',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kneeling_squat.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/kneeling_squat.gif'
     },
     tags: ['다리', '둔근', '복합운동', '중급', '무릎꿇기', '관절친화적'],
     tips: {
@@ -18464,7 +18464,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: 'https://www.inspireusafoundation.org/wp-content/uploads/2021/11/dumbbell-push-jerk.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell_push_jerk.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/dumbbell_push_jerk.gif'
     },
     tags: ['어깨', '가슴', '팔', '다리', '복합운동', '고급', '덤벨', '폭발력'],
     tips: {
@@ -18557,8 +18557,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/alternate-heel-touches.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/alternate-heel-touches.gif'
+      gifUrl: './assets/exercise-gifs/abdominals/alternate-heel-touches.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/abdominals/alternate-heel-touches.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -18635,8 +18635,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/arnold-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/arnold-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/arnold-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/arnold-press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -18713,8 +18713,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/assisted-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/assisted-push-up.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/assisted-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/assisted-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '초급', '체중'],
     tips: {
@@ -18791,8 +18791,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/band-pull-apart.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/band-pull-apart.gif'
+      gifUrl: './assets/exercise-gifs/back/band-pull-apart.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/band-pull-apart.gif'
     },
     tags: ['전신', '복합운동', '중급', '저항밴드'],
     tips: {
@@ -18869,8 +18869,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/banded-face-pull.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/banded-face-pull.gif'
+      gifUrl: './assets/exercise-gifs/back/banded-face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/banded-face-pull.gif'
     },
     tags: ['전신', '복합운동', '중급', '저항밴드'],
     tips: {
@@ -18947,8 +18947,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell-cheat-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-cheat-curl.gif'
+      gifUrl: './assets/exercise-gifs/biceps/barbell-cheat-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/barbell-cheat-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '바벨'],
     tips: {
@@ -19025,8 +19025,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell-decline-bench-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-decline-bench-press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/decline-barbell-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/barbell-decline-bench-press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '바벨'],
     tips: {
@@ -19103,8 +19103,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell-power-clean.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-power-clean.gif'
+      gifUrl: './assets/exercise-gifs/compound/barbell-power-clean.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/barbell-power-clean.gif'
     },
     tags: ['전신', '복합운동', '중급', '바벨'],
     tips: {
@@ -19181,8 +19181,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell-pullover.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-pullover.gif'
+      gifUrl: './assets/exercise-gifs/back/barbell-pullover.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/barbell-pullover.gif'
     },
     tags: ['전신', '복합운동', '중급', '바벨'],
     tips: {
@@ -19259,8 +19259,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell-push-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-push-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/barbell-push-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/barbell-push-press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '바벨'],
     tips: {
@@ -19337,8 +19337,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell-reverse-wrist-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-reverse-wrist-curl.gif'
+      gifUrl: './assets/exercise-gifs/forearms/barbell-reverse-wrist-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/forearms/barbell-reverse-wrist-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '바벨'],
     tips: {
@@ -19415,8 +19415,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-row.gif'
+      gifUrl: './assets/exercise-gifs/back/t-bar-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/barbell-row.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '바벨'],
     tips: {
@@ -19493,8 +19493,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell-shrug.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-shrug.gif'
+      gifUrl: './assets/exercise-gifs/traps/barbell-shrug.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/traps/barbell-shrug.gif'
     },
     tags: ['전신', '복합운동', '중급', '바벨'],
     tips: {
@@ -19571,8 +19571,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell-sumo-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-sumo-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/barbell-sumo-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/barbell-sumo-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '바벨'],
     tips: {
@@ -19649,8 +19649,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell-wrist-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-wrist-curl.gif'
+      gifUrl: './assets/exercise-gifs/forearms/barbell-wrist-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/forearms/barbell-wrist-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '바벨'],
     tips: {
@@ -19727,8 +19727,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell_bench_press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_bench_press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/barbell-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/barbell_bench_press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '바벨'],
     tips: {
@@ -19805,8 +19805,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/barbell_squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell_squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/barbell_squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/barbell_squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '바벨'],
     tips: {
@@ -19883,8 +19883,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/bent-over-dumbbell-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bent-over-dumbbell-row.gif'
+      gifUrl: './assets/exercise-gifs/back/chest-supported-dumbbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/bent-over-dumbbell-row.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '덤벨'],
     tips: {
@@ -19961,8 +19961,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/block_pull_deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/block_pull_deadlift.gif'
+      gifUrl: './assets/exercise-gifs/hamstrings/block_pull_deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/block_pull_deadlift.gif'
     },
     tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
     tips: {
@@ -20039,8 +20039,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/board-bench-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/board-bench-press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/board-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/board-bench-press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -20117,8 +20117,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/bulgarian-split-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/bulgarian-split-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/bulgarian-split-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/bulgarian-split-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
     tips: {
@@ -20195,8 +20195,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/cable-chest-fly.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-chest-fly.gif'
+      gifUrl: './assets/exercise-gifs/back/chest-supported-barbell-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/cable-chest-fly.gif'
     },
     tags: ['전신', '복합운동', '중급', '케이블'],
     tips: {
@@ -20273,8 +20273,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/cable-crossover.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-crossover.gif'
+      gifUrl: './assets/exercise-gifs/back/cable-face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/cable-crossover.gif'
     },
     tags: ['전신', '복합운동', '중급', '케이블'],
     tips: {
@@ -20351,8 +20351,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/cable-drag-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-drag-curl.gif'
+      gifUrl: './assets/exercise-gifs/biceps/cable-drag-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/cable-drag-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '케이블'],
     tips: {
@@ -20429,8 +20429,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/cable-pull-through.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pull-through.gif'
+      gifUrl: './assets/exercise-gifs/glutes/cable-pull-through.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/cable-pull-through.gif'
     },
     tags: ['전신', '복합운동', '중급', '케이블'],
     tips: {
@@ -20507,8 +20507,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/cable-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-row.gif'
+      gifUrl: './assets/exercise-gifs/back/cable-seated-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/cable-row.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '케이블'],
     tips: {
@@ -20585,8 +20585,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/chest-press-machine.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-press-machine.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/machine-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/chest-press-machine.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '머신'],
     tips: {
@@ -20663,8 +20663,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/chin-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chin-up.gif'
+      gifUrl: './assets/exercise-gifs/back/chin-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/chin-up.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -20741,8 +20741,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/clapping-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clapping-push-up.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/clapping-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/clapping-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -20819,8 +20819,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/clean-and-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/clean-and-press.gif'
+      gifUrl: './assets/exercise-gifs/compound/clean-and-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/clean-and-press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -20897,8 +20897,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/close-grip-lat-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/close-grip-lat-pulldown.gif'
+      gifUrl: './assets/exercise-gifs/back/lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/close-grip-lat-pulldown.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -20975,8 +20975,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/close-grip-pull-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/close-grip-pull-up.gif'
+      gifUrl: './assets/exercise-gifs/back/close-grip-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/close-grip-pull-up.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
     tips: {
@@ -21053,8 +21053,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/crossbody-hammer-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossbody-hammer-curl.gif'
+      gifUrl: './assets/exercise-gifs/biceps/crossbody-hammer-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/crossbody-hammer-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '체중'],
     tips: {
@@ -21131,8 +21131,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/crossfit-cluster.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/crossfit-cluster.gif'
+      gifUrl: './assets/exercise-gifs/compound/crossfit-cluster.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/crossfit-cluster.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -21209,8 +21209,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/dead-hang.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dead-hang.gif'
+      gifUrl: './assets/exercise-gifs/back/dead-hang.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/dead-hang.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -21287,8 +21287,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/deck_of_cards_pushups.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deck_of_cards_pushups.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/deck_of_cards_pushups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/deck_of_cards_pushups.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -21365,8 +21365,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/deficit-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-deadlift.gif'
+      gifUrl: './assets/exercise-gifs/hamstrings/deficit-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/deficit-deadlift.gif'
     },
     tags: ['등', '하체', '햄스트링', '복합운동', '고급', '체중'],
     tips: {
@@ -21443,8 +21443,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/deficit-push-ups.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-push-ups.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/deficit-push-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/deficit-push-ups.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '고급', '체중'],
     tips: {
@@ -21521,8 +21521,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/deficit-reverse-lunge.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deficit-reverse-lunge.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/deficit-reverse-lunge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/deficit-reverse-lunge.gif'
     },
     tags: ['전신', '복합운동', '고급', '체중'],
     tips: {
@@ -21599,8 +21599,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/dips.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dips.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/dips.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/dips.gif'
     },
     tags: ['가슴', '삼두', '어깨', '복합운동', '중급', '체중'],
     tips: {
@@ -21677,8 +21677,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/donkey-calf-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/donkey-calf-raise.gif'
+      gifUrl: './assets/exercise-gifs/calves/donkey-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/calves/donkey-calf-raise.gif'
     },
     tags: ['전신', '고립운동', '중급', '체중'],
     tips: {
@@ -21755,8 +21755,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/duck-walk.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/duck-walk.gif'
+      gifUrl: './assets/exercise-gifs/cardio/duck-walk.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cardio/duck-walk.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -21833,8 +21833,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/dumbbell-bicep-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-bicep-curl.gif'
+      gifUrl: './assets/exercise-gifs/biceps/dumbbell-bicep-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/dumbbell-bicep-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '덤벨'],
     tips: {
@@ -21911,8 +21911,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/dumbbell-face-pull.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-face-pull.gif'
+      gifUrl: './assets/exercise-gifs/back/dumbbell-face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/dumbbell-face-pull.gif'
     },
     tags: ['전신', '복합운동', '중급', '덤벨'],
     tips: {
@@ -21989,8 +21989,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/dumbbell-front-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-front-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/dumbbell-front-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/dumbbell-front-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '덤벨'],
     tips: {
@@ -22067,8 +22067,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/dumbbell-hack-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-hack-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/dumbbell-hack-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/dumbbell-hack-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '덤벨'],
     tips: {
@@ -22145,8 +22145,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/dumbbell-hip-thrust.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-hip-thrust.gif'
+      gifUrl: './assets/exercise-gifs/glutes/dumbbell-hip-thrust.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/dumbbell-hip-thrust.gif'
     },
     tags: ['전신', '복합운동', '중급', '덤벨'],
     tips: {
@@ -22223,8 +22223,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/dumbbell-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/dumbbell-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/dumbbell-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '덤벨'],
     tips: {
@@ -22301,8 +22301,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/dumbbell-sumo-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-sumo-deadlift.gif'
+      gifUrl: './assets/exercise-gifs/hamstrings/dumbbell-sumo-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/dumbbell-sumo-deadlift.gif'
     },
     tags: ['등', '하체', '햄스트링', '복합운동', '중급', '덤벨'],
     tips: {
@@ -22379,8 +22379,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/dumbbell-sumo-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-sumo-squat.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/incline-dumbbell-fly.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/dumbbell-sumo-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '덤벨'],
     tips: {
@@ -22457,8 +22457,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/dumbbell-tricep-kickback.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-tricep-kickback.gif'
+      gifUrl: './assets/exercise-gifs/triceps/dumbbell-tricep-kickback.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/dumbbell-tricep-kickback.gif'
     },
     tags: ['전신', '복합운동', '중급', '덤벨'],
     tips: {
@@ -22535,8 +22535,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/elevated-glute-bridge.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/elevated-glute-bridge.gif'
+      gifUrl: './assets/exercise-gifs/glutes/elevated-glute-bridge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/elevated-glute-bridge.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -22613,8 +22613,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/face-pull.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/face-pull.gif'
+      gifUrl: './assets/exercise-gifs/back/face-pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/face-pull.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -22691,8 +22691,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/floor-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/floor-press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/floor-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/floor-press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -22769,8 +22769,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/forearm-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/forearm-push-up.gif'
+      gifUrl: './assets/exercise-gifs/forearms/forearm-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/forearms/forearm-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -22847,8 +22847,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/frog-hip-thrust.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/frog-hip-thrust.gif'
+      gifUrl: './assets/exercise-gifs/glutes/frog-hip-thrust.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/frog-hip-thrust.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -22925,8 +22925,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/front-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/front-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/front-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/front-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
     tips: {
@@ -23003,8 +23003,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/goblet-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/goblet-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/goblet-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/goblet-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
     tips: {
@@ -23081,8 +23081,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/hack_squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hack_squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/hack_squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/hack_squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
     tips: {
@@ -23159,8 +23159,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/half-knee-bends.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/half-knee-bends.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/half-knee-bends.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/half-knee-bends.gif'
     },
     tags: ['전신', '복합운동', '초급', '체중'],
     tips: {
@@ -23237,8 +23237,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/hammer-curls.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hammer-curls.gif'
+      gifUrl: './assets/exercise-gifs/biceps/hammer-curls.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/hammer-curls.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '체중'],
     tips: {
@@ -23315,8 +23315,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/handstand-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/handstand-push-up.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/handstand-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/handstand-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '고급', '체중'],
     tips: {
@@ -23393,8 +23393,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/hang-clean-and-jerk.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hang-clean-and-jerk.gif'
+      gifUrl: './assets/exercise-gifs/compound/hang-clean-and-jerk.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/hang-clean-and-jerk.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -23471,8 +23471,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/hang-clean.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hang-clean.gif'
+      gifUrl: './assets/exercise-gifs/compound/hang-clean.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/hang-clean.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -23549,8 +23549,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/hercules_hold.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hercules_hold.gif'
+      gifUrl: './assets/exercise-gifs/forearms/hercules_hold.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/forearms/hercules_hold.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -23627,8 +23627,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/high-pulley-cable-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/high-pulley-cable-curl.gif'
+      gifUrl: './assets/exercise-gifs/biceps/high-pulley-cable-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/high-pulley-cable-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '케이블'],
     tips: {
@@ -23705,8 +23705,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/incline-barbell-bench-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-barbell-bench-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/seated-barbell-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/incline-barbell-bench-press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '바벨'],
     tips: {
@@ -23783,8 +23783,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/incline-dumbbell-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-dumbbell-curl.gif'
+      gifUrl: './assets/exercise-gifs/biceps/incline-dumbbell-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/incline-dumbbell-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '덤벨'],
     tips: {
@@ -23861,8 +23861,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/incline-hammer-curls.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-hammer-curls.gif'
+      gifUrl: './assets/exercise-gifs/biceps/incline-hammer-curls.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/incline-hammer-curls.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '체중'],
     tips: {
@@ -23939,8 +23939,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/incline-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-push-up.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/incline-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/incline-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '초급', '체중'],
     tips: {
@@ -24017,8 +24017,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/inner-biceps-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inner-biceps-curl.gif'
+      gifUrl: './assets/exercise-gifs/biceps/inner-biceps-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/inner-biceps-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '체중'],
     tips: {
@@ -24095,8 +24095,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/inverted-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/inverted-row.gif'
+      gifUrl: './assets/exercise-gifs/back/inverted-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/inverted-row.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
     tips: {
@@ -24173,8 +24173,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/kettlebell-clean-and-jerk.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-clean-and-jerk.gif'
+      gifUrl: './assets/exercise-gifs/compound/kettlebell-clean-and-jerk.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/kettlebell-clean-and-jerk.gif'
     },
     tags: ['전신', '복합운동', '중급', '케틀벨'],
     tips: {
@@ -24251,8 +24251,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/kettlebell-squat-clean.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-squat-clean.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/kettlebell-squat-clean.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/kettlebell-squat-clean.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '케틀벨'],
     tips: {
@@ -24329,8 +24329,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/kettlebell-sumo-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell-sumo-deadlift.gif'
+      gifUrl: './assets/exercise-gifs/hamstrings/kettlebell-sumo-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/kettlebell-sumo-deadlift.gif'
     },
     tags: ['등', '하체', '햄스트링', '복합운동', '중급', '케틀벨'],
     tips: {
@@ -24407,8 +24407,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/kettlebell_deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kettlebell_deadlift.gif'
+      gifUrl: './assets/exercise-gifs/hamstrings/kettlebell_deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/kettlebell_deadlift.gif'
     },
     tags: ['등', '하체', '햄스트링', '복합운동', '중급', '케틀벨'],
     tips: {
@@ -24485,8 +24485,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/knee-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-push-up.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/knee-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/knee-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '초급', '체중'],
     tips: {
@@ -24563,8 +24563,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/knee-touch-crunch.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/knee-touch-crunch.gif'
+      gifUrl: './assets/exercise-gifs/abdominals/knee-touch-crunch.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/abdominals/knee-touch-crunch.gif'
     },
     tags: ['전신', '복합운동', '초급', '체중'],
     tips: {
@@ -24641,8 +24641,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/kneeling_squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/kneeling_squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/kneeling_squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/kneeling_squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '초급', '체중'],
     tips: {
@@ -24719,8 +24719,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/landmine-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-deadlift.gif'
+      gifUrl: './assets/exercise-gifs/hamstrings/landmine-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/landmine-deadlift.gif'
     },
     tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
     tips: {
@@ -24797,8 +24797,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/landmine-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/landmine-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/landmine-press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -24875,8 +24875,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/landmine-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/landmine-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/landmine-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/landmine-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
     tips: {
@@ -24953,8 +24953,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/leg-extension.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/leg-extension.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/leg-extension.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/leg-extension.gif'
     },
     tags: ['전신', '고립운동', '중급', '체중'],
     tips: {
@@ -25031,8 +25031,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/leg-press-calf-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/leg-press-calf-raise.gif'
+      gifUrl: './assets/exercise-gifs/calves/leg-press-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/calves/leg-press-calf-raise.gif'
     },
     tags: ['가슴', '어깨', '삼두', '고립운동', '중급', '체중'],
     tips: {
@@ -25109,8 +25109,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/low-bar-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/low-bar-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/low-bar-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/low-bar-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
     tips: {
@@ -25187,8 +25187,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/military-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/military-press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/smith-bench-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/military-press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -25265,8 +25265,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/mixed_grip_deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/mixed_grip_deadlift.gif'
+      gifUrl: './assets/exercise-gifs/hamstrings/mixed_grip_deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/mixed_grip_deadlift.gif'
     },
     tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
     tips: {
@@ -25343,8 +25343,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/muscle-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/muscle-up.gif'
+      gifUrl: './assets/exercise-gifs/compound/muscle-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/muscle-up.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -25421,8 +25421,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/negative-pull-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative-pull-up.gif'
+      gifUrl: './assets/exercise-gifs/back/pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/negative-pull-up.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
     tips: {
@@ -25499,8 +25499,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/negative-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/negative-push-up.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/negative-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/negative-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -25577,8 +25577,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/neutral-grip-lat-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-lat-pulldown.gif'
+      gifUrl: './assets/exercise-gifs/back/neutral-grip-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/neutral-grip-lat-pulldown.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -25655,8 +25655,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/neutral-grip-pull-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/neutral-grip-pull-up.gif'
+      gifUrl: './assets/exercise-gifs/back/neutral-grip-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/neutral-grip-pull-up.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
     tips: {
@@ -25733,8 +25733,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/nordic-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/nordic-curl.gif'
+      gifUrl: './assets/exercise-gifs/hamstrings/nordic-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/nordic-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '체중'],
     tips: {
@@ -25811,8 +25811,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/overhead-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/overhead-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/overhead-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
     tips: {
@@ -25889,8 +25889,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/overhead-tricep-stretch.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/overhead-tricep-stretch.gif'
+      gifUrl: './assets/exercise-gifs/triceps/overhead-tricep-stretch.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/overhead-tricep-stretch.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -25967,8 +25967,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/parallel-dips.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/parallel-dips.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/parallel-dips.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/parallel-dips.gif'
     },
     tags: ['가슴', '삼두', '어깨', '복합운동', '중급', '체중'],
     tips: {
@@ -26045,8 +26045,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/pause-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pause-deadlift.gif'
+      gifUrl: './assets/exercise-gifs/hamstrings/pause-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/pause-deadlift.gif'
     },
     tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
     tips: {
@@ -26123,8 +26123,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/pec-deck.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pec-deck.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/pec-deck.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/pec-deck.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -26201,8 +26201,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/pike-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pike-push-up.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/pike-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/pike-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -26279,8 +26279,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/pin-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pin-press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/pin-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/pin-press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -26357,8 +26357,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/pistol-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pistol-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/pistol-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/pistol-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '고급', '체중'],
     tips: {
@@ -26435,8 +26435,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/plyometric-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/plyometric-push-up.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/plyometric-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/plyometric-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -26513,8 +26513,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/preacher-curls.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/preacher-curls.gif'
+      gifUrl: './assets/exercise-gifs/biceps/preacher-curls.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/preacher-curls.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '체중'],
     tips: {
@@ -26591,8 +26591,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/push-ups-with-rotation.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/push-ups-with-rotation.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/push-ups-with-rotation.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/push-ups-with-rotation.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -26669,8 +26669,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/rack_pull.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/rack_pull.gif'
+      gifUrl: './assets/exercise-gifs/back/rack_pull.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/rack_pull.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -26747,8 +26747,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/resistance-band-glute-bridge.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-glute-bridge.gif'
+      gifUrl: './assets/exercise-gifs/glutes/resistance-band-glute-bridge.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/resistance-band-glute-bridge.gif'
     },
     tags: ['전신', '복합운동', '중급', '저항밴드'],
     tips: {
@@ -26825,8 +26825,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/resistance-band-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/resistance-band-push-up.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/resistance-band-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/resistance-band-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '저항밴드'],
     tips: {
@@ -26903,8 +26903,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/reverse-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse-curl.gif'
+      gifUrl: './assets/exercise-gifs/forearms/reverse-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/forearms/reverse-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '체중'],
     tips: {
@@ -26981,8 +26981,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/reverse-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/reverse-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/reverse-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/reverse-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
     tips: {
@@ -27059,8 +27059,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/ring-muscle-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/ring-muscle-up.gif'
+      gifUrl: './assets/exercise-gifs/compound/ring-muscle-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/ring-muscle-up.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -27137,8 +27137,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/scapular-pull-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/scapular-pull-up.gif'
+      gifUrl: './assets/exercise-gifs/back/scapular-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/scapular-pull-up.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
     tips: {
@@ -27215,8 +27215,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/seated-calf-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-calf-raise.gif'
+      gifUrl: './assets/exercise-gifs/calves/seated-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/calves/seated-calf-raise.gif'
     },
     tags: ['전신', '고립운동', '중급', '체중'],
     tips: {
@@ -27293,8 +27293,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/seated-knee-extension.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-knee-extension.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/seated-knee-extension.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/seated-knee-extension.gif'
     },
     tags: ['전신', '고립운동', '초급', '체중'],
     tips: {
@@ -27371,8 +27371,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/shoulder-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/shoulder-push-up.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/shoulder-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/shoulder-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -27449,8 +27449,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/single-arm-landmine-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-landmine-row.gif'
+      gifUrl: './assets/exercise-gifs/back/single-arm-landmine-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/single-arm-landmine-row.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
     tips: {
@@ -27527,8 +27527,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/single-leg-calf-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-calf-raise.gif'
+      gifUrl: './assets/exercise-gifs/calves/single-leg-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/calves/single-leg-calf-raise.gif'
     },
     tags: ['전신', '고립운동', '중급', '체중'],
     tips: {
@@ -27605,8 +27605,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/single-leg-hip-thrust.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-leg-hip-thrust.gif'
+      gifUrl: './assets/exercise-gifs/glutes/single-leg-hip-thrust.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/glutes/single-leg-hip-thrust.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -27683,8 +27683,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/sissy_squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sissy_squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/sissy_squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/sissy_squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
     tips: {
@@ -27761,8 +27761,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/sled-push.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sled-push.gif'
+      gifUrl: './assets/exercise-gifs/compound/sled-push.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/compound/sled-push.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -27839,8 +27839,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/smith-machine-calf-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-calf-raise.gif'
+      gifUrl: './assets/exercise-gifs/calves/smith-machine-calf-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/calves/smith-machine-calf-raise.gif'
     },
     tags: ['전신', '고립운동', '중급', '머신'],
     tips: {
@@ -27917,8 +27917,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/smith-machine-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-machine-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/smith-machine-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/smith-machine-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '머신'],
     tips: {
@@ -27995,8 +27995,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/sphinx-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sphinx-push-up.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/sphinx-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/sphinx-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -28073,8 +28073,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/spider-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/spider-curl.gif'
+      gifUrl: './assets/exercise-gifs/biceps/spider-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/spider-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '체중'],
     tips: {
@@ -28151,8 +28151,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/standing-straight-arm-lat-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/standing-straight-arm-lat-pulldown.gif'
+      gifUrl: './assets/exercise-gifs/back/standing-straight-arm-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/standing-straight-arm-lat-pulldown.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -28229,8 +28229,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/step-ups.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/step-ups.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/step-ups.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/step-ups.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -28307,8 +28307,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/suicide_grip_bench_press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suicide_grip_bench_press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/suicide_grip_bench_press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/suicide_grip_bench_press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -28385,8 +28385,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/suitcase-deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/suitcase-deadlift.gif'
+      gifUrl: './assets/exercise-gifs/hamstrings/suitcase-deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/suitcase-deadlift.gif'
     },
     tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
     tips: {
@@ -28463,8 +28463,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/sumo_deadlift.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/sumo_deadlift.gif'
+      gifUrl: './assets/exercise-gifs/hamstrings/sumo_deadlift.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/hamstrings/sumo_deadlift.gif'
     },
     tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
     tips: {
@@ -28541,8 +28541,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/svend-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/svend-press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/svend-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/svend-press.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -28619,8 +28619,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/t-bar-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/t-bar-row.gif'
+      gifUrl: './assets/exercise-gifs/back/t-bar-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/t-bar-row.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
     tips: {
@@ -28697,7 +28697,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/trap_bar_deadlift.gif',
+      gifUrl: './assets/exercise-gifs/back/trap_bar_deadlift.gif',
       supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/trap_bar_deadlift.gif'
     },
     tags: ['등', '하체', '햄스트링', '복합운동', '중급', '체중'],
@@ -28775,8 +28775,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/tricep-overhead-extension.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tricep-overhead-extension.gif'
+      gifUrl: './assets/exercise-gifs/triceps/tricep-overhead-extension.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/tricep-overhead-extension.gif'
     },
     tags: ['전신', '고립운동', '중급', '체중'],
     tips: {
@@ -28853,8 +28853,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/triceps-pushdown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps-pushdown.gif'
+      gifUrl: './assets/exercise-gifs/triceps/triceps-pushdown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/triceps/triceps-pushdown.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -28931,8 +28931,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/tuck-crunch.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/tuck-crunch.gif'
+      gifUrl: './assets/exercise-gifs/abdominals/tuck-crunch.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/abdominals/tuck-crunch.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -29009,8 +29009,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/upright-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/upright-row.gif'
+      gifUrl: './assets/exercise-gifs/traps/upright-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/traps/upright-row.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
     tips: {
@@ -29087,8 +29087,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/weighted-pull-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-pull-up.gif'
+      gifUrl: './assets/exercise-gifs/back/weighted-pull-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/weighted-pull-up.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '고급', '체중'],
     tips: {
@@ -29165,8 +29165,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/weighted-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/weighted-push-up.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/weighted-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/weighted-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '고급', '체중'],
     tips: {
@@ -29243,8 +29243,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/wide-grip-barbell-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-barbell-curl.gif'
+      gifUrl: './assets/exercise-gifs/biceps/wide-grip-barbell-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/wide-grip-barbell-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '바벨'],
     tips: {
@@ -29321,8 +29321,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/wide-grip-lat-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide-grip-lat-pulldown.gif'
+      gifUrl: './assets/exercise-gifs/back/wide-grip-lat-pulldown.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/wide-grip-lat-pulldown.gif'
     },
     tags: ['전신', '복합운동', '중급', '체중'],
     tips: {
@@ -29399,8 +29399,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/wide_stance_squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wide_stance_squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/wide_stance_squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/wide_stance_squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
     tips: {
@@ -29477,8 +29477,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/wrist-push-up.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/wrist-push-up.gif'
+      gifUrl: './assets/exercise-gifs/forearms/wrist-push-up.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/forearms/wrist-push-up.gif'
     },
     tags: ['가슴', '어깨', '삼두', '복합운동', '중급', '체중'],
     tips: {
@@ -29555,8 +29555,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/yates-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/yates-row.gif'
+      gifUrl: './assets/exercise-gifs/back/yates-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/yates-row.gif'
     },
     tags: ['등', '승모근', '이두', '복합운동', '중급', '체중'],
     tips: {
@@ -29633,8 +29633,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/zercher-squat.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zercher-squat.gif'
+      gifUrl: './assets/exercise-gifs/quadriceps/zercher-squat.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/quadriceps/zercher-squat.gif'
     },
     tags: ['하체', '대퇴', '둔근', '복합운동', '중급', '체중'],
     tips: {
@@ -29711,8 +29711,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/all/zottman-curl.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/zottman-curl.gif'
+      gifUrl: './assets/exercise-gifs/biceps/zottman-curl.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/biceps/zottman-curl.gif'
     },
     tags: ['이두', '팔', '고립운동', '중급', '체중'],
     tips: {
@@ -29790,8 +29790,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/dumbbell-lateral-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-lateral-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/dumbbell-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/dumbbell-lateral-raise.gif'
     },
     tags: ['어깨', '고립운동', '초급', '덤벨'],
     tips: {
@@ -29872,8 +29872,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/dumbbell-bent-over-lateral-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/dumbbell-bent-over-lateral-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/dumbbell-bent-over-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/dumbbell-bent-over-lateral-raise.gif'
     },
     tags: ['어깨', '고립운동', '중급', '덤벨'],
     tips: {
@@ -29954,8 +29954,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/leaning-single-arm-dumbbell-lateral-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/leaning-single-arm-dumbbell-lateral-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/leaning-single-arm-dumbbell-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/leaning-single-arm-dumbbell-lateral-raise.gif'
     },
     tags: ['어깨', '고립운동', '중급', '덤벨'],
     tips: {
@@ -30036,8 +30036,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/machine-lateral-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-lateral-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/machine-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/machine-lateral-raise.gif'
     },
     tags: ['어깨', '고립운동', '초급', '머신'],
     tips: {
@@ -30118,8 +30118,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/machine-lateral-raise-2.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-lateral-raise-2.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/machine-lateral-raise-2.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/machine-lateral-raise-2.gif'
     },
     tags: ['어깨', '고립운동', '초급', '머신'],
     tips: {
@@ -30200,8 +30200,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/machine-rear-delt-fly.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-rear-delt-fly.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/machine-rear-delt-fly.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/machine-rear-delt-fly.gif'
     },
     tags: ['어깨', '고립운동', '초급', '머신'],
     tips: {
@@ -30282,8 +30282,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/machine-shoulder-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-shoulder-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/machine-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/machine-shoulder-press.gif'
     },
     tags: ['어깨', '팔', '복합운동', '초급', '머신'],
     tips: {
@@ -30364,8 +30364,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/machine-shoulder-press-2.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-shoulder-press-2.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/machine-shoulder-press-2.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/machine-shoulder-press-2.gif'
     },
     tags: ['어깨', '팔', '복합운동', '초급', '머신'],
     tips: {
@@ -30446,8 +30446,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/barbell-shoulder-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-shoulder-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/barbell-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/barbell-shoulder-press.gif'
     },
     tags: ['어깨', '팔', '복합운동', '중급', '바벨'],
     tips: {
@@ -30528,8 +30528,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/barbell-front-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/barbell-front-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/barbell-front-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/barbell-front-raise.gif'
     },
     tags: ['어깨', '고립운동', '중급', '바벨'],
     tips: {
@@ -30610,8 +30610,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/smith-behind-neck-shoulder-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-behind-neck-shoulder-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/smith-behind-neck-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/smith-behind-neck-shoulder-press.gif'
     },
     tags: ['어깨', '팔', '복합운동', '고급', '스미스머신'],
     tips: {
@@ -30692,8 +30692,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/standing-smith-shoulder-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/standing-smith-shoulder-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/standing-smith-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/standing-smith-shoulder-press.gif'
     },
     tags: ['어깨', '팔', '복합운동', '중급', '스미스머신'],
     tips: {
@@ -30774,8 +30774,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/seated-dumbbell-lateral-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-dumbbell-lateral-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/seated-dumbbell-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/seated-dumbbell-lateral-raise.gif'
     },
     tags: ['어깨', '고립운동', '초급', '덤벨', '벤치'],
     tips: {
@@ -30856,8 +30856,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/seated-dumbbell-shoulder-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-dumbbell-shoulder-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/seated-dumbbell-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/seated-dumbbell-shoulder-press.gif'
     },
     tags: ['어깨', '팔', '복합운동', '초급', '덤벨', '벤치'],
     tips: {
@@ -30938,8 +30938,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/seated-dumbbell-front-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-dumbbell-front-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/seated-dumbbell-front-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/seated-dumbbell-front-raise.gif'
     },
     tags: ['어깨', '고립운동', '초급', '덤벨', '벤치'],
     tips: {
@@ -31020,8 +31020,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/seated-barbell-shoulder-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-barbell-shoulder-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/seated-barbell-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/seated-barbell-shoulder-press.gif'
     },
     tags: ['어깨', '팔', '복합운동', '중급', '바벨', '벤치'],
     tips: {
@@ -31102,8 +31102,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/seated-smith-shoulder-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-smith-shoulder-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/seated-smith-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/seated-smith-shoulder-press.gif'
     },
     tags: ['어깨', '팔', '복합운동', '초급', '스미스머신', '벤치'],
     tips: {
@@ -31184,8 +31184,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/seated-ez-bar-front-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/seated-ez-bar-front-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/seated-ez-bar-front-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/seated-ez-bar-front-raise.gif'
     },
     tags: ['어깨', '고립운동', '중급', 'EZ바', '벤치'],
     tips: {
@@ -31266,8 +31266,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/single-arm-dumbbell-shoulder-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-dumbbell-shoulder-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/single-arm-dumbbell-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/single-arm-dumbbell-shoulder-press.gif'
     },
     tags: ['어깨', '팔', '복합운동', '중급', '덤벨'],
     tips: {
@@ -31348,8 +31348,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/single-arm-dumbbell-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-dumbbell-press.gif'
+      gifUrl: './assets/exercise-gifs/pectorals/single-arm-dumbbell-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/pectorals/single-arm-dumbbell-press.gif'
     },
     tags: ['어깨', '팔', '복합운동', '중급', '덤벨'],
     tips: {
@@ -31430,8 +31430,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/single-arm-cable-lateral-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-cable-lateral-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/single-arm-cable-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/single-arm-cable-lateral-raise.gif'
     },
     tags: ['어깨', '고립운동', '중급', '케이블'],
     tips: {
@@ -31512,8 +31512,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/incline-leaning-dumbbell-lateral-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/incline-leaning-dumbbell-lateral-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/incline-leaning-dumbbell-lateral-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/incline-leaning-dumbbell-lateral-raise.gif'
     },
     tags: ['어깨', '고립운동', '중급', '덤벨', '인클라인벤치'],
     tips: {
@@ -31594,8 +31594,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-8회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/cable-kneeling-shoulder-press.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-kneeling-shoulder-press.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/cable-kneeling-shoulder-press.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/cable-kneeling-shoulder-press.gif'
     },
     tags: ['어깨', '팔', '복합운동', '중급', '케이블'],
     tips: {
@@ -31676,8 +31676,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/cable-front-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-front-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/cable-front-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/cable-front-raise.gif'
     },
     tags: ['어깨', '고립운동', '초급', '케이블'],
     tips: {
@@ -31758,8 +31758,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '8-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/shoulders/plate-front-raise.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/plate-front-raise.gif'
+      gifUrl: './assets/exercise-gifs/deltoids/plate-front-raise.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/deltoids/plate-front-raise.gif'
     },
     tags: ['어깨', '고립운동', '초급', '플레이트'],
     tips: {
@@ -31842,7 +31842,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/machine-wide-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-wide-pulldown.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/machine-wide-pulldown.gif'
     },
     tags: ['등', '복합운동', '머신'],
     tips: {
@@ -31919,8 +31919,8 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
       advanced: '6-10회'
     },
     media: {
-      gifUrl: './assets/exercise-gifs/back/machine-t-bar-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-t-bar-row.gif'
+      gifUrl: './assets/exercise-gifs/back/machine-seated-row.gif',
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/machine-t-bar-row.gif'
     },
     tags: ['등', '복합운동', '머신'],
     tips: {
@@ -31998,7 +31998,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/machine-pullover.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-pullover.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/machine-pullover.gif'
     },
     tags: ['등', '고립운동', '머신'],
     tips: {
@@ -32076,7 +32076,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/machine-high-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/machine-high-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/machine-high-row.gif'
     },
     tags: ['등', '복합운동', '머신'],
     tips: {
@@ -32154,7 +32154,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/behind-neck-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/behind-neck-pulldown.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/behind-neck-pulldown.gif'
     },
     tags: ['등', '복합운동', '케이블머신'],
     tips: {
@@ -32232,7 +32232,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/smith-barbell-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/smith-barbell-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/smith-barbell-row.gif'
     },
     tags: ['등', '복합운동', '스미스머신'],
     tips: {
@@ -32310,7 +32310,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/assisted-pull-ups.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/assisted-pull-ups.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/assisted-pull-ups.gif'
     },
     tags: ['등', '복합운동', '어시스트머신'],
     tips: {
@@ -32388,7 +32388,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/underhand-barbell-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/underhand-barbell-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/underhand-barbell-row.gif'
     },
     tags: ['등', '복합운동', '바벨'],
     tips: {
@@ -32466,7 +32466,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/single-arm-lat-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/single-arm-lat-pulldown.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/single-arm-lat-pulldown.gif'
     },
     tags: ['등', '복합운동', '케이블머신'],
     tips: {
@@ -32544,7 +32544,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/chest-supported-dumbbell-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-supported-dumbbell-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/chest-supported-dumbbell-row.gif'
     },
     tags: ['등', '복합운동', '덤벨', '인클라인벤치'],
     tips: {
@@ -32622,7 +32622,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/chest-supported-barbell-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-supported-barbell-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/chest-supported-barbell-row.gif'
     },
     tags: ['등', '복합운동', '바벨', '인클라인벤치'],
     tips: {
@@ -32700,7 +32700,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/chest-supported-t-bar-row-machine.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/chest-supported-t-bar-row-machine.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/chest-supported-t-bar-row-machine.gif'
     },
     tags: ['등', '복합운동', '머신'],
     tips: {
@@ -32778,7 +32778,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/cable-rope-arm-pulldown.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-rope-arm-pulldown.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/cable-rope-arm-pulldown.gif'
     },
     tags: ['등', '고립운동', '케이블', '로프'],
     tips: {
@@ -32856,7 +32856,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/cable-seated-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-seated-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/cable-seated-row.gif'
     },
     tags: ['등', '복합운동', '케이블머신'],
     tips: {
@@ -32934,7 +32934,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/cable-pullover.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/cable-pullover.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/cable-pullover.gif'
     },
     tags: ['등', '고립운동', '케이블머신'],
     tips: {
@@ -33012,7 +33012,7 @@ export const EXERCISE_DATABASE: ExerciseData[] = [
     },
     media: {
       gifUrl: './assets/exercise-gifs/back/plate-row.gif',
-      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/plate-row.gif'
+      supabaseGifUrl: 'https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/back/plate-row.gif'
     },
     tags: ['등', '복합운동', '플레이트'],
     tips: {

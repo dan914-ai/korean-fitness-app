@@ -4,13 +4,20 @@ export type ExerciseCategory =
   | 'isolation';   // 고립운동
 
 export type BodyPart = 
-  | '가슴'     // Chest
+  | '가슴'     // Chest/Pectorals
   | '등'       // Back  
-  | '어깨'     // Shoulders
-  | '팔'       // Arms
-  | '다리'     // Legs
-  | '코어'     // Core
-  | '전신';    // Full Body
+  | '어깨'     // Shoulders/Deltoids
+  | '이두근'   // Biceps
+  | '삼두근'   // Triceps
+  | '전완근'   // Forearms
+  | '허벅지'   // Quadriceps
+  | '햄스트링' // Hamstrings
+  | '둔근'     // Glutes
+  | '종아리'   // Calves
+  | '승모근'   // Traps
+  | '복근'     // Abs/Core
+  | '복합운동' // Compound
+  | '유산소';  // Cardio
 
 export type Equipment = 
   | '바벨'         // Barbell
@@ -40,10 +47,17 @@ export const bodyPartTranslations = {
   '가슴': { english: 'Chest', korean: '가슴' },
   '등': { english: 'Back', korean: '등' },
   '어깨': { english: 'Shoulders', korean: '어깨' },
-  '팔': { english: 'Arms', korean: '팔' },
-  '다리': { english: 'Legs', korean: '다리' },
-  '코어': { english: 'Core', korean: '코어' },
-  '전신': { english: 'Full Body', korean: '전신' }
+  '이두근': { english: 'Biceps', korean: '이두근' },
+  '삼두근': { english: 'Triceps', korean: '삼두근' },
+  '전완근': { english: 'Forearms', korean: '전완근' },
+  '허벅지': { english: 'Quadriceps', korean: '허벅지' },
+  '햄스트링': { english: 'Hamstrings', korean: '햄스트링' },
+  '둔근': { english: 'Glutes', korean: '둔근' },
+  '종아리': { english: 'Calves', korean: '종아리' },
+  '승모근': { english: 'Traps', korean: '승모근' },
+  '복근': { english: 'Core', korean: '복근' },
+  '복합운동': { english: 'Compound', korean: '복합운동' },
+  '유산소': { english: 'Cardio', korean: '유산소' }
 } as const;
 
 export const equipmentTranslations = {
@@ -120,12 +134,12 @@ export function filterExercises(exercises: any[], filter: ExerciseFilter) {
 
 // Popular exercise combinations
 export const popularCombinations = {
-  pushDay: ['가슴', '어깨', '팔'],      // Push Day
-  pullDay: ['등', '팔'],               // Pull Day  
-  legDay: ['다리'],                    // Leg Day
-  upperBody: ['가슴', '등', '어깨', '팔'], // Upper Body
-  lowerBody: ['다리', '코어'],          // Lower Body
-  fullBody: ['전신']                   // Full Body
+  pushDay: ['가슴', '어깨', '삼두근'],           // Push Day
+  pullDay: ['등', '이두근'],                    // Pull Day  
+  legDay: ['허벅지', '햄스트링', '둔근', '종아리'], // Leg Day
+  upperBody: ['가슴', '등', '어깨', '이두근', '삼두근'], // Upper Body
+  lowerBody: ['허벅지', '햄스트링', '둔근', '복근'],     // Lower Body
+  fullBody: ['복합운동']                        // Full Body
 } as const;
 
 // Exercise recommendations by goal

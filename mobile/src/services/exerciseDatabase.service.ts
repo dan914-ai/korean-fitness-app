@@ -100,33 +100,87 @@ class ExerciseDatabaseService {
    * Get primary muscle group for API compatibility
    */
   private getMuscleGroup(bodyParts: string[]): string {
-    // Map body parts to Korean muscle groups used by the API
+    // Map body parts to specific muscle groups matching our new categorization
     const muscleGroupMap: { [key: string]: string } = {
+      // Chest/Pectorals
       '가슴': '가슴',
       'Chest': '가슴',
+      'Pectorals': '가슴',
+      
+      // Back
       '등': '등',
       'Back': '등',
+      'Lats': '등',
+      'Latissimus': '등',
+      
+      // Shoulders/Deltoids  
       '어깨': '어깨',
       'Shoulders': '어깨',
-      '팔': '팔',
-      'Arms': '팔',
-      '이두근': '팔',
-      'Biceps': '팔',
-      '삼두근': '팔',
-      'Triceps': '팔',
-      '다리': '다리',
-      'Legs': '다리',
-      '허벅지': '다리',
-      'Quadriceps': '다리',
-      '햄스트링': '다리',
-      'Hamstrings': '다리',
-      '둔근': '다리',
-      'Glutes': '다리',
+      'Deltoids': '어깨',
+      'Delts': '어깨',
+      
+      // Biceps (specific)
+      '이두근': '이두근',
+      'Biceps': '이두근',
+      'Bicep': '이두근',
+      
+      // Triceps (specific)  
+      '삼두근': '삼두근',
+      'Triceps': '삼두근',
+      'Tricep': '삼두근',
+      
+      // Forearms (specific)
+      '전완근': '전완근',
+      'Forearms': '전완근',
+      'Forearm': '전완근',
+      
+      // Quadriceps (specific)
+      '허벅지': '허벅지',
+      'Quadriceps': '허벅지',
+      'Quads': '허벅지',
+      'Thighs': '허벅지',
+      
+      // Hamstrings (specific)
+      '햄스트링': '햄스트링',
+      'Hamstrings': '햄스트링',
+      'Hamstring': '햄스트링',
+      
+      // Glutes (specific)
+      '둔근': '둔근',
+      'Glutes': '둔근',
+      'Glute': '둔근',
+      'Gluteus': '둔근',
+      
+      // Calves (specific)
+      '종아리': '종아리',
+      'Calves': '종아리',
+      'Calf': '종아리',
+      
+      // Traps (specific)
+      '승모근': '승모근', 
+      'Traps': '승모근',
+      'Trapezius': '승모근',
+      
+      // Abs/Core
       '복근': '복근',
       'Abs': '복근',
       'Core': '복근',
-      '전신': '전신',
-      'Full Body': '전신',
+      'Abdominals': '복근',
+      
+      // Compound/Full body
+      '전신': '복합운동',
+      'Full Body': '복합운동',
+      'Compound': '복합운동',
+      
+      // Cardio
+      '유산소': '유산소',
+      'Cardio': '유산소',
+      
+      // Generic fallbacks (legacy)
+      '팔': '이두근', // Default arms to biceps
+      'Arms': '이두근',
+      '다리': '허벅지', // Default legs to quadriceps  
+      'Legs': '허벅지',
     };
 
     // Find the first matching muscle group
