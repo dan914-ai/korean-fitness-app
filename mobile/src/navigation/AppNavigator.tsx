@@ -12,6 +12,7 @@ import { supabase } from '../config/supabase';
 
 // Import screens
 import LoginScreen from '../screens/auth/LoginScreen';
+import RegisterScreen from '../screens/auth/RegisterScreen';
 import HomeScreen from '../screens/home/HomeScreen';
 import RoutineDetailScreen from '../screens/home/RoutineDetailScreen';
 import CreateRoutineScreen from '../screens/home/CreateRoutineScreen';
@@ -78,6 +79,7 @@ function AuthNavigator() {
       }}
     >
       <AuthStack.Screen name="Login" component={LoginScreen} />
+      <AuthStack.Screen name="Register" component={RegisterScreen} />
     </AuthStack.Navigator>
   );
 }

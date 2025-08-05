@@ -1,5 +1,6 @@
 import NetInfo from '@react-native-community/netinfo';
-import { setOfflineMode, checkBackendConnection } from '../utils/apiWrapper';
+import { setOfflineMode } from '../utils/offlineMode';
+import { checkBackendConnection } from '../utils/apiWrapper';
 
 export interface NetworkState {
   isConnected: boolean;

@@ -1,15 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import errorService from '../services/error.service';
-import networkService from '../services/network.service';
-
-// Global flag to track if we're in offline mode
-let isOfflineMode = false;
-
-export const setOfflineMode = (offline: boolean) => {
-  isOfflineMode = offline;
-};
-
-export const getOfflineMode = () => isOfflineMode;
+import { getOfflineMode } from './offlineMode';
 
 // Enhanced wrapper for API calls with comprehensive error handling
 export async function apiCall<T>(
@@ -36,7 +27,7 @@ export async function apiCall<T>(
 
   try {
     // If we're offline, return cached data or offline default
-    if (isOfflineMode || !networkService.isOnline()) {
+    if (getOfflineMode()) {
       console.log('Offline mode: checking cache then returning default data');
       
       if (cacheKey) {
@@ -124,10 +115,16 @@ export async function apiCall<T>(
 // Check if backend is available with enhanced error handling
 export async function checkBackendConnection(): Promise<boolean> {
   try {
+    // Skip backend check if we don't have a valid API URL
+    const apiUrl = process.env.EXPO_PUBLIC_API_URL;
+    if (!apiUrl || apiUrl === 'http://localhost:3000/api') {
+      // For development without backend, just return false
+      return false;
+    }
+    
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 5000);
     
-    const apiUrl = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api';
     const baseUrl = apiUrl.replace('/api', ''); // Remove /api suffix for health check
     const response = await fetch(`${baseUrl}/health`, {
       method: 'GET',
@@ -137,7 +134,6 @@ export async function checkBackendConnection(): Promise<boolean> {
     clearTimeout(timeoutId);
     
     const isAvailable = response.ok;
-    setOfflineMode(!isAvailable);
     
     if (!isAvailable) {
       console.log(`Backend health check failed with status: ${response.status}`);
@@ -146,18 +142,12 @@ export async function checkBackendConnection(): Promise<boolean> {
     return isAvailable;
   } catch (error) {
     const apiError = error as Error;
-    console.log('Backend connection check failed:', apiError.message);
-    setOfflineMode(true);
+    // Only log if it's not an abort error
+    if (apiError.name !== 'AbortError') {
+      console.log('Backend connection check failed:', apiError.message);
+    }
     
-    // Log backend connection error
-    await errorService.handleError(apiError, {
-      operation: 'Backend Health Check',
-      timestamp: new Date(),
-    }, {
-      showToUser: false,
-      logToAnalytics: true,
-    });
-    
+    // Don't log every connection failure to error service
     return false;
   }
 }

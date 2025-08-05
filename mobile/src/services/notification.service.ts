@@ -35,9 +35,9 @@ class NotificationService {
   // Initialize notification service
   async initialize(): Promise<void> {
     try {
-      // Skip initialization on web platform
-      if (this.isWebPlatform) {
-        console.log('Notifications disabled on web platform');
+      // Skip initialization on web platform and Expo Go
+      if (this.isWebPlatform || Constants.appOwnership === 'expo') {
+        console.log('Notifications disabled in Expo Go. Use a development build instead.');
         return;
       }
 
@@ -184,9 +184,9 @@ class NotificationService {
   // Schedule workout reminders
   async scheduleWorkoutReminders(settings: NotificationSettings): Promise<void> {
     try {
-      // Skip on web platform
-      if (this.isWebPlatform) {
-        console.log('Workout reminders not available on web platform');
+      // Skip on web platform and Expo Go
+      if (this.isWebPlatform || Constants.appOwnership === 'expo') {
+        console.log('Workout reminders not available in Expo Go');
         return;
       }
 
@@ -203,33 +203,26 @@ class NotificationService {
             sound: settings.soundEnabled ? 'default' : undefined,
           },
           trigger: {
-            type: 'calendar',
-            hour: hours,
-            minute: minutes,
+            type: 'timeInterval',
+            seconds: 60 * 60 * 24, // 24 hours
             repeats: true,
           },
         });
       } else if (settings.workoutRemindersFrequency === 'weekly') {
-        // Schedule for specific days of the week (Mon, Wed, Fri)
-        const workoutDays = [2, 4, 6]; // Monday, Wednesday, Friday
-        
-        for (const weekday of workoutDays) {
-          await Notifications.scheduleNotificationAsync({
-            content: {
-              title: '운동 시간이에요! 💪',
-              body: '주간 운동 일정입니다. 꾸준히 운동해보세요!',
-              data: { type: 'workout_reminder' },
-              sound: settings.soundEnabled ? 'default' : undefined,
-            },
-            trigger: {
-              type: 'calendar',
-              weekday,
-              hour: hours,
-              minute: minutes,
-              repeats: true,
-            },
-          });
-        }
+        // For Expo Go, use time interval instead of calendar trigger
+        await Notifications.scheduleNotificationAsync({
+          content: {
+            title: '운동 시간이에요! 💪',
+            body: '주간 운동 일정입니다. 꾸준히 운동해보세요!',
+            data: { type: 'workout_reminder' },
+            sound: settings.soundEnabled ? 'default' : undefined,
+          },
+          trigger: {
+            type: 'timeInterval',
+            seconds: 60 * 60 * 24 * 7, // 7 days
+            repeats: true,
+          },
+        });
       }
     } catch (error) {
       console.error('Failed to schedule workout reminders:', error);
