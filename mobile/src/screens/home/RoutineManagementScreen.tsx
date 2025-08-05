@@ -18,8 +18,8 @@ import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../../navigation/types';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Routine as MockRoutine, mockRoutines as originalMockRoutines } from '../../data/mockRoutines';
 import storageService from '../../services/storage.service';
+import { routinesService, Routine as ServiceRoutine } from '../../services/routines.service';
 
 type RoutineManagementScreenProps = {
   navigation: StackNavigationProp<HomeStackParamList, 'RoutineManagement'>;
@@ -36,49 +36,6 @@ interface Routine {
   isFavorite: boolean;
 }
 
-// Mock data - replace with actual data fetching
-const mockRoutines: Routine[] = [
-  {
-    id: 'routine-1',
-    name: '상체 루틴',
-    description: '가슴, 어깨, 등 운동으로 구성된 상체 집중 루틴',
-    exerciseCount: 5,
-    lastUsed: '2일 전',
-    difficulty: 'intermediate',
-    duration: '45-60분',
-    isFavorite: true,
-  },
-  {
-    id: 'routine-2',
-    name: '하체 루틴',
-    description: '허벅지와 엉덩이 강화를 위한 하체 운동',
-    exerciseCount: 4,
-    lastUsed: '4일 전',
-    difficulty: 'beginner',
-    duration: '40-50분',
-    isFavorite: false,
-  },
-  {
-    id: 'routine-3',
-    name: '전신 루틴',
-    description: '전신 근육을 골고루 발달시키는 종합 운동',
-    exerciseCount: 8,
-    lastUsed: '1주일 전',
-    difficulty: 'advanced',
-    duration: '60-75분',
-    isFavorite: true,
-  },
-  {
-    id: 'routine-4',
-    name: '홈 트레이닝',
-    description: '집에서 할 수 있는 맨몸 운동 루틴',
-    exerciseCount: 6,
-    lastUsed: '3일 전',
-    difficulty: 'beginner',
-    duration: '30-40분',
-    isFavorite: false,
-  },
-];
 
 export default function RoutineManagementScreen() {
   const navigation = useNavigation<StackNavigationProp<HomeStackParamList>>();
@@ -100,39 +57,24 @@ export default function RoutineManagementScreen() {
     try {
       setIsLoading(true);
       
-      // Load user routines from storage service
-      const userRoutines = await storageService.getUserRoutines();
+      // Initialize default routines if needed
+      await routinesService.initializeDefaultRoutines();
       
-      // Combine mock routines with user routines
-      const allRoutines: Routine[] = [];
+      // Get all routines from the service
+      const serviceRoutines = await routinesService.getAllRoutines();
       
-      // Add mock routines
-      Object.values(originalMockRoutines).forEach((mockRoutine: any) => {
-        allRoutines.push({
-          id: mockRoutine.id,
-          name: mockRoutine.name,
-          description: mockRoutine.description,
-          exerciseCount: mockRoutine.exercises.length,
-          lastUsed: '없음',
-          difficulty: mockRoutine.difficulty,
-          duration: mockRoutine.duration,
-          isFavorite: false,
-        });
-      });
-      
-      // Add user routines
-      Object.values(userRoutines).forEach((userRoutine: any) => {
-        allRoutines.push({
-          id: userRoutine.id,
-          name: userRoutine.name,
-          description: userRoutine.description,
-          exerciseCount: userRoutine.exercises?.length || 0,
-          lastUsed: '없음',
-          difficulty: userRoutine.difficulty || 'intermediate',
-          duration: userRoutine.duration || '30-45분',
-          isFavorite: false,
-        });
-      });
+      // Convert to display format
+      const allRoutines: Routine[] = serviceRoutines.map(routine => ({
+        id: routine.id,
+        name: routine.name,
+        description: routine.description,
+        exerciseCount: routine.exercises.length,
+        lastUsed: routine.lastUsed ? 
+          getRelativeTimeString(new Date(routine.lastUsed)) : '없음',
+        difficulty: routine.difficulty,
+        duration: routine.duration,
+        isFavorite: false, // This could be stored separately if needed
+      }));
       
       setRoutines(allRoutines);
     } catch (error) {
@@ -140,6 +82,18 @@ export default function RoutineManagementScreen() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const getRelativeTimeString = (date: Date): string => {
+    const now = new Date();
+    const diffInMs = now.getTime() - date.getTime();
+    const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+    
+    if (diffInDays === 0) return '오늘';
+    if (diffInDays === 1) return '어제';
+    if (diffInDays < 7) return `${diffInDays}일 전`;
+    if (diffInDays < 30) return `${Math.floor(diffInDays / 7)}주일 전`;
+    return `${Math.floor(diffInDays / 30)}달 전`;
   };
 
   const getDifficultyColor = (difficulty: string) => {
@@ -170,9 +124,10 @@ export default function RoutineManagementScreen() {
 
   const handleDeleteRoutine = async (routineId: string, routineName: string) => {
     try {
-      // Check if it's a mock routine (cannot be deleted)
-      const mockRoutineIds = Object.keys(originalMockRoutines);
-      if (mockRoutineIds.includes(routineId)) {
+      // Get the routine to check if it's a default routine
+      const routine = await routinesService.getRoutineById(routineId);
+      
+      if (routine && !routine.isCustom) {
         console.log('기본 루틴은 삭제할 수 없습니다.');
         if (Platform.OS !== 'web') {
           Alert.alert('알림', '기본 루틴은 삭제할 수 없습니다.');
@@ -185,8 +140,8 @@ export default function RoutineManagementScreen() {
       // Remove from state
       setRoutines(prevRoutines => prevRoutines.filter(routine => routine.id !== routineId));
       
-      // Remove from storage service
-      await storageService.deleteUserRoutine(routineId);
+      // Remove from routines service
+      await routinesService.deleteRoutine(routineId);
       
       console.log('Routine deleted successfully:', routineId);
     } catch (error) {

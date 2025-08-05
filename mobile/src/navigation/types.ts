@@ -26,6 +26,7 @@ export type MainTabParamList = {
 // Home Stack
 export type HomeStackParamList = {
   HomeScreen: undefined;
+  ThumbnailTest: undefined;
   RoutineDetail: { routineId: string; routineName: string };
   CreateRoutine: undefined;
   RoutineManagement: undefined;

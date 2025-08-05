@@ -12,6 +12,7 @@ import {
   Animated,
   Pressable,
   TouchableWithoutFeedback,
+  Image,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
@@ -22,6 +23,8 @@ import { useWorkout } from '../../contexts/WorkoutContext';
 // import DraggableFlatList, { RenderItemParams } from 'react-native-draggable-flatlist';
 import { saveWorkoutToHistory } from '../../utils/workoutHistory';
 import ExercisePickerSheet from '../../components/workout/ExercisePickerSheet';
+import { exerciseDatabaseService } from '../../services/exerciseDatabase.service';
+import { thumbnailService } from '../../services/thumbnail.service';
 
 type WorkoutSessionScreenProps = {
   navigation: StackNavigationProp<HomeStackParamList, 'WorkoutSession'>;
@@ -210,6 +213,14 @@ export default function WorkoutSessionScreen() {
   };
 
   const renderExerciseItem = ({ item, drag, isActive }: { item: ExerciseItem, drag: () => void, isActive: boolean }) => {
+    // Get exercise details for thumbnail
+    const exercise = exerciseDatabaseService.getExerciseById(item.id);
+    let thumbnailUrl: string | null = null;
+    
+    if (exercise && exercise.imageUrl) {
+      thumbnailUrl = thumbnailService.getStaticThumbnail(exercise.imageUrl);
+    }
+    
     return (
       <Pressable
         style={({pressed}) => [
@@ -225,6 +236,21 @@ export default function WorkoutSessionScreen() {
       >
         <View style={styles.dragHandle}>
           <Icon name="drag-indicator" size={24} color={Colors.textSecondary} />
+        </View>
+        
+        {/* Thumbnail */}
+        <View style={styles.thumbnailContainer}>
+          {thumbnailUrl ? (
+            <Image
+              source={{ uri: thumbnailUrl }}
+              style={styles.thumbnail}
+              resizeMode="cover"
+            />
+          ) : (
+            <View style={[styles.thumbnail, styles.thumbnailPlaceholder]}>
+              <Icon name="fitness-center" size={20} color={Colors.textSecondary} />
+            </View>
+          )}
         </View>
 
         <View style={styles.exerciseInfo}>
@@ -689,5 +715,20 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.textLight,
     marginTop: 8,
+  },
+  thumbnailContainer: {
+    marginRight: 12,
+  },
+  thumbnail: {
+    width: 50,
+    height: 50,
+    borderRadius: 8,
+    backgroundColor: Colors.surface,
+  },
+  thumbnailPlaceholder: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
 });

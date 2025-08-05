@@ -15,7 +15,7 @@ import { Colors } from '../../constants/colors';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../../navigation/types';
-import { Routine } from '../../data/mockRoutines';
+import { Routine, routinesService } from '../../services/routines.service';
 import ExercisePickerSheet from '../../components/workout/ExercisePickerSheet';
 import storageService from '../../services/storage.service';
 import { useLoading } from '../../components/common/LoadingIndicator';
@@ -130,9 +130,9 @@ export default function CreateRoutineScreen() {
         })),
       };
 
-      // Save routine using storage service
-      console.log('Saving to storage service...');
-      await storageService.addUserRoutine(newRoutine);
+      // Save routine using routines service
+      console.log('Saving to routines service...');
+      await routinesService.saveRoutine(newRoutine);
       console.log('Saved successfully!');
       
       // Clear the form immediately

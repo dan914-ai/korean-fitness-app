@@ -8,11 +8,13 @@ import {
   TextInput,
   Alert,
   ActivityIndicator,
+  Image,
 } from 'react-native';
 import { Colors } from '../../constants/colors';
 import { RecordStackScreenProps } from '../../navigation/types';
 import { Exercise } from '../../types';
 import { workoutService } from '../../services/workout.service';
+import { thumbnailService } from '../../services/thumbnail.service';
 
 type CreateWorkoutScreenProps = RecordStackScreenProps<'CreateWorkout'>;
 
@@ -32,6 +34,9 @@ export default function CreateWorkoutScreen({ navigation, route }: CreateWorkout
   // Handle exercises from ExerciseSelection screen
   useEffect(() => {
     if (route.params?.selectedExercises) {
+      console.log('CreateWorkoutScreen - Received exercises:', route.params.selectedExercises.length);
+      console.log('First exercise:', route.params.selectedExercises[0]);
+      
       const newExercises = route.params.selectedExercises.map(exercise => ({
         ...exercise,
         targetSets: 3,
@@ -124,22 +129,53 @@ export default function CreateWorkoutScreen({ navigation, route }: CreateWorkout
             <Text style={styles.addButtonText}>+ 운동 추가</Text>
           </TouchableOpacity>
 
-          {selectedExercises.map((exercise) => (
-            <View key={exercise.exerciseId} style={styles.exerciseCard}>
-              <View style={styles.exerciseHeader}>
-                <View style={styles.exerciseInfo}>
-                  <Text style={styles.exerciseName}>{exercise.exerciseName}</Text>
-                  <Text style={styles.exerciseDetails}>
-                    {`${exercise.muscleGroup} • ${exercise.difficulty}`}
-                  </Text>
+          {selectedExercises.map((exercise) => {
+            // Get thumbnail URL
+            let thumbnailUrl: string | null = null;
+            if (exercise.imageUrl) {
+              thumbnailUrl = thumbnailService.getStaticThumbnail(exercise.imageUrl);
+              console.log('CreateWorkoutScreen - Exercise:', exercise.exerciseName);
+              console.log('  imageUrl:', exercise.imageUrl);
+              console.log('  thumbnailUrl:', thumbnailUrl);
+            }
+            
+            return (
+              <View key={exercise.exerciseId} style={styles.exerciseCard}>
+                <View style={styles.exerciseHeader}>
+                  <View style={styles.exerciseInfo}>
+                    <Text style={styles.exerciseName}>{exercise.exerciseName}</Text>
+                    <Text style={styles.exerciseDetails}>
+                      {`${exercise.muscleGroup} • ${exercise.difficulty}`}
+                    </Text>
+                  </View>
+                  
+                  {/* Thumbnail on the right */}
+                  {thumbnailUrl ? (
+                    <Image
+                      source={{ uri: thumbnailUrl }}
+                      style={styles.exerciseThumbnail}
+                      resizeMode="cover"
+                      onError={(error) => {
+                        console.log('Image load error:', error.nativeEvent.error);
+                        console.log('Failed URL:', thumbnailUrl);
+                      }}
+                      onLoad={() => {
+                        console.log('Image loaded successfully:', thumbnailUrl);
+                      }}
+                    />
+                  ) : (
+                    <View style={[styles.exerciseThumbnail, styles.thumbnailPlaceholder]}>
+                      <Text style={styles.thumbnailPlaceholderText}>No Image</Text>
+                    </View>
+                  )}
+                  
+                  <TouchableOpacity
+                    style={styles.removeButton}
+                    onPress={() => handleRemoveExercise(exercise.exerciseId)}
+                  >
+                    <Text style={styles.removeButtonText}>×</Text>
+                  </TouchableOpacity>
                 </View>
-                <TouchableOpacity
-                  style={styles.removeButton}
-                  onPress={() => handleRemoveExercise(exercise.exerciseId)}
-                >
-                  <Text style={styles.removeButtonText}>×</Text>
-                </TouchableOpacity>
-              </View>
 
               <View style={styles.targetInputs}>
                 <View style={styles.inputRow}>
@@ -185,7 +221,8 @@ export default function CreateWorkoutScreen({ navigation, route }: CreateWorkout
                 />
               </View>
             </View>
-          ))}
+            );
+          })}
         </View>
 
         <View style={styles.section}>
@@ -304,6 +341,24 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 18,
     fontWeight: 'bold',
+  },
+  exerciseThumbnail: {
+    width: 60,
+    height: 60,
+    borderRadius: 8,
+    marginLeft: 12,
+    marginRight: 8,
+  },
+  thumbnailPlaceholder: {
+    backgroundColor: Colors.background,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  thumbnailPlaceholderText: {
+    fontSize: 10,
+    color: Colors.textSecondary,
   },
   targetInputs: {
     gap: 12,

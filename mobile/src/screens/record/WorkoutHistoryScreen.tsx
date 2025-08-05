@@ -10,6 +10,7 @@ import {
   RefreshControl,
   Platform,
   Alert,
+  Image,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
@@ -18,6 +19,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RecordStackParamList } from '../../navigation/types';
 import { getWorkoutHistory, WorkoutHistoryItem, deleteWorkout } from '../../utils/workoutHistory';
 import { Calendar } from 'react-native-calendars';
+import { thumbnailService } from '../../services/thumbnail.service';
+import { exerciseDatabaseService } from '../../services/exerciseDatabase.service';
 
 type WorkoutHistoryScreenProps = {
   navigation: StackNavigationProp<RecordStackParamList, 'WorkoutHistory'>;
@@ -48,9 +51,12 @@ export default function WorkoutHistoryScreen() {
 
   const loadWorkouts = async () => {
     try {
-      console.log('Loading workout history...');
+      console.log('🏋️ WorkoutHistoryScreen - Loading workout history...');
       const history = await getWorkoutHistory();
-      console.log('Loaded workouts:', history.length);
+      console.log('🏋️ WorkoutHistoryScreen - Loaded workouts:', history.length);
+      if (history.length > 0 && history[0].exercises.length > 0) {
+        console.log('🏋️ First workout first exercise:', history[0].exercises[0]);
+      }
       setWorkouts(history);
     } catch (error) {
       console.error('Error loading workouts:', error);
@@ -155,7 +161,13 @@ export default function WorkoutHistoryScreen() {
     return grouped;
   };
 
-  const renderWorkoutCard = (workout: WorkoutHistoryItem) => (
+  const renderWorkoutCard = (workout: WorkoutHistoryItem) => {
+    console.log('Rendering workout card:', workout.routineName, 'with', workout.exercises.length, 'exercises');
+    if (workout.exercises.length > 0) {
+      console.log('First exercise:', workout.exercises[0]);
+    }
+    
+    return (
     <TouchableOpacity
       key={workout.id}
       style={styles.workoutCard}
@@ -198,17 +210,69 @@ export default function WorkoutHistoryScreen() {
       </View>
 
       <View style={styles.exercisesList}>
-        {workout.exercises.slice(0, 3).map((exercise, index) => (
-          <Text key={index} style={styles.exerciseItem}>
-            • {exercise.exerciseName}
-          </Text>
-        ))}
-        {workout.exercises.length > 3 && (
-          <Text style={styles.moreExercises}>+{workout.exercises.length - 3}개 더</Text>
-        )}
+        <View style={[styles.exerciseThumbnails, { backgroundColor: '#f0f0f0', padding: 8 }]}>
+          {workout.exercises.slice(0, 4).map((exercise, index) => {
+            // Try to find by ID first, then by name
+            let exerciseData = exerciseDatabaseService.getExerciseById(exercise.exerciseId);
+            if (!exerciseData) {
+              exerciseData = exerciseDatabaseService.getExerciseByName(exercise.exerciseName);
+            }
+            
+            const thumbnailUrl = exerciseData?.imageUrl ? 
+              thumbnailService.getStaticThumbnail(exerciseData.imageUrl) : null;
+            
+            // Debug logging
+            if (index === 0) {
+              console.log('WorkoutHistory - Exercise:', exercise.exerciseName, 'ID:', exercise.exerciseId);
+              console.log('  Found in DB:', !!exerciseData);
+              console.log('  Image URL:', exerciseData?.imageUrl);
+              console.log('  Thumbnail URL:', thumbnailUrl);
+            }
+            
+            return (
+              <View key={index} style={styles.thumbnailContainer}>
+                {thumbnailUrl ? (
+                  <Image 
+                    source={{ uri: thumbnailUrl }}
+                    style={styles.exerciseThumbnail}
+                    resizeMode="cover"
+                    onError={(e) => {
+                      console.log('Image load error:', e.nativeEvent.error);
+                      console.log('Failed URL:', thumbnailUrl);
+                    }}
+                    onLoad={() => {
+                      console.log('Image loaded successfully:', thumbnailUrl);
+                    }}
+                  />
+                ) : (
+                  <View style={[styles.exerciseThumbnail, styles.thumbnailPlaceholder]}>
+                    <Icon name="fitness-center" size={20} color={Colors.textLight} />
+                    <Text style={{ fontSize: 10, color: Colors.textLight, marginTop: 2 }}>No img</Text>
+                  </View>
+                )}
+              </View>
+            );
+          })}
+          {workout.exercises.length > 4 && (
+            <View style={[styles.thumbnailContainer, styles.moreThumbnail]}>
+              <Text style={styles.moreText}>+{workout.exercises.length - 4}</Text>
+            </View>
+          )}
+        </View>
+        <View style={styles.exerciseNames}>
+          {workout.exercises.slice(0, 3).map((exercise, index) => (
+            <Text key={index} style={styles.exerciseItem} numberOfLines={1}>
+              • {exercise.exerciseName}
+            </Text>
+          ))}
+          {workout.exercises.length > 3 && (
+            <Text style={styles.moreExercises}>+{workout.exercises.length - 3}개 더</Text>
+          )}
+        </View>
       </View>
     </TouchableOpacity>
-  );
+    );
+  };
 
   if (isLoading) {
     return (
@@ -497,6 +561,43 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: Colors.border,
     paddingTop: 12,
+  },
+  exerciseThumbnails: {
+    flexDirection: 'row',
+    marginBottom: 12,
+  },
+  thumbnailContainer: {
+    marginRight: 8,
+  },
+  exerciseThumbnail: {
+    width: 60,
+    height: 60,
+    borderRadius: 8,
+  },
+  thumbnailPlaceholder: {
+    backgroundColor: Colors.background,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  moreThumbnail: {
+    width: 60,
+    height: 60,
+    borderRadius: 8,
+    backgroundColor: Colors.background,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  moreText: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+    fontWeight: '600',
+  },
+  exerciseNames: {
+    gap: 2,
   },
   exerciseItem: {
     fontSize: 14,

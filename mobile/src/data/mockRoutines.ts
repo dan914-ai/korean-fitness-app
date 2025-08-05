@@ -30,18 +30,17 @@ export const mockRoutines: Record<string, Routine> = {
     difficulty: 'intermediate',
     exercises: [
       {
-        id: 'barbell_bench_press',
-        name: '벤치프레스',
+        id: '204',
+        name: '바벨 벤치 프레스',
         targetMuscles: ['가슴', '어깨', '삼두'],
         sets: 4,
         reps: '8-12',
         weight: '60kg',
         restTime: '2-3분',
         difficulty: 'intermediate',
-        gifUrl: 'https://media.giphy.com/media/3o7TKMt1VjsNMc3OK4/giphy.gif',
       },
       {
-        id: 'incline-dumbbell-press',
+        id: '229',
         name: '인클라인 덤벨 프레스',
         targetMuscles: ['가슴', '어깨'],
         sets: 3,
@@ -49,7 +48,6 @@ export const mockRoutines: Record<string, Routine> = {
         weight: '20kg',
         restTime: '90초',
         difficulty: 'intermediate',
-        gifUrl: 'https://media.giphy.com/media/3o7TKMt1VjsNMc3OK4/giphy.gif',
       },
       {
         id: 'pull-ups',

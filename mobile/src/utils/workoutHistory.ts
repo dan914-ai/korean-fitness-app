@@ -23,6 +23,7 @@ export interface WorkoutHistoryItem {
   totalVolume: number;
   totalSets: number;
   completedExercises: number;
+  rating?: number; // 1-5 stars rating
 }
 
 export async function saveWorkoutToHistory(workoutState: WorkoutState): Promise<WorkoutHistoryItem | null> {
@@ -72,7 +73,7 @@ export async function saveWorkoutToHistory(workoutState: WorkoutState): Promise<
     }).filter(ex => ex.sets.length > 0); // Only include exercises with completed sets
 
     const workoutHistoryItem: WorkoutHistoryItem = {
-      id: `workout_${Date.now()}`,
+      id: `workout_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
       routineId: workoutState.routineId || '',
       routineName: workoutState.routineName || '',
       date: endTime.toISOString().split('T')[0],
@@ -176,5 +177,53 @@ export async function getLastExerciseWeight(exerciseId: string): Promise<number>
   } catch (error) {
     console.error('Error getting last exercise weight:', error);
     return 0;
+  }
+}
+
+// Get exercise history records
+export interface ExerciseHistoryRecord {
+  date: string;
+  workoutName: string;
+  sets: {
+    weight: string;
+    reps: string;
+    type: string;
+  }[];
+  totalVolume: number;
+  maxWeight: number;
+}
+
+export async function getExerciseHistory(exerciseId: string, limit: number = 10): Promise<ExerciseHistoryRecord[]> {
+  try {
+    const history = await getWorkoutHistory();
+    
+    // Sort workouts by date (most recent first)
+    const sortedHistory = history.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    
+    const exerciseHistory: ExerciseHistoryRecord[] = [];
+    
+    for (const workout of sortedHistory) {
+      const exercise = workout.exercises.find(ex => ex.exerciseId === exerciseId);
+      if (exercise && exercise.sets.length > 0) {
+        const weights = exercise.sets
+          .map(set => parseFloat(set.weight) || 0)
+          .filter(weight => weight > 0);
+        
+        exerciseHistory.push({
+          date: workout.date,
+          workoutName: workout.routineName,
+          sets: exercise.sets,
+          totalVolume: exercise.totalVolume,
+          maxWeight: weights.length > 0 ? Math.max(...weights) : 0
+        });
+        
+        if (exerciseHistory.length >= limit) break;
+      }
+    }
+    
+    return exerciseHistory;
+  } catch (error) {
+    console.error('Error getting exercise history:', error);
+    return [];
   }
 }

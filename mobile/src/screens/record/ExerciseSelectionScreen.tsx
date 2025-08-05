@@ -8,11 +8,14 @@ import {
   TextInput,
   ActivityIndicator,
   Image,
+  Platform,
 } from 'react-native';
 import { Colors } from '../../constants/colors';
 import { RecordStackScreenProps } from '../../navigation/types';
 import { Exercise } from '../../types';
 import { workoutService } from '../../services/workout.service';
+import { exerciseDatabaseService } from '../../services/exerciseDatabase.service';
+import { thumbnailService } from '../../services/thumbnail.service';
 
 type ExerciseSelectionScreenProps = RecordStackScreenProps<'ExerciseSelection'>;
 
@@ -21,13 +24,36 @@ const CATEGORIES = [
   { key: '가슴', label: '가슴' },
   { key: '등', label: '등' },
   { key: '어깨', label: '어깨' },
-  { key: '팔', label: '팔' },
-  { key: '다리', label: '다리' },
+  { key: '이두근', label: '이두근' },
+  { key: '삼두근', label: '삼두근' },
+  { key: '대퇴사두근', label: '대퇴사두근' },
+  { key: '햄스트링', label: '햄스트링' },
+  { key: '둔근', label: '둔근' },
   { key: '복근', label: '복근' },
-  { key: '유산소', label: '유산소' },
+  { key: '종아리', label: '종아리' },
 ];
 
+const getMuscleGroupColor = (muscleGroup: string): string => {
+  const colorMap: Record<string, string> = {
+    '가슴': '#1976d2',     // Blue
+    '등': '#7b1fa2',      // Purple
+    '어깨': '#f57c00',    // Orange
+    '이두근': '#388e3c',  // Green
+    '삼두근': '#c2185b',  // Pink
+    '대퇴사두근': '#00695c', // Teal
+    '햄스트링': '#fbc02d', // Yellow
+    '둔근': '#689f38',    // Light Green
+    '복근': '#d32f2f',    // Red
+    '종아리': '#512da8',  // Deep Purple
+    '팔뚝': '#795548',    // Brown
+  };
+  return colorMap[muscleGroup] || '#757575'; // Default gray
+};
+
 export default function ExerciseSelectionScreen({ navigation, route }: ExerciseSelectionScreenProps) {
+  console.log('🎯 ExerciseSelectionScreen RENDERED at', new Date().toISOString());
+  console.log('🔴 getMuscleGroupColor test:', getMuscleGroupColor('복근'));
+  
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [filteredExercises, setFilteredExercises] = useState<Exercise[]>([]);
   const [selectedExercises, setSelectedExercises] = useState<Set<string>>(
@@ -39,8 +65,17 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
+  
+  // Test that service is accessible
+  try {
+    const testExercises = exerciseDatabaseService.getAllExercises();
+    console.log(`🧪 Database service test: ${testExercises.length} exercises available`);
+  } catch (e) {
+    console.error('❌ Cannot access database service:', e);
+  }
 
   useEffect(() => {
+    console.log('🚀 ExerciseSelectionScreen mounted, loading exercises...');
     loadExercises();
   }, []);
 
@@ -49,6 +84,7 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
   }, [exercises, selectedCategory, searchQuery]);
 
   const loadExercises = async (page = 1, append = false) => {
+    console.log('🔥 loadExercises called with:', { page, append, selectedCategory });
     try {
       if (!append) {
         setIsLoading(true);
@@ -56,22 +92,65 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
         setIsLoadingMore(true);
       }
 
-      const response = await workoutService.getExercises({
+      // Always use database directly for consistent data
+      console.log('📚 Loading exercises from database for category:', selectedCategory);
+      const exercisesData = exerciseDatabaseService.getExercisesPaginated({
         page,
         limit: 20,
-        ...(selectedCategory !== 'all' && { category: selectedCategory }),
+        muscleGroup: selectedCategory !== 'all' ? selectedCategory : undefined,
       });
+      console.log(`✅ Loaded ${exercisesData.exercises.length} exercises from database`);
 
-      if (append) {
-        setExercises(prev => [...prev, ...response.exercises]);
+      // Exercises from database already have imageUrl
+      const exercisesWithThumbnails = exercisesData.exercises;
+      console.log('=== 🔍 DEBUG: Exercise Data ===');
+      console.log('Total exercises:', exercisesWithThumbnails.length);
+      if (exercisesWithThumbnails.length > 0) {
+        console.log('First exercise full object:', JSON.stringify(exercisesWithThumbnails[0], null, 2));
+        console.log('First 3 exercises:');
+        exercisesWithThumbnails.slice(0, 3).forEach((ex, i) => {
+          console.log(`${i+1}. Name: ${ex.exerciseName}, imageUrl: ${ex.imageUrl}, muscleGroup: ${ex.muscleGroup}`);
+        });
+        
+        // Check getMuscleGroupColor function
+        console.log('🎨 Color test for first exercise:', {
+          muscleGroup: exercisesWithThumbnails[0].muscleGroup,
+          color: getMuscleGroupColor(exercisesWithThumbnails[0].muscleGroup)
+        });
       } else {
-        setExercises(response.exercises);
+        console.log('⚠️ WARNING: No exercises returned from database!');
       }
 
-      setHasMore(page < response.pagination.totalPages);
+      if (append) {
+        setExercises(prev => [...prev, ...exercisesWithThumbnails]);
+        setFilteredExercises(prev => [...prev, ...exercisesWithThumbnails]);
+      } else {
+        setExercises(exercisesWithThumbnails);
+        setFilteredExercises(exercisesWithThumbnails);
+      }
+      
+      console.log('✅ Set exercises and filteredExercises, length:', exercisesWithThumbnails.length);
+
+      setHasMore(page < exercisesData.pagination.totalPages);
       setCurrentPage(page);
     } catch (error) {
-      console.error('Error loading exercises:', error);
+      console.error('❌ Error loading exercises:', error);
+      console.error('Stack trace:', error.stack);
+      
+      // Use exercises from the database as fallback with proper muscle group filtering
+      const muscleGroup = selectedCategory !== 'all' ? selectedCategory : undefined;
+      const dbResponse = exerciseDatabaseService.getExercisesPaginated({
+        page: 1,
+        limit: 20,
+        muscleGroup
+      });
+      const fallbackExercises = dbResponse.exercises;
+      
+      if (!append) {
+        setExercises(fallbackExercises);
+        setFilteredExercises(fallbackExercises);
+        console.log('✅ Set fallback exercises, length:', fallbackExercises.length);
+      }
     } finally {
       setIsLoading(false);
       setIsLoadingMore(false);
@@ -101,6 +180,7 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
     setSelectedCategory(category);
     setCurrentPage(1);
     setHasMore(true);
+    setExercises([]); // Clear exercises immediately for better UX
     loadExercises(1, false);
   };
 
@@ -108,12 +188,13 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
     setSearchQuery(query);
     
     if (query.trim()) {
-      try {
-        const searchResults = await workoutService.searchExercises(query);
-        setFilteredExercises(searchResults);
-      } catch (error) {
-        console.error('Error searching exercises:', error);
-      }
+      // Use database search directly
+      const searchResults = exerciseDatabaseService.searchExercises(query);
+      console.log(`Search for "${query}" found ${searchResults.length} results`);
+      setFilteredExercises(searchResults);
+    } else {
+      // Show all exercises when search is cleared
+      setFilteredExercises(exercises);
     }
   };
 
@@ -140,6 +221,26 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
 
   const renderExerciseItem = ({ item }: { item: Exercise }) => {
     const isSelected = selectedExercises.has(item.exerciseId);
+    
+    // Get thumbnail URL
+    let thumbnailUrl: string | null = null;
+    if (item.imageUrl) {
+      thumbnailUrl = thumbnailService.getStaticThumbnail(item.imageUrl);
+    } else {
+      console.log('No imageUrl for exercise:', item.exerciseName);
+    }
+    
+    // Debug log - only log first item to avoid spam
+    if (filteredExercises.indexOf(item) === 0) {
+      console.log('🖼️ First item in render:', {
+        exerciseName: item.exerciseName,
+        imageUrl: item.imageUrl,
+        thumbnailUrl: thumbnailUrl,
+        hasImageUrl: !!item.imageUrl,
+        muscleGroup: item.muscleGroup,
+        color: getMuscleGroupColor(item.muscleGroup)
+      });
+    }
 
     return (
       <TouchableOpacity
@@ -147,9 +248,6 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
         onPress={() => toggleExerciseSelection(item.exerciseId)}
       >
         <View style={styles.exerciseContent}>
-          {item.imageUrl && (
-            <Image source={{ uri: item.imageUrl }} style={styles.exerciseImage} />
-          )}
           <View style={styles.exerciseInfo}>
             <Text style={styles.exerciseName}>{item.exerciseName}</Text>
             <Text style={styles.exerciseDetails}>
@@ -159,7 +257,34 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
               <Text style={styles.exerciseEquipment}>{item.equipment}</Text>
             )}
           </View>
+          
+          {/* Thumbnail on the right */}
+          {thumbnailUrl ? (
+            <Image 
+              source={{ uri: thumbnailUrl }} 
+              style={styles.exerciseImage}
+              onError={(e) => {
+                console.log(`Thumbnail load error for ${item.exerciseName}:`, e.nativeEvent.error);
+                console.log(`Failed URL: ${thumbnailUrl}`);
+              }}
+              onLoad={() => console.log(`Thumbnail loaded successfully for ${item.exerciseName}`)}
+              resizeMode="cover"
+            />
+          ) : (
+            <View style={[styles.exerciseImage, { 
+              backgroundColor: getMuscleGroupColor(item.muscleGroup) || '#FF0000', 
+              justifyContent: 'center', 
+              alignItems: 'center',
+              borderWidth: 2,
+              borderColor: '#000000'
+            }]}>
+              <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold', textAlign: 'center' }}>
+                {item.muscleGroup || 'NO MG'}
+              </Text>
+            </View>
+          )}
         </View>
+        
         <View style={[styles.selectionIndicator, isSelected && styles.selectionIndicatorSelected]}>
           {isSelected && <Text style={styles.checkmark}>✓</Text>}
         </View>
@@ -190,6 +315,9 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
       </View>
     );
   }
+  
+  // Debug: Show total exercises count
+  console.log('💡 About to render with filteredExercises.length:', filteredExercises.length);
 
   return (
     <View style={styles.container}>
@@ -221,7 +349,12 @@ export default function ExerciseSelectionScreen({ navigation, route }: ExerciseS
 
       <FlatList
         data={filteredExercises}
-        renderItem={renderExerciseItem}
+        renderItem={(props) => {
+          if (filteredExercises.length > 0 && filteredExercises.indexOf(props.item) === 0) {
+            console.log('🗺 FlatList rendering first item:', props.item.exerciseName, 'imageUrl:', props.item.imageUrl);
+          }
+          return renderExerciseItem(props);
+        }}
         keyExtractor={(item) => item.exerciseId}
         style={styles.exerciseList}
         contentContainerStyle={styles.exerciseListContent}
@@ -352,8 +485,13 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 8,
-    marginRight: 15,
+    marginLeft: 15,
     backgroundColor: Colors.background,
+    ...Platform.select({
+      web: {
+        objectFit: 'cover' as any,
+      },
+    }),
   },
   exerciseInfo: {
     flex: 1,
@@ -422,3 +560,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+// Debug: App reload check
+console.log('TEST: App reloaded at', new Date().toISOString());

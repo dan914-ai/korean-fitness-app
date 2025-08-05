@@ -377,41 +377,6 @@ export default function DOMSSurveyModal({ visible, onClose, userId }: DOMSSurvey
               </View>
             </View>
 
-            {/* Test button to check state */}
-            <TouchableOpacity 
-              style={[styles.submitButton, { backgroundColor: '#666', marginBottom: 10 }]}
-              onPress={() => {
-                console.log('Current state:', surveyData);
-                alert(`Sleep: ${surveyData.sleep_quality}, Energy: ${surveyData.energy_level}, Motivation: ${surveyData.motivation}`);
-              }}
-            >
-              <Text style={styles.submitButtonText}>Check Current Values</Text>
-            </TouchableOpacity>
-
-            {/* Test API Access */}
-            <TouchableOpacity 
-              style={[styles.submitButton, { backgroundColor: '#9C27B0', marginBottom: 10 }]}
-              onPress={async () => {
-                try {
-                  const { data, error } = await supabase
-                    .from('test_table')
-                    .select('*');
-                  
-                  if (error) {
-                    console.error('Test table error:', error);
-                    alert('Test table error: ' + JSON.stringify(error));
-                  } else {
-                    console.log('Test table data:', data);
-                    alert('Test table works! Data: ' + JSON.stringify(data));
-                  }
-                } catch (err) {
-                  console.error('Test error:', err);
-                  alert('Test error: ' + err.message);
-                }
-              }}
-            >
-              <Text style={styles.submitButtonText}>Test API Access</Text>
-            </TouchableOpacity>
 
             <TouchableOpacity 
               style={[styles.submitButton, { backgroundColor: Colors.primary }]}

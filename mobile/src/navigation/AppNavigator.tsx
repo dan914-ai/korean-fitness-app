@@ -8,6 +8,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { RootStackParamList, MainTabParamList, AuthStackParamList, HomeStackParamList, RecordStackParamList, StatsStackParamList, SocialStackParamList, MenuStackParamList } from './types';
 import { Colors } from '../constants/colors';
 import authService from '../services/auth.service';
+import { supabase } from '../config/supabase';
 
 // Import screens
 import LoginScreen from '../screens/auth/LoginScreen';
@@ -34,8 +35,6 @@ import InBodySuccessScreen from '../screens/record/InBodySuccessScreen';
 import StatsScreen from '../screens/stats/StatsScreen';
 import WorkoutAnalyticsScreen from '../screens/stats/WorkoutAnalyticsScreen';
 import StrengthProgressScreen from '../screens/stats/StrengthProgressScreen';
-import BodyMeasurementsScreenStats from '../screens/stats/BodyMeasurementsScreen';
-import ProgressPhotosScreenStats from '../screens/stats/ProgressPhotosScreen';
 import AchievementsScreen from '../screens/stats/AchievementsScreen';
 import DataExportScreen from '../screens/stats/DataExportScreen';
 import SocialScreen from '../screens/social/SocialScreen';
@@ -57,7 +56,6 @@ import WorkoutProgramsScreen from '../screens/menu/WorkoutProgramsScreen';
 import OneRMCalculatorScreen from '../screens/calculators/OneRMCalculatorScreen';
 import CalorieCalculatorScreen from '../screens/calculators/CalorieCalculatorScreen';
 import MacroCalculatorScreen from '../screens/calculators/MacroCalculatorScreen';
-import { ExerciseTestScreen } from '../screens/ExerciseTestScreen';
 // Temporarily commented out for testing
 // import RecoveryDashboardScreen from '../screens/home/RecoveryDashboardScreen';
 // import DOMSSurveyScreen from '../screens/home/DOMSSurveyScreen';
@@ -291,16 +289,6 @@ function StatsStackNavigator() {
         options={{ headerShown: false }}
       />
       <StatsStack.Screen 
-        name="BodyMeasurements" 
-        component={BodyMeasurementsScreenStats}
-        options={{ headerShown: false }}
-      />
-      <StatsStack.Screen 
-        name="ProgressPhotos" 
-        component={ProgressPhotosScreenStats}
-        options={{ headerShown: false }}
-      />
-      <StatsStack.Screen 
         name="Achievements" 
         component={AchievementsScreen}
         options={{ headerShown: false }}
@@ -435,11 +423,6 @@ function MenuStackNavigator() {
         options={{ headerShown: false }}
       />
       <MenuStack.Screen 
-        name="ExerciseTest" 
-        component={ExerciseTestScreen}
-        options={{ title: '운동 GIF 테스트' }}
-      />
-      <MenuStack.Screen 
         name="OneRMCalculator" 
         component={OneRMCalculatorScreen}
         options={{ title: '1RM 계산기' }}
@@ -523,31 +506,27 @@ function MainTabNavigator() {
 }
 
 export default function AppNavigator() {
-  const [isLoading, setIsLoading] = useState(false);
-  const [isAuthenticated, setIsAuthenticated] = useState(true); // Bypass login for testing
+  const [isLoading, setIsLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  // Commented out for now - will re-enable when backend is ready
-  /*
   useEffect(() => {
     checkAuthStatus();
     
     // Listen for auth state changes
-    const handleAuthStateChange = (authenticated: boolean) => {
-      setIsAuthenticated(authenticated);
-    };
-    
-    authService.addAuthStateChangeListener(handleAuthStateChange);
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
+      setIsAuthenticated(!!session);
+    });
     
     // Cleanup listener on unmount
     return () => {
-      authService.removeAuthStateChangeListener(handleAuthStateChange);
+      authListener.subscription.unsubscribe();
     };
   }, []);
 
   const checkAuthStatus = async () => {
     try {
-      const authenticated = await authService.validateToken();
-      setIsAuthenticated(authenticated);
+      const { data: { session } } = await supabase.auth.getSession();
+      setIsAuthenticated(!!session);
     } catch (error) {
       console.error('Auth check error:', error);
       setIsAuthenticated(false);
@@ -555,7 +534,6 @@ export default function AppNavigator() {
       setIsLoading(false);
     }
   };
-  */
 
   if (isLoading) {
     return (

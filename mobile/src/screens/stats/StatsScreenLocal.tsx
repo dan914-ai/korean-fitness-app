@@ -8,6 +8,7 @@ import {
   RefreshControl,
   Dimensions,
   ActivityIndicator,
+  Alert,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Colors } from '../../constants/colors';
@@ -241,7 +242,19 @@ export default function StatsScreen({ navigation }: any) {
     >
       <View style={styles.header}>
         <Text style={styles.title}>통계</Text>
-        <TouchableOpacity onPress={() => {}}>
+        <TouchableOpacity onPress={() => {
+          Alert.alert(
+            '데이터 내보내기',
+            '운동 기록을 CSV 파일로 내보내시겠습니까?',
+            [
+              { text: '취소', style: 'cancel' },
+              { text: '내보내기', onPress: () => {
+                // TODO: Implement CSV export functionality
+                Alert.alert('알림', '데이터 내보내기 기능은 준비 중입니다.');
+              }},
+            ]
+          );
+        }}>
           <Icon name="download" size={24} color={Colors.primary} />
         </TouchableOpacity>
       </View>
@@ -279,7 +292,12 @@ export default function StatsScreen({ navigation }: any) {
               value={stats.totalWorkouts}
               subtitle="회"
               icon="dumbbell"
-              onPress={() => {}}
+              onPress={() => {
+                Alert.alert(
+                  '총 운동 횟수',
+                  `${selectedPeriod === '1M' ? '이번 달' : selectedPeriod === '3M' ? '최근 3개월' : selectedPeriod === '6M' ? '최근 6개월' : '올해'} 총 ${stats.totalWorkouts}회 운동하셨습니다.`
+                );
+              }}
             />
             <StatCard
               title="이번 주"
@@ -387,7 +405,7 @@ export default function StatsScreen({ navigation }: any) {
           
           <TouchableOpacity
             style={styles.actionCard}
-            onPress={() => navigation.navigate('BodyMeasurements')}
+            onPress={() => navigation.navigate('기록' as any, { screen: 'BodyMeasurements' })}
           >
             <Icon name="ruler" size={32} color={Colors.secondary} />
             <Text style={styles.actionTitle}>신체 측정</Text>
@@ -396,7 +414,7 @@ export default function StatsScreen({ navigation }: any) {
           
           <TouchableOpacity
             style={styles.actionCard}
-            onPress={() => navigation.navigate('ProgressPhotos')}
+            onPress={() => navigation.navigate('기록' as any, { screen: 'ProgressPhotos' })}
           >
             <Icon name="camera" size={32} color={Colors.accent} />
             <Text style={styles.actionTitle}>진행 사진</Text>

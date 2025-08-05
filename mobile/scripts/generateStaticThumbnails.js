@@ -1,271 +1,175 @@
-// Script to generate static PNG thumbnails from exercise GIFs
+const { createClient } = require('@supabase/supabase-js');
+const sharp = require('sharp');
+const fetch = require('node-fetch');
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
-const { createClient } = require('@supabase/supabase-js');
 
-// Import exercise database
-let EXERCISE_DATABASE;
-try {
-  const dbModule = require('./exerciseData.js');
-  EXERCISE_DATABASE = dbModule.EXERCISE_DATABASE;
-  if (!EXERCISE_DATABASE || EXERCISE_DATABASE.length === 0) {
-    throw new Error('No exercise data found');
-  }
-} catch (e) {
-  console.error('Could not load exercise database:', e.message);
-  process.exit(1);
-}
+// Initialize Supabase client
+const supabase = createClient(
+  'https://nwpyliujuimufkfjolsj.supabase.co',
+  process.env.SUPABASE_ANON_KEY
+);
 
-// Load environment variables
-require('dotenv').config();
-
-// Supabase configuration
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://your-project.supabase.co';
-const supabaseKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'your-anon-key';
-const supabase = createClient(supabaseUrl, supabaseKey);
-
-// Sharp for image processing (if available)
-let sharp;
-try {
-  sharp = require('sharp');
-  console.log('✅ Sharp available for image processing');
-} catch (e) {
-  console.log('⚠️  Sharp not available, will use alternative method');
-}
-
-class StaticThumbnailGenerator {
-  constructor() {
-    this.tempDir = path.join(__dirname, '../temp');
-    this.thumbnailsDir = path.join(__dirname, '../temp/thumbnails');
-    this.ensureDirectories();
-  }
-
-  ensureDirectories() {
-    if (!fs.existsSync(this.tempDir)) {
-      fs.mkdirSync(this.tempDir, { recursive: true });
-    }
-    if (!fs.existsSync(this.thumbnailsDir)) {
-      fs.mkdirSync(this.thumbnailsDir, { recursive: true });
-    }
-  }
-
-  // Download GIF from URL
-  async downloadGif(url, exerciseId) {
-    return new Promise((resolve, reject) => {
-      const gifPath = path.join(this.tempDir, `${exerciseId}.gif`);
-      const file = fs.createWriteStream(gifPath);
-      
-      https.get(url, (response) => {
-        response.pipe(file);
-        file.on('finish', () => {
-          file.close();
-          resolve(gifPath);
-        });
-      }).on('error', (err) => {
-        fs.unlink(gifPath, () => {});
-        reject(err);
-      });
-    });
-  }
-
-  // Extract first frame from GIF using Sharp
-  async extractFirstFrameWithSharp(gifPath, exerciseId) {
-    const outputPath = path.join(this.thumbnailsDir, `${exerciseId}.png`);
-    
-    try {
-      await sharp(gifPath, { animated: false })
-        .resize(200, 200, { fit: 'cover' })
-        .png()
-        .toFile(outputPath);
-      
-      return outputPath;
-    } catch (error) {
-      console.error(`Error processing ${exerciseId} with Sharp:`, error.message);
-      return null;
-    }
-  }
-
-  // Fallback method using canvas (if sharp not available)
-  async extractFirstFrameFallback(gifPath, exerciseId) {
-    // For now, just copy the GIF and rename to PNG
-    // This is a placeholder - ideally we'd use a proper GIF processor
-    const outputPath = path.join(this.thumbnailsDir, `${exerciseId}.png`);
-    
-    try {
-      // This won't actually convert GIF to PNG, just copies
-      // But it's a fallback for when Sharp isn't available
-      fs.copyFileSync(gifPath, outputPath);
-      return outputPath;
-    } catch (error) {
-      console.error(`Error in fallback processing for ${exerciseId}:`, error.message);
-      return null;
-    }
-  }
-
-  // Upload thumbnail to Supabase
-  async uploadThumbnail(thumbnailPath, exerciseId) {
-    try {
-      const fileBuffer = fs.readFileSync(thumbnailPath);
-      const fileName = `${exerciseId}.png`;
-      
-      const { data, error } = await supabase.storage
-        .from('exercise-gifs')
-        .upload(`thumbnails/${fileName}`, fileBuffer, {
-          contentType: 'image/png',
-          upsert: true
-        });
-
-      if (error) {
-        console.error(`Upload error for ${exerciseId}:`, error.message);
-        return null;
-      }
-
-      return `thumbnails/${fileName}`;
-    } catch (error) {
-      console.error(`Error uploading ${exerciseId}:`, error.message);
-      return null;
-    }
-  }
-
-  // Get existing GIF URL for exercise
-  getGifUrl(exerciseId) {
-    // Try both hyphen and underscore variants
-    const variants = [
-      `${exerciseId}.gif`,
-      `${exerciseId.replace(/-/g, '_')}.gif`
-    ];
-
-    for (const variant of variants) {
-      const { data } = supabase.storage
-        .from('exercise-gifs')
-        .getPublicUrl(variant);
-      
-      if (data?.publicUrl) {
-        return data.publicUrl;
-      }
-    }
-    
-    return null;
-  }
-
-  // Process single exercise
-  async processExercise(exercise) {
-    const exerciseId = exercise.id;
-    console.log(`Processing ${exerciseId}...`);
-
-    try {
-      // Get GIF URL
-      const gifUrl = this.getGifUrl(exerciseId);
-      if (!gifUrl) {
-        console.log(`❌ No GIF found for ${exerciseId}`);
-        return { success: false, reason: 'No GIF URL' };
-      }
-
-      // Download GIF
-      console.log(`  📥 Downloading GIF...`);
-      const gifPath = await this.downloadGif(gifUrl, exerciseId);
-
-      // Extract first frame
-      console.log(`  🖼️  Extracting first frame...`);
-      const thumbnailPath = sharp 
-        ? await this.extractFirstFrameWithSharp(gifPath, exerciseId)
-        : await this.extractFirstFrameFallback(gifPath, exerciseId);
-
-      if (!thumbnailPath) {
-        console.log(`❌ Failed to extract thumbnail for ${exerciseId}`);
-        return { success: false, reason: 'Extraction failed' };
-      }
-
-      // Upload thumbnail
-      console.log(`  ⬆️  Uploading thumbnail...`);
-      const uploadPath = await this.uploadThumbnail(thumbnailPath, exerciseId);
-
-      if (!uploadPath) {
-        console.log(`❌ Failed to upload thumbnail for ${exerciseId}`);
-        return { success: false, reason: 'Upload failed' };
-      }
-
-      // Cleanup temp files
-      fs.unlinkSync(gifPath);
-      fs.unlinkSync(thumbnailPath);
-
-      console.log(`✅ ${exerciseId} processed successfully`);
-      return { success: true, uploadPath };
-
-    } catch (error) {
-      console.error(`❌ Error processing ${exerciseId}:`, error.message);
-      return { success: false, reason: error.message };
-    }
-  }
-
-  // Process all exercises
-  async processAllExercises() {
-    console.log('🚀 Starting static thumbnail generation...\n');
-    console.log(`Total exercises to process: ${EXERCISE_DATABASE.length}\n`);
-
-    const results = {
-      successful: 0,
-      failed: 0,
-      errors: []
-    };
-
-    // Process in batches to avoid overwhelming the server
-    const batchSize = 5;
-    for (let i = 0; i < EXERCISE_DATABASE.length; i += batchSize) {
-      const batch = EXERCISE_DATABASE.slice(i, i + batchSize);
-      console.log(`\n📦 Processing batch ${Math.floor(i/batchSize) + 1}/${Math.ceil(EXERCISE_DATABASE.length/batchSize)}`);
-      
-      const batchPromises = batch.map(exercise => this.processExercise(exercise));
-      const batchResults = await Promise.all(batchPromises);
-      
-      batchResults.forEach((result, index) => {
-        const exercise = batch[index];
-        if (result.success) {
-          results.successful++;
-        } else {
-          results.failed++;
-          results.errors.push({
-            exerciseId: exercise.id,
-            reason: result.reason
-          });
-        }
-      });
-
-      // Small delay between batches
-      await new Promise(resolve => setTimeout(resolve, 1000));
-    }
-
-    console.log('\n🎉 Thumbnail generation complete!');
-    console.log(`✅ Successful: ${results.successful}`);
-    console.log(`❌ Failed: ${results.failed}`);
-    
-    if (results.errors.length > 0) {
-      console.log('\n❌ Failed exercises:');
-      results.errors.forEach(error => {
-        console.log(`  - ${error.exerciseId}: ${error.reason}`);
-      });
-    }
-
-    return results;
-  }
-}
-
-// Main execution
-async function main() {
-  const generator = new StaticThumbnailGenerator();
+async function generateStaticThumbnails() {
+  console.log('🎯 Starting static thumbnail generation...');
   
   try {
-    const results = await generator.processAllExercises();
-    console.log('\n📊 Final Results:', results);
+    // Get all exercise categories
+    const categories = ['back', 'pectorals', 'shoulders', 'deltoids', 'biceps', 'triceps', 
+                       'quadriceps', 'hamstrings', 'glutes', 'abs', 'calves', 'forearms'];
+    
+    let totalProcessed = 0;
+    let totalSuccess = 0;
+    let totalErrors = 0;
+    
+    for (const category of categories) {
+      console.log(`\n📁 Processing category: ${category}`);
+      
+      // List all GIFs in this category
+      const { data: files, error } = await supabase.storage
+        .from('exercise-gifs')
+        .list(category);
+      
+      if (error) {
+        console.log(`❌ Error listing files in ${category}:`, error.message);
+        continue;
+      }
+      
+      if (!files || files.length === 0) {
+        console.log(`⚠️  No files found in ${category}`);
+        continue;
+      }
+      
+      console.log(`   Found ${files.length} files`);
+      
+      for (const file of files) {
+        if (!file.name.endsWith('.gif')) continue;
+        
+        totalProcessed++;
+        const gifPath = `${category}/${file.name}`;
+        const thumbnailName = file.name.replace('.gif', '.png');
+        const thumbnailPath = `${category}/${thumbnailName}`;
+        
+        try {
+          console.log(`   🔄 Processing: ${file.name}`);
+          
+          // Download the GIF
+          const gifUrl = `https://nwpyliujuimufkfjolsj.supabase.co/storage/v1/object/public/exercise-gifs/${gifPath}`;
+          const response = await fetch(gifUrl);
+          
+          if (!response.ok) {
+            console.log(`   ❌ Failed to download: ${response.status}`);
+            totalErrors++;
+            continue;
+          }
+          
+          const gifBuffer = await response.buffer();
+          
+          // Create a static thumbnail (first frame as PNG)
+          const thumbnailBuffer = await sharp(gifBuffer, { animated: false })
+            .resize(120, 120, { 
+              fit: 'cover',
+              position: 'center'
+            })
+            .png({
+              quality: 80,
+              progressive: true
+            })
+            .toBuffer();
+          
+          // Check if thumbnail already exists
+          const { data: existingFile } = await supabase.storage
+            .from('exercise-thumbnails')
+            .list(category, { search: thumbnailName });
+          
+          if (existingFile && existingFile.length > 0) {
+            console.log(`   ⏭️  Thumbnail already exists: ${thumbnailName}`);
+            totalSuccess++;
+            continue;
+          }
+          
+          // Upload thumbnail to exercise-thumbnails bucket
+          const { error: uploadError } = await supabase.storage
+            .from('exercise-thumbnails')
+            .upload(thumbnailPath, thumbnailBuffer, {
+              contentType: 'image/png',
+              cacheControl: '3600'
+            });
+          
+          if (uploadError) {
+            console.log(`   ❌ Upload failed: ${uploadError.message}`);
+            totalErrors++;
+          } else {
+            console.log(`   ✅ Generated thumbnail: ${thumbnailName}`);
+            totalSuccess++;
+          }
+          
+          // Small delay to avoid rate limiting
+          await new Promise(resolve => setTimeout(resolve, 100));
+          
+        } catch (err) {
+          console.log(`   ❌ Error processing ${file.name}:`, err.message);
+          totalErrors++;
+        }
+      }
+    }
+    
+    console.log('\n📊 SUMMARY:');
+    console.log(`   Total processed: ${totalProcessed}`);
+    console.log(`   Successful: ${totalSuccess}`);
+    console.log(`   Errors: ${totalErrors}`);
+    console.log('\n✅ Static thumbnail generation complete!');
+    
   } catch (error) {
-    console.error('❌ Script failed:', error);
+    console.error('❌ Fatal error:', error);
   }
 }
 
-// Run if called directly
-if (require.main === module) {
-  main();
+// Create exercise-thumbnails bucket if it doesn't exist
+async function createThumbnailsBucket() {
+  console.log('🗂️  Checking exercise-thumbnails bucket...');
+  
+  try {
+    const { data, error } = await supabase.storage
+      .from('exercise-thumbnails')
+      .list('', { limit: 1 });
+    
+    if (error && error.message.includes('not found')) {
+      console.log('📦 Creating exercise-thumbnails bucket...');
+      // Note: Bucket creation might need to be done via Supabase dashboard
+      console.log('⚠️  Please create "exercise-thumbnails" bucket in Supabase dashboard first');
+      return false;
+    }
+    
+    console.log('✅ exercise-thumbnails bucket exists');
+    return true;
+  } catch (err) {
+    console.log('❌ Error checking bucket:', err.message);
+    return false;
+  }
 }
 
-module.exports = { StaticThumbnailGenerator };
+async function main() {
+  console.log('🚀 Static Thumbnail Generator');
+  console.log('===============================\n');
+  
+  // Check if required environment variables exist
+  if (!process.env.SUPABASE_ANON_KEY) {
+    console.error('❌ SUPABASE_ANON_KEY environment variable is required');
+    process.exit(1);
+  }
+  
+  // Check if bucket exists
+  const bucketExists = await createThumbnailsBucket();
+  if (!bucketExists) {
+    console.log('❌ Cannot proceed without exercise-thumbnails bucket');
+    process.exit(1);
+  }
+  
+  // Generate thumbnails
+  await generateStaticThumbnails();
+}
+
+if (require.main === module) {
+  main().catch(console.error);
+}

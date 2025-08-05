@@ -20,15 +20,17 @@ import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { HomeStackParamList } from '../../navigation/types';
 import { useWorkout, WorkoutSet, SetType } from '../../contexts/WorkoutContext';
-import { mockRoutines } from '../../data/mockRoutines';
+import { routinesService } from '../../services/routines.service';
 import { gifService } from '../../services/gif.service';
 import { exerciseService } from '../../services/exercise.service';
 import { ExerciseData } from '../../data/exerciseDatabase';
 import ProgressionIndicator from '../../components/widgets/ProgressionIndicator';
 import storageService from '../../services/storage.service';
-import { saveWorkoutToHistory } from '../../utils/workoutHistory';
+import { saveWorkoutToHistory, getExerciseHistory, ExerciseHistoryRecord } from '../../utils/workoutHistory';
 import progressionService from '../../services/progression.service';
 import { supabase } from '../../config/supabase';
+import { exerciseDatabaseService } from '../../services/exerciseDatabase.service';
+import { thumbnailService } from '../../services/thumbnail.service';
 
 const { width } = Dimensions.get('window');
 
@@ -43,24 +45,19 @@ const ExerciseGifDisplay = React.memo(({ exerciseId }: { exerciseId: string }) =
   const loadedUrlRef = useRef<string | null>(null);
   const isInitialLoad = useRef(true);
   
-  // Get GIF URLs with fallback
-  const supabaseUrls = gifService.getGifUrlWithFallback(exerciseId);
+  // Get exercise data from database service
+  const exerciseData = exerciseDatabaseService.getExerciseById(exerciseId);
   
-  // Get fallback URL from exercise database if available
-  const exerciseData = exerciseService.getExerciseById(exerciseId) || 
-                      exerciseService.getExerciseById(exerciseId.replace(/_/g, '-')) ||
-                      exerciseService.getExerciseById(exerciseId.replace(/-/g, '_'));
+  // Get GIF URLs
+  let gifUrls: string[] = [];
   
-  const fallbackGifUrl = exerciseData?.media?.gifUrl;
-  
-  // Combine all possible URLs: Supabase URLs first, then fallback
-  const allGifUrls = [...supabaseUrls];
-  if (fallbackGifUrl && fallbackGifUrl.includes('.gif')) {
-    // Only add if it's a direct GIF URL
-    allGifUrls.push(fallbackGifUrl);
+  if (exerciseData && exerciseData.imageUrl) {
+    // Use the imageUrl from the database
+    gifUrls = [exerciseData.imageUrl];
+  } else {
+    // Fallback to trying different URL patterns
+    gifUrls = gifService.getGifUrlWithFallback(exerciseId);
   }
-  
-  const gifUrls = allGifUrls;
   const currentGifUrl = gifUrls[currentGifIndex];
   
   // Debug log
@@ -169,6 +166,14 @@ export default function ExerciseTrackScreen() {
   const { exerciseId, exerciseName, routineId } = route.params;
   const workout = useWorkout();
   
+  // Get thumbnail URL for the exercise
+  const exercise = exerciseDatabaseService.getExerciseById(exerciseId);
+  let thumbnailUrl: string | null = null;
+  
+  if (exercise && exercise.imageUrl) {
+    thumbnailUrl = thumbnailService.getStaticThumbnail(exercise.imageUrl);
+  }
+  
   // Simple default sets
   const getDefaultSets = (): WorkoutSet[] => {
     return [
@@ -187,6 +192,8 @@ export default function ExerciseTrackScreen() {
   const [exerciseData, setExerciseData] = useState<ExerciseData | null>(null);
   const [routineExercises, setRoutineExercises] = useState<any[]>([]);
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0);
+  const [exerciseHistory, setExerciseHistory] = useState<ExerciseHistoryRecord[]>([]);
+  const [historyPage, setHistoryPage] = useState(0);
 
   // Load routine data and find current exercise index
   useEffect(() => {
@@ -194,15 +201,9 @@ export default function ExerciseTrackScreen() {
       try {
         console.log('🔍 Loading routine data for routineId:', routineId);
         
-        // Get routine data from mock routines or user routines
-        let routine = mockRoutines[routineId];
-        console.log('📦 Mock routine found:', !!routine);
-        
-        if (!routine) {
-          const userRoutines = await storageService.getUserRoutines();
-          routine = userRoutines[routineId];
-          console.log('👤 User routine found:', !!routine);
-        }
+        // Get routine data from routines service
+        const routine = await routinesService.getRoutineById(routineId);
+        console.log('📦 Routine found:', !!routine);
         
         if (routine && routine.exercises) {
           console.log('✅ Routine loaded successfully:', {
@@ -341,6 +342,16 @@ export default function ExerciseTrackScreen() {
   useEffect(() => {
     workout.updateExerciseSets(exerciseId, sets);
   }, [sets, exerciseId]);
+
+  // Load exercise history
+  useEffect(() => {
+    const loadHistory = async () => {
+      const history = await getExerciseHistory(exerciseId);
+      setExerciseHistory(history);
+      setHistoryPage(0);
+    };
+    loadHistory();
+  }, [exerciseId]);
 
   // Handle navigation to next exercise (NOT completion)
   const handleNextExercise = () => {
@@ -687,7 +698,11 @@ export default function ExerciseTrackScreen() {
                 </TouchableOpacity>
                 
                 <View style={styles.previousData}>
-                  <Text style={styles.previousText}>-</Text>
+                  <Text style={styles.previousText}>
+                    {exerciseHistory.length > 0 && exerciseHistory[0].sets[index] 
+                      ? `${exerciseHistory[0].sets[index].weight}kg × ${exerciseHistory[0].sets[index].reps}회`
+                      : '-'}
+                  </Text>
                 </View>
 
                 {/* Enhanced Weight Input with Quick Adjustments */}
@@ -836,6 +851,70 @@ export default function ExerciseTrackScreen() {
           <Text style={styles.sectionTitle}>운동 동작</Text>
           <ExerciseGifDisplay exerciseId={exerciseId} />
         </View>
+
+        {/* Previous Records Section */}
+        {exerciseHistory.length > 0 && (
+          <View style={styles.historySection}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>이전 기록</Text>
+              <View style={styles.historyPagination}>
+                <TouchableOpacity
+                  style={[styles.pageButton, historyPage === 0 && styles.pageButtonDisabled]}
+                  onPress={() => setHistoryPage(Math.max(0, historyPage - 1))}
+                  disabled={historyPage === 0}
+                >
+                  <Icon name="chevron-left" size={20} color={historyPage === 0 ? Colors.textSecondary : Colors.primary} />
+                </TouchableOpacity>
+                <Text style={styles.pageText}>{historyPage + 1} / {exerciseHistory.length}</Text>
+                <TouchableOpacity
+                  style={[styles.pageButton, historyPage >= exerciseHistory.length - 1 && styles.pageButtonDisabled]}
+                  onPress={() => setHistoryPage(Math.min(exerciseHistory.length - 1, historyPage + 1))}
+                  disabled={historyPage >= exerciseHistory.length - 1}
+                >
+                  <Icon name="chevron-right" size={20} color={historyPage >= exerciseHistory.length - 1 ? Colors.textSecondary : Colors.primary} />
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            {exerciseHistory[historyPage] && (
+              <View style={styles.historyCard}>
+                <View style={styles.historyHeader}>
+                  <Text style={styles.historyDate}>
+                    {new Date(exerciseHistory[historyPage].date).toLocaleDateString('ko-KR', { 
+                      month: 'long', 
+                      day: 'numeric',
+                      weekday: 'short'
+                    })}
+                  </Text>
+                  <Text style={styles.historyWorkout}>{exerciseHistory[historyPage].workoutName}</Text>
+                </View>
+                
+                <View style={styles.historyStats}>
+                  <View style={styles.historyStatItem}>
+                    <Text style={styles.historyStatLabel}>최대 중량</Text>
+                    <Text style={styles.historyStatValue}>{exerciseHistory[historyPage].maxWeight}kg</Text>
+                  </View>
+                  <View style={styles.historyStatItem}>
+                    <Text style={styles.historyStatLabel}>총 볼륨</Text>
+                    <Text style={styles.historyStatValue}>{exerciseHistory[historyPage].totalVolume.toLocaleString()}kg</Text>
+                  </View>
+                </View>
+
+                <View style={styles.historySets}>
+                  {exerciseHistory[historyPage].sets.map((set, index) => (
+                    <View key={index} style={styles.historySet}>
+                      <Text style={styles.historySetNumber}>세트 {index + 1}</Text>
+                      <Text style={styles.historySetData}>
+                        {set.weight}kg × {set.reps}회
+                        {set.type !== 'Normal' && ` (${getSetTypeLabel(set.type as SetType)})`}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              </View>
+            )}
+          </View>
+        )}
       </ScrollView>
 
       {/* Bottom Navigation */}
@@ -1220,6 +1299,90 @@ const styles = StyleSheet.create({
     margin: 16,
     padding: 20,
     borderRadius: 16,
+  },
+  historySection: {
+    backgroundColor: Colors.surface,
+    margin: 16,
+    marginTop: 0,
+    padding: 20,
+    borderRadius: 16,
+  },
+  historyPagination: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  pageButton: {
+    padding: 8,
+    borderRadius: 8,
+    backgroundColor: Colors.background,
+  },
+  pageButtonDisabled: {
+    opacity: 0.5,
+  },
+  pageText: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+  },
+  historyCard: {
+    marginTop: 16,
+  },
+  historyHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  historyDate: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: Colors.text,
+  },
+  historyWorkout: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+  },
+  historyStats: {
+    flexDirection: 'row',
+    gap: 20,
+    marginBottom: 16,
+    paddingBottom: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  historyStatItem: {
+    flex: 1,
+  },
+  historyStatLabel: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    marginBottom: 4,
+  },
+  historyStatValue: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: Colors.primary,
+  },
+  historySets: {
+    gap: 8,
+  },
+  historySet: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    backgroundColor: Colors.background,
+    borderRadius: 8,
+  },
+  historySetNumber: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+  },
+  historySetData: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: Colors.text,
   },
   gifContainer: {
     width: '100%',

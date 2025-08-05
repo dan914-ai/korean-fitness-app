@@ -24,9 +24,10 @@ import { useWorkout } from '../../contexts/WorkoutContext';
 import { useWorkoutSession } from '../../hooks/useWorkoutSession';
 import DraggableFlatList, { RenderItemParams } from 'react-native-draggable-flatlist';
 import ExercisePickerSheet from '../../components/workout/ExercisePickerSheet';
-import { mockRoutines, Routine, Exercise as ExerciseType } from '../../data/mockRoutines';
 import storageService from '../../services/storage.service';
+import { routinesService, Routine, RoutineExercise as ExerciseType } from '../../services/routines.service';
 import { thumbnailService } from '../../services/thumbnail.service';
+import { exerciseDatabaseService } from '../../services/exerciseDatabase.service';
 import progressionService from '../../services/progression.service';
 import { supabase } from '../../config/supabase';
 import { getLastExerciseWeight } from '../../utils/workoutHistory';
@@ -38,16 +39,31 @@ type RoutineDetailScreenProps = {
 
 const { width } = Dimensions.get('window');
 
-// Use Exercise type from mockRoutines
+// Use Exercise type from routines service
 type Exercise = ExerciseType & { isFavorite?: boolean };
 
 // Exercise Thumbnail Component
-const ExerciseThumbnail = ({ exerciseId, targetMuscles }: { exerciseId: string; targetMuscles: string[] }) => {
+const ExerciseThumbnail = ({ exerciseId, targetMuscles, gifUrl }: { exerciseId: string; targetMuscles: string[]; gifUrl?: string }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   const [currentUrlIndex, setCurrentUrlIndex] = useState(0);
   
-  const thumbnailUrls = thumbnailService.getThumbnailUrls(exerciseId);
+  // Get the thumbnail URL
+  let thumbnailUrls: string[] = [];
+  
+  if (gifUrl) {
+    // Convert GIF URL to thumbnail URL
+    const thumbnailUrl = thumbnailService.getStaticThumbnail(gifUrl);
+    thumbnailUrls = thumbnailUrl ? [thumbnailUrl] : [];
+  } else {
+    // Look up from database using exercise ID
+    const exercise = exerciseDatabaseService.getExerciseById(exerciseId);
+    if (exercise && exercise.imageUrl) {
+      const thumbnailUrl = thumbnailService.getStaticThumbnail(exercise.imageUrl);
+      thumbnailUrls = thumbnailUrl ? [thumbnailUrl] : [];
+    }
+  }
+  
   const hasValidUrl = thumbnailUrls.length > 0 && currentUrlIndex < thumbnailUrls.length;
   const currentUrl = hasValidUrl ? thumbnailUrls[currentUrlIndex] : '';
   
@@ -151,27 +167,22 @@ export default function RoutineDetailScreen() {
   React.useEffect(() => {
     const loadRoutineData = async () => {
       try {
-        // First check mock routines
-        if (mockRoutines[routineId]) {
-          setRoutineData(mockRoutines[routineId]);
+        // Get routine from the service
+        const routine = await routinesService.getRoutineById(routineId);
+        
+        if (routine) {
+          setRoutineData(routine);
         } else {
-          // Check user-created routines
-          const userRoutines = await storageService.getUserRoutines();
-          
-          if (userRoutines[routineId]) {
-            setRoutineData(userRoutines[routineId]);
-          } else {
-            // Fallback if routine not found
-            setRoutineData({
-              id: routineId,
-              name: routineName,
-              description: '운동 루틴입니다.',
-              targetMuscles: [],
-              duration: '45-60분',
-              difficulty: 'intermediate' as const,
-              exercises: [] as Exercise[],
-            });
-          }
+          // Fallback if routine not found
+          setRoutineData({
+            id: routineId,
+            name: routineName,
+            description: '운동 루틴입니다.',
+            targetMuscles: [],
+            duration: '45-60분',
+            difficulty: 'intermediate' as const,
+            exercises: [] as Exercise[],
+          });
         }
       } catch (error) {
         console.error('Error loading routine:', error);
@@ -245,8 +256,9 @@ export default function RoutineDetailScreen() {
   const handleDeleteRoutine = async () => {
     const deleteRoutine = async () => {
       try {
-        // Check if it's a mock routine (cannot be deleted)
-        if (mockRoutines[routineId]) {
+        // Check if it's a default routine (cannot be deleted)
+        const routine = await routinesService.getRoutineById(routineId);
+        if (routine && !routine.isCustom) {
           if (Platform.OS === 'web') {
             setShowDeleteMessage('기본 루틴은 삭제할 수 없습니다.');
             setTimeout(() => setShowDeleteMessage(''), 3000);
@@ -533,7 +545,7 @@ export default function RoutineDetailScreen() {
           <Text style={styles.headerTitle}>{routineData.name}</Text>
           <Text style={styles.headerSubtitle}>{routineData.exercises.length}개 운동</Text>
         </View>
-        {!mockRoutines[routineId] ? (
+        {routineData?.isCustom ? (
           <TouchableOpacity 
             style={styles.deleteButton}
             onPress={handleDeleteRoutine}
@@ -604,6 +616,7 @@ export default function RoutineDetailScreen() {
                   <ExerciseThumbnail 
                     exerciseId={exercise.id}
                     targetMuscles={exercise.targetMuscles}
+                    gifUrl={(exercise as any).gifUrl}
                   />
                   
                   <View style={styles.exerciseInfo}>

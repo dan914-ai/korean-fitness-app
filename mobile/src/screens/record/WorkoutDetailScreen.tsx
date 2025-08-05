@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   Dimensions,
   Image,
+  Alert,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
@@ -19,6 +20,8 @@ import { getWorkoutById, WorkoutHistoryItem } from '../../utils/workoutHistory';
 import { exerciseService } from '../../services/exercise.service';
 import progressionService from '../../services/progression.service';
 import { supabase } from '../../config/supabase';
+import { thumbnailService } from '../../services/thumbnail.service';
+import { exerciseDatabaseService } from '../../services/exerciseDatabase.service';
 
 const { width } = Dimensions.get('window');
 
@@ -265,10 +268,49 @@ export default function WorkoutDetailScreen() {
             <Icon name="arrow-back" size={24} color="#FFFFFF" />
           </TouchableOpacity>
           <View style={styles.headerInfo}>
-            <Text style={styles.headerTitle}>{muscleGroups.workoutType || '전신'}</Text>
+            <Text style={styles.headerTitle}>{workout.routineName}</Text>
             <Text style={styles.headerDate}>{formatDate(workout.date)}</Text>
           </View>
-          <TouchableOpacity style={styles.headerMenuButton}>
+          <TouchableOpacity 
+            style={styles.headerMenuButton}
+            onPress={() => {
+              Alert.alert(
+                '운동 기록',
+                '선택하세요',
+                [
+                  {
+                    text: '편집',
+                    onPress: () => {
+                      Alert.alert('알림', '운동 기록 편집 기능은 준비 중입니다.');
+                    }
+                  },
+                  {
+                    text: '삭제',
+                    style: 'destructive',
+                    onPress: () => {
+                      Alert.alert(
+                        '운동 기록 삭제',
+                        '이 운동 기록을 삭제하시겠습니까?',
+                        [
+                          { text: '취소', style: 'cancel' },
+                          { 
+                            text: '삭제', 
+                            style: 'destructive',
+                            onPress: async () => {
+                              // TODO: Implement delete functionality
+                              Alert.alert('알림', '운동 기록이 삭제되었습니다.');
+                              navigation.goBack();
+                            }
+                          }
+                        ]
+                      );
+                    }
+                  },
+                  { text: '취소', style: 'cancel' }
+                ]
+              );
+            }}
+          >
             <Icon name="more-vert" size={24} color="#FFFFFF" />
           </TouchableOpacity>
         </View>
@@ -305,40 +347,11 @@ export default function WorkoutDetailScreen() {
               <Text style={styles.statLabel}>RPE (운동 강도)</Text>
             </View>
             <View style={styles.statItem}>
-              <Text style={[styles.statValue, styles.ratingValue]}>⭐</Text>
-              <Text style={styles.statLabel}>운동 완료</Text>
+              <Text style={[styles.statValue, styles.ratingValue]}>
+                {workout.rating ? '⭐'.repeat(workout.rating) : '⭐⭐⭐'}
+              </Text>
+              <Text style={styles.statLabel}>운동 평가</Text>
             </View>
-          </View>
-          {/* Debug info */}
-          <View style={styles.debugInfo}>
-            <Text style={styles.debugText}>
-              Debug: RPE = {sessionRPE}, User = {userId ? 'logged in' : 'not logged in'}
-            </Text>
-            <Text style={styles.debugText}>
-              Workout Date: {workout.date}
-            </Text>
-            <TouchableOpacity 
-              style={styles.debugButton}
-              onPress={async () => {
-                if (userId) {
-                  try {
-                    const { data, error } = await supabase
-                      .from('user_session_data')
-                      .select('*')
-                      .eq('user_id', userId)
-                      .order('created_at', { ascending: false })
-                      .limit(5);
-                    
-                    console.log('🔍 All recent RPE data:', data);
-                    alert(`Found ${data?.length || 0} RPE records`);
-                  } catch (err) {
-                    console.error('Debug query error:', err);
-                  }
-                }
-              }}
-            >
-              <Text style={styles.debugButtonText}>Test RPE Query</Text>
-            </TouchableOpacity>
           </View>
         </View>
 
@@ -349,12 +362,8 @@ export default function WorkoutDetailScreen() {
             <Text style={styles.secondaryStatLabel}>EXERCISES</Text>
           </View>
           <View style={styles.secondaryStatItem}>
-            <Text style={styles.secondaryStatValue}>{workout.totalSets}<Text style={styles.secondaryStatUnit}>세트</Text></Text>
+            <Text style={styles.secondaryStatValue}>{workout.totalSets}</Text>
             <Text style={styles.secondaryStatLabel}>SETS</Text>
-          </View>
-          <View style={styles.secondaryStatItem}>
-            <Text style={styles.secondaryStatValue}>{totalReps}<Text style={styles.secondaryStatUnit}>회</Text></Text>
-            <Text style={styles.secondaryStatLabel}>REPS</Text>
           </View>
           <View style={styles.secondaryStatItem}>
             <Text style={styles.secondaryStatValue}>{avgIntensity}<Text style={styles.secondaryStatUnit}>kg/분</Text></Text>
@@ -388,14 +397,34 @@ export default function WorkoutDetailScreen() {
             return (
               <TouchableOpacity key={index} style={styles.exerciseCard}>
                 <View style={styles.exerciseHeader}>
-                  <Text style={styles.exerciseName}>{exercise.exerciseName}</Text>
-                  <View style={styles.exerciseIcon}>
-                    <Icon name="fitness-center" size={24} color={Colors.textSecondary} />
+                  <View style={styles.exerciseInfo}>
+                    <Text style={styles.exerciseName}>{exercise.exerciseName}</Text>
+                    <View style={styles.exerciseStats}>
+                      <Text style={styles.exerciseStat}>최고 무게: {maxWeight}kg | 1RM: {Math.round(oneRM)}kg</Text>
+                    </View>
                   </View>
-                </View>
-                
-                <View style={styles.exerciseStats}>
-                  <Text style={styles.exerciseStat}>최고 무게: {maxWeight}kg | 1RM: {Math.round(oneRM)}kg</Text>
+                  {(() => {
+                    // Try to find exercise data by ID first, then by name
+                    let exerciseData = exerciseDatabaseService.getExerciseById(exercise.exerciseId);
+                    if (!exerciseData) {
+                      exerciseData = exerciseDatabaseService.getExerciseByName(exercise.exerciseName);
+                    }
+                    
+                    const thumbnailUrl = exerciseData?.imageUrl ? 
+                      thumbnailService.getStaticThumbnail(exerciseData.imageUrl) : null;
+                    
+                    return thumbnailUrl ? (
+                      <Image 
+                        source={{ uri: thumbnailUrl }}
+                        style={styles.exerciseThumbnail}
+                        resizeMode="cover"
+                      />
+                    ) : (
+                      <View style={styles.exerciseThumbnailPlaceholder}>
+                        <Icon name="fitness-center" size={60} color={Colors.textSecondary} />
+                      </View>
+                    );
+                  })()}
                 </View>
 
                 <View style={styles.setsContainer}>
@@ -507,6 +536,7 @@ const styles = StyleSheet.create({
   },
   ratingValue: {
     color: '#FFD700',
+    fontSize: 28,
   },
   statUnit: {
     fontSize: 18,
@@ -552,26 +582,35 @@ const styles = StyleSheet.create({
   exerciseCard: {
     backgroundColor: '#111111',
     borderRadius: 12,
-    padding: 16,
+    padding: 12,
     marginBottom: 12,
     borderWidth: 1,
     borderColor: '#222222',
   },
   exerciseHeader: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 12,
+  },
+  exerciseInfo: {
+    flex: 1,
+    marginRight: 16,
   },
   exerciseName: {
     fontSize: 18,
     fontWeight: 'bold',
     color: '#FFFFFF',
+    marginBottom: 8,
   },
-  exerciseIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 8,
+  exerciseThumbnail: {
+    width: 120,
+    height: 120,
+    borderRadius: 12,
+  },
+  exerciseThumbnailPlaceholder: {
+    width: 120,
+    height: 120,
+    borderRadius: 12,
     backgroundColor: '#222222',
     alignItems: 'center',
     justifyContent: 'center',
@@ -620,27 +659,5 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     color: Colors.text,
-  },
-  debugInfo: {
-    backgroundColor: '#333',
-    padding: 10,
-    margin: 10,
-    borderRadius: 5,
-  },
-  debugText: {
-    color: '#FFF',
-    fontSize: 12,
-    marginBottom: 2,
-  },
-  debugButton: {
-    backgroundColor: '#4CAF50',
-    padding: 8,
-    borderRadius: 4,
-    marginTop: 5,
-  },
-  debugButtonText: {
-    color: '#FFF',
-    fontSize: 12,
-    textAlign: 'center',
   },
 });

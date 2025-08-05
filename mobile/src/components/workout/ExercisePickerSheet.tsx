@@ -33,6 +33,25 @@ interface ExercisePickerSheetProps {
   selectedExercises?: string[];
 }
 
+// Get color for muscle group
+const getMuscleGroupColor = (muscleGroup: string): string => {
+  const colorMap: Record<string, string> = {
+    '가슴': '#FF6B6B',      // Red
+    '등': '#4ECDC4',        // Teal
+    '어깨': '#FFE66D',      // Yellow
+    '이두근': '#95E1D3',    // Mint
+    '삼두근': '#F38181',    // Pink
+    '대퇴사두근': '#AA96DA', // Purple
+    '햄스트링': '#FCBAD3',  // Light Pink
+    '둔근': '#A8E6CF',      // Light Green
+    '복근': '#FFD93D',      // Gold
+    '종아리': '#6BCB77',    // Green
+    '팔뚝': '#FF8B94',      // Coral
+  };
+  
+  return colorMap[muscleGroup] || '#E0E0E0';
+};
+
 export default function ExercisePickerSheet({
   visible,
   onClose,
@@ -129,26 +148,26 @@ export default function ExercisePickerSheet({
   };
 
   // Thumbnail Display Component
-  const ThumbnailDisplay = ({ exerciseId, muscleGroup }: { exerciseId: string; muscleGroup: string }) => {
+  const ThumbnailDisplay = ({ exercise }: { exercise: ExerciseWithDetails }) => {
     const [imageLoaded, setImageLoaded] = useState(false);
     const [imageError, setImageError] = useState(false);
-    const [currentUrlIndex, setCurrentUrlIndex] = useState(0);
     
-    const thumbnailUrls = thumbnailService.getThumbnailUrls(exerciseId);
-    const hasValidUrl = thumbnailUrls.length > 0 && currentUrlIndex < thumbnailUrls.length;
-    const currentUrl = hasValidUrl ? thumbnailUrls[currentUrlIndex] : '';
-    const placeholderIcon = thumbnailService.getPlaceholderIcon(muscleGroup);
+    // Get static thumbnail URL instead of animated GIF
+    const originalUrl = exercise.imageUrl || exercise.gifUrl;
+    const thumbnailUrl = originalUrl ? thumbnailService.getStaticThumbnail(originalUrl) : null;
+    
+    const muscleGroupColor = getMuscleGroupColor(exercise.muscleGroup);
+    
+    // Use thumbnail if available, otherwise show placeholder
+    const hasValidUrl = !!thumbnailUrl;
+    const currentUrl = thumbnailUrl || '';
     
     const handleImageError = () => {
-      if (currentUrlIndex < thumbnailUrls.length - 1) {
-        // Try next URL
-        setCurrentUrlIndex(currentUrlIndex + 1);
-        setImageError(false);
-        setImageLoaded(false);
-      } else {
-        // All URLs failed, show placeholder
-        setImageError(true);
-      }
+      setImageError(true);
+    };
+    
+    const handleImageLoad = () => {
+      setImageLoaded(true);
     };
     
     return (
@@ -159,7 +178,7 @@ export default function ExercisePickerSheet({
               source={{ uri: currentUrl }}
               style={styles.thumbnailImage}
               resizeMode="cover"
-              onLoad={() => setImageLoaded(true)}
+              onLoad={handleImageLoad}
               onError={handleImageError}
             />
             {!imageLoaded && (
@@ -169,8 +188,10 @@ export default function ExercisePickerSheet({
             )}
           </View>
         ) : (
-          <View style={styles.placeholderContainer}>
-            <Icon name={placeholderIcon} size={28} color={Colors.primary} />
+          <View style={[styles.placeholderContainer, { backgroundColor: muscleGroupColor }]}>
+            <Text style={styles.placeholderText}>
+              {exercise.muscleGroup ? exercise.muscleGroup.charAt(0) : '?'}
+            </Text>
           </View>
         )}
       </View>
@@ -186,8 +207,7 @@ export default function ExercisePickerSheet({
         onPress={() => toggleExercise(item.exerciseId)}
       >
         <ThumbnailDisplay 
-          exerciseId={item.exerciseId}
-          muscleGroup={item.muscleGroup}
+          exercise={item}
         />
         
         <View style={styles.exerciseInfo}>
@@ -450,6 +470,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Colors.primaryLight,
+  },
+  placeholderText: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
   imageContainer: {
     width: '100%',

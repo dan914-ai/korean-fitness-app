@@ -296,7 +296,19 @@ export default function SocialScreen({ navigation }: SocialScreenProps) {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
+      {/* Coming Soon Notice */}
+      <View style={styles.comingSoonContainer}>
+        <Ionicons name="construct" size={64} color={Colors.textSecondary} />
+        <Text style={styles.comingSoonTitle}>소셜 기능 준비 중</Text>
+        <Text style={styles.comingSoonSubtitle}>
+          다른 사용자들과 운동 기록을 공유하고{'\n'}
+          함께 목표를 달성할 수 있는 기능이{'\n'}
+          곧 추가될 예정입니다!
+        </Text>
+      </View>
+      
+      {/* Header - Hidden for now */}
+      {/*
       <View style={styles.header}>
         <Text style={styles.headerTitle}>소셜</Text>
         <View style={styles.headerActions}>
@@ -326,6 +338,7 @@ export default function SocialScreen({ navigation }: SocialScreenProps) {
       <View style={styles.content}>
         {renderContent()}
       </View>
+      */}
     </SafeAreaView>
   );
 }
@@ -334,6 +347,25 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  comingSoonContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  comingSoonTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: Colors.text,
+    marginTop: 20,
+    marginBottom: 10,
+  },
+  comingSoonSubtitle: {
+    fontSize: 16,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    lineHeight: 24,
   },
   loadingContainer: {
     flex: 1,

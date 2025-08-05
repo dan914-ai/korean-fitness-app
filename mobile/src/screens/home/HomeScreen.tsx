@@ -7,8 +7,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { CompositeNavigationProp } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { MainTabParamList, HomeStackParamList } from '../../navigation/types';
-import { Routine, mockRoutines } from '../../data/mockRoutines';
 import storageService from '../../services/storage.service';
+import { routinesService, Routine } from '../../services/routines.service';
 import { useLoading } from '../../components/common/LoadingIndicator';
 import { HomeScreenSkeleton } from '../../components/common/SkeletonLoaders';
 import { LOADING_IDS } from '../../services/loading.service';
@@ -41,6 +41,12 @@ export default function HomeScreen() {
     { day: '토', completed: false },
     { day: '일', completed: false },
   ]);
+  const [workoutStats, setWorkoutStats] = useState({
+    totalWorkouts: 0,
+    consecutiveDays: 0,
+    averageDuration: 0,
+    goalCompletionRate: 0
+  });
 
   useEffect(() => {
     const date = new Date();
@@ -62,30 +68,6 @@ export default function HomeScreen() {
     }
   };
 
-  const testLogin = async () => {
-    console.log('Attempting login...');
-    // Prompt for password since user already exists
-    const password = prompt('Enter your password for dannyboy0914@gmail.com:');
-    
-    if (!password) {
-      alert('Password is required');
-      return;
-    }
-    
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: 'dannyboy0914@gmail.com',
-      password: password
-    });
-    
-    if (error) {
-      console.error('Login error:', error);
-      alert('Login failed: ' + error.message);
-    } else {
-      console.log('Successfully logged in:', data);
-      alert('Login successful!');
-      getUserId(); // Refresh user ID
-    }
-  };
 
   const checkDOMSSurvey = async () => {
     const today = new Date().toISOString().split('T')[0];
@@ -114,16 +96,11 @@ export default function HomeScreen() {
     try {
       await withLoading(
         async () => {
-          const userRoutinesData = await storageService.getUserRoutines();
+          // Initialize default routines if needed
+          await routinesService.initializeDefaultRoutines();
           
-          // Simulate network delay for demo purposes
-          await new Promise(resolve => setTimeout(resolve, 1000));
-          
-          // Combine mock routines with user routines
-          const allRoutines = [
-            ...Object.values(mockRoutines),
-            ...Object.values(userRoutinesData),
-          ] as Routine[];
+          // Get all routines from the service
+          const allRoutines = await routinesService.getAllRoutines();
           
           setUserRoutines(allRoutines);
           setIsInitialLoading(false);
@@ -140,6 +117,57 @@ export default function HomeScreen() {
     }
   };
 
+  const calculateConsecutiveDays = (workouts: any[]): number => {
+    if (workouts.length === 0) return 0;
+    
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    let consecutiveDays = 0;
+    let checkDate = new Date(today);
+    
+    for (let i = 0; i < 30; i++) { // Check up to 30 days back
+      const dateStr = checkDate.toISOString().split('T')[0];
+      const hasWorkout = workouts.some(w => 
+        new Date(w.date).toISOString().split('T')[0] === dateStr
+      );
+      
+      if (hasWorkout) {
+        consecutiveDays++;
+        checkDate.setDate(checkDate.getDate() - 1);
+      } else if (i === 0) {
+        // If no workout today, check from yesterday
+        checkDate.setDate(checkDate.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+    
+    return consecutiveDays;
+  };
+
+  const updateWeeklyProgress = (workouts: any[]) => {
+    const today = new Date();
+    const startOfWeek = new Date(today);
+    startOfWeek.setDate(today.getDate() - today.getDay() + 1); // Monday
+    startOfWeek.setHours(0, 0, 0, 0);
+    
+    const weekDays = ['월', '화', '수', '목', '금', '토', '일'];
+    const newProgress = weekDays.map((day, index) => {
+      const checkDate = new Date(startOfWeek);
+      checkDate.setDate(startOfWeek.getDate() + index);
+      const dateStr = checkDate.toISOString().split('T')[0];
+      
+      const hasWorkout = workouts.some(w => 
+        new Date(w.date).toISOString().split('T')[0] === dateStr
+      );
+      
+      return { day, completed: hasWorkout };
+    });
+    
+    setWeeklyProgress(newProgress);
+  };
+
   const loadRecentWorkouts = async () => {
     try {
       const history = await getWorkoutHistory();
@@ -148,6 +176,32 @@ export default function HomeScreen() {
         new Date(b.date).getTime() - new Date(a.date).getTime()
       );
       setRecentWorkouts(sortedHistory.slice(0, 4));
+      
+      // Calculate stats from workout history
+      if (history.length > 0) {
+        // Total workouts
+        const totalWorkouts = history.length;
+        
+        // Average duration in minutes
+        const totalDuration = history.reduce((sum, w) => sum + w.duration, 0);
+        const averageDuration = Math.round(totalDuration / history.length / 60);
+        
+        // Calculate consecutive days
+        const consecutiveDays = calculateConsecutiveDays(sortedHistory);
+        
+        // Goal completion rate (for now using a mock 85%, can be calculated based on user goals)
+        const goalCompletionRate = 85;
+        
+        setWorkoutStats({
+          totalWorkouts,
+          consecutiveDays,
+          averageDuration,
+          goalCompletionRate
+        });
+        
+        // Update weekly progress
+        updateWeeklyProgress(sortedHistory);
+      }
     } catch (error) {
       console.error('최근 운동 로드 실패:', error);
     }
@@ -166,21 +220,6 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Auth Status Banner */}
-        <View style={[styles.authBanner, { backgroundColor: userId ? '#4CAF50' : '#FF5252' }]}>
-          <Text style={styles.authBannerText}>{userId ? `✓ Logged in as: ${userId.substring(0, 8)}...` : '✗ Not logged in - Progression features disabled'}</Text>
-        </View>
-
-        {/* Test Login Button - Only show when not logged in */}
-        {!userId && (
-          <TouchableOpacity 
-            style={[styles.quickActionButton, { backgroundColor: '#2196F3', margin: 10 }]} 
-            onPress={testLogin}
-          >
-            <Icon name="login" size={24} color="#FFFFFF" />
-            <Text style={styles.quickActionText}>Test Login</Text>
-          </TouchableOpacity>
-        )}
 
         {/* Header */}
         <View style={styles.header}>
@@ -254,16 +293,6 @@ export default function HomeScreen() {
           </ScrollView>
         </View>
 
-        {/* Test Button for DOMS Survey */}
-        {userId && (
-          <TouchableOpacity 
-            style={[styles.quickActionButton, { backgroundColor: Colors.warning, marginBottom: 10 }]} 
-            onPress={() => setShowDOMSSurvey(true)}
-          >
-            <Icon name="healing" size={24} color="#FFFFFF" />
-            <Text style={styles.quickActionText}>Test DOMS Survey</Text>
-          </TouchableOpacity>
-        )}
 
         {/* Quick Actions */}
         <View style={styles.quickActionsContainer}>
@@ -313,22 +342,22 @@ export default function HomeScreen() {
         <View style={styles.statsGrid}>
           <TouchableOpacity style={styles.statCard}>
             <Icon name="fitness-center" size={24} color={Colors.primary} />
-            <Text style={styles.statValue}>12</Text>
+            <Text style={styles.statValue}>{workoutStats.totalWorkouts}</Text>
             <Text style={styles.statLabel}>총 운동 횟수</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.statCard}>
             <Icon name="local-fire-department" size={24} color="#FF6B6B" />
-            <Text style={styles.statValue}>2</Text>
+            <Text style={styles.statValue}>{workoutStats.consecutiveDays}</Text>
             <Text style={styles.statLabel}>연속 운동일</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.statCard}>
             <Icon name="timer" size={24} color="#4ECDC4" />
-            <Text style={styles.statValue}>45분</Text>
+            <Text style={styles.statValue}>{workoutStats.averageDuration}분</Text>
             <Text style={styles.statLabel}>평균 운동시간</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.statCard}>
             <Icon name="trending-up" size={24} color="#95E1D3" />
-            <Text style={styles.statValue}>85%</Text>
+            <Text style={styles.statValue}>{workoutStats.goalCompletionRate}%</Text>
             <Text style={styles.statLabel}>목표 달성률</Text>
           </TouchableOpacity>
         </View>
@@ -344,7 +373,14 @@ export default function HomeScreen() {
           <View style={styles.recentWorkouts}>
             {recentWorkouts.length > 0 ? (
               recentWorkouts.map((workout, index) => (
-                <TouchableOpacity key={index} style={styles.workoutCard}>
+                <TouchableOpacity 
+                  key={index} 
+                  style={styles.workoutCard}
+                  onPress={() => navigation.navigate('기록' as any, { 
+                    screen: 'WorkoutDetail', 
+                    params: { workoutId: workout.id } 
+                  })}
+                >
                   <View style={styles.workoutIcon}>
                     <Icon name="fitness-center" size={20} color={Colors.primary} />
                   </View>
@@ -369,7 +405,24 @@ export default function HomeScreen() {
                       )}
                     </View>
                   </View>
-                  <TouchableOpacity style={styles.repeatButton}>
+                  <TouchableOpacity 
+                    style={styles.repeatButton}
+                    onPress={(e) => {
+                      e.stopPropagation(); // Prevent triggering the parent onPress
+                      if (workout.routineId) {
+                        navigation.navigate('RoutineDetail', { 
+                          routineId: workout.routineId, 
+                          routineName: workout.routineName 
+                        });
+                      } else {
+                        Alert.alert(
+                          '루틴 없음',
+                          '이 운동은 루틴 없이 진행되었습니다.',
+                          [{ text: '확인' }]
+                        );
+                      }
+                    }}
+                  >
                     <Icon name="refresh" size={20} color={Colors.primary} />
                   </TouchableOpacity>
                 </TouchableOpacity>
@@ -421,7 +474,8 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* Challenges */}
+        {/* Challenges - Temporarily disabled (mock data) */}
+        {/*
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>진행 중인 챌린지</Text>
@@ -442,6 +496,7 @@ export default function HomeScreen() {
             </View>
           </TouchableOpacity>
         </View>
+        */}
 
         <View style={{ height: 20 }} />{/* Spacer */}
       </ScrollView>
@@ -462,15 +517,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.background,
-  },
-  authBanner: {
-    padding: 10,
-    alignItems: 'center',
-  },
-  authBannerText: {
-    color: 'white',
-    fontWeight: 'bold',
-    fontSize: 12,
   },
   header: {
     flexDirection: 'row',

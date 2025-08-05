@@ -1,27 +1,96 @@
-// Check which exercises are missing static thumbnails
-const exerciseData = require('./exerciseData.js');
-const thumbnailMapping = require('./thumbnailMapping.json');
+const { createClient } = require('@supabase/supabase-js');
 
-console.log('Total exercises in database:', exerciseData.EXERCISE_DATABASE.length);
-console.log('Total static thumbnails generated:', Object.keys(thumbnailMapping).length);
-console.log('Missing thumbnails:', exerciseData.EXERCISE_DATABASE.length - Object.keys(thumbnailMapping).length);
+const supabase = createClient(
+  'https://nwpyliujuimufkfjolsj.supabase.co',
+  process.env.SUPABASE_ANON_KEY
+);
 
-const missingThumbnails = exerciseData.EXERCISE_DATABASE
-  .filter(ex => !thumbnailMapping[ex.id])
-  .map(ex => ({ id: ex.id, name: ex.name.korean }));
+async function findMissingThumbnails() {
+  console.log('🔍 Finding exercises with valid GIFs but missing thumbnails...\n');
+  
+  const { data: folders } = await supabase.storage
+    .from('exercise-gifs')
+    .list();
+  
+  const missingThumbnails = [];
+  let totalValid = 0;
+  let totalThumbnails = 0;
+  
+  for (const folder of folders || []) {
+    if (!folder.name || folder.name.includes('.')) continue;
+    
+    console.log(`📁 Processing ${folder.name}...`);
+    
+    const { data: files } = await supabase.storage
+      .from('exercise-gifs')
+      .list(folder.name);
+    
+    if (!files) continue;
+    
+    const gifs = files.filter(f => f.name.endsWith('.gif'));
+    const thumbs = files.filter(f => f.name.endsWith('-thumb.jpg'));
+    
+    // Find valid GIFs (not corrupted)
+    const validGifs = gifs.filter(gif => {
+      const size = gif.metadata?.size || 0;
+      return size > 75000 || (size > 100 && size < 70000); // Valid size ranges
+    });
+    
+    totalValid += validGifs.length;
+    totalThumbnails += thumbs.length;
+    
+    // Find GIFs without thumbnails
+    const gifsWithoutThumbs = validGifs.filter(gif => {
+      const expectedThumbName = gif.name.replace('.gif', '-thumb.jpg');
+      return !thumbs.some(thumb => thumb.name === expectedThumbName);
+    });
+    
+    if (gifsWithoutThumbs.length > 0) {
+      console.log(`  Missing ${gifsWithoutThumbs.length} thumbnails:`);
+      gifsWithoutThumbs.forEach(gif => {
+        const sizeMB = ((gif.metadata?.size || 0) / 1024 / 1024).toFixed(2);
+        console.log(`    - ${gif.name} (${sizeMB}MB)`);
+        missingThumbnails.push({
+          folder: folder.name,
+          file: gif.name,
+          size: gif.metadata?.size || 0,
+          path: `${folder.name}/${gif.name}`
+        });
+      });
+    } else {
+      console.log(`  ✅ All thumbnails present`);
+    }
+  }
+  
+  console.log('\n📊 SUMMARY:');
+  console.log(`  Total valid GIFs: ${totalValid}`);
+  console.log(`  Existing thumbnails: ${totalThumbnails}`);
+  console.log(`  Missing thumbnails: ${missingThumbnails.length}`);
+  console.log(`  Current coverage: ${Math.round(totalThumbnails/totalValid*100)}%`);
+  
+  if (missingThumbnails.length > 0) {
+    // Group by folder for easier processing
+    const byFolder = {};
+    missingThumbnails.forEach(item => {
+      if (!byFolder[item.folder]) byFolder[item.folder] = [];
+      byFolder[item.folder].push(item.file);
+    });
+    
+    console.log('\n📋 Missing thumbnails by folder:');
+    Object.entries(byFolder).forEach(([folder, files]) => {
+      console.log(`  ${folder}: ${files.length} files`);
+    });
+    
+    // Save list for thumbnail generation
+    require('fs').writeFileSync(
+      './scripts/exercises-needing-thumbnails.json',
+      JSON.stringify(missingThumbnails, null, 2)
+    );
+    
+    console.log('\n✅ Saved list to exercises-needing-thumbnails.json');
+  }
+  
+  return missingThumbnails;
+}
 
-console.log('\nExercises without static thumbnails:');
-missingThumbnails.forEach(ex => console.log(`  - ${ex.id}: ${ex.name}`));
-
-// Check if there were any GIF processing errors in the generation
-console.log('\n📊 Analysis:');
-console.log(`✅ Successfully processed: ${Object.keys(thumbnailMapping).length} exercises`);
-console.log(`❌ Failed to process: ${missingThumbnails.length} exercises`);
-console.log(`📈 Success rate: ${((Object.keys(thumbnailMapping).length / exerciseData.EXERCISE_DATABASE.length) * 100).toFixed(1)}%`);
-
-// Save missing thumbnails list for reference
-const fs = require('fs');
-const path = require('path');
-const missingPath = path.join(__dirname, 'missingThumbnails.json');
-fs.writeFileSync(missingPath, JSON.stringify(missingThumbnails, null, 2));
-console.log(`\n💾 Saved missing thumbnails list to: ${missingPath}`);
+findMissingThumbnails();

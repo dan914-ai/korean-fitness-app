@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Routine } from '../data/mockRoutines';
+import { Routine } from './routines.service';
 import { WorkoutHistoryItem } from '../utils/workoutHistory';
 import { InBodyRecord } from '../utils/inbodyHistory';
 

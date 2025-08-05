@@ -8,14 +8,14 @@ import {
   ActivityIndicator,
   SafeAreaView,
   Dimensions,
+  Alert,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from '../../constants/colors';
 import { RecordStackScreenProps } from '../../navigation/types';
 import { workoutService } from '../../services/workout.service';
-import { mockData } from '../../services/mock.service';
 import WorkoutCalendar from '../../components/calendar/WorkoutCalendar';
-import { mockRoutines } from '../../data/mockRoutines';
+import { routinesService } from '../../services/routines.service';
 import { useFocusEffect } from '@react-navigation/native';
 import storageService from '../../services/storage.service';
 import { getWorkoutHistory, WorkoutHistoryItem } from '../../utils/workoutHistory';
@@ -103,35 +103,22 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
     try {
       setIsLoadingRoutines(true);
       
-      // Load user routines from storage service
-      const userRoutines = await storageService.getUserRoutines();
+      // Initialize default routines if needed
+      await routinesService.initializeDefaultRoutines();
       
-      // Combine mock routines with user routines
-      const allRoutines = [];
+      // Get all routines from the service
+      const routines = await routinesService.getAllRoutines();
       
-      // Add mock routines
-      Object.values(mockRoutines).forEach((mockRoutine: any) => {
-        allRoutines.push({
-          id: mockRoutine.id,
-          name: mockRoutine.name,
-          exercises: mockRoutine.exercises.map((ex: any) => ex.name),
-          lastUsed: '없음',
-          totalExercises: mockRoutine.exercises.length,
-        });
-      });
+      // Format routines for display
+      const formattedRoutines = routines.map(routine => ({
+        id: routine.id,
+        name: routine.name,
+        exercises: routine.exercises.map(ex => ex.name),
+        lastUsed: routine.lastUsed ? new Date(routine.lastUsed).toLocaleDateString('ko-KR') : '없음',
+        totalExercises: routine.exercises.length,
+      }));
       
-      // Add user routines
-      Object.values(userRoutines).forEach((userRoutine: any) => {
-        allRoutines.push({
-          id: userRoutine.id,
-          name: userRoutine.name,
-          exercises: userRoutine.exercises?.map((ex: any) => ex.name) || [],
-          lastUsed: '없음',
-          totalExercises: userRoutine.exercises?.length || 0,
-        });
-      });
-      
-      setSavedRoutines(allRoutines);
+      setSavedRoutines(formattedRoutines);
     } catch (error) {
       console.error('Error loading routines:', error);
     } finally {
@@ -366,8 +353,23 @@ export default function RecordScreen({ navigation }: RecordScreenProps) {
                 <TouchableOpacity 
                   style={styles.repeatButton}
                   onPress={() => {
-                    // Repeat this workout
-                    // TODO: Implement repeat workout functionality
+                    // Navigate to the routine with the same exercises
+                    if (workout.routineId) {
+                      navigation.navigate('홈', {
+                        screen: 'RoutineDetail',
+                        params: {
+                          routineId: workout.routineId,
+                          routineName: workout.routineName,
+                        },
+                      });
+                    } else {
+                      // If no routine ID, show alert
+                      Alert.alert(
+                        '루틴 없음',
+                        '이 운동은 루틴 없이 진행되었습니다. 루틴을 만들어 운동을 반복해보세요.',
+                        [{ text: '확인' }]
+                      );
+                    }
                   }}
                 >
                   <Icon name="refresh" size={20} color={Colors.primary} />
