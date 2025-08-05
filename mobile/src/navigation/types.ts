@@ -13,6 +13,7 @@ export type AuthStackParamList = {
   Login: undefined;
   Register: undefined;
   ForgotPassword: undefined;
+  Diagnostic: undefined;
 };
 
 // Main Tab Navigator

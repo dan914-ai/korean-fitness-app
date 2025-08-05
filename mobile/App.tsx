@@ -5,11 +5,13 @@ import 'react-native-gesture-handler';
 import AppNavigator from './src/navigation/AppNavigator';
 import notificationService from './src/services/notification.service';
 import { WorkoutProvider } from './src/contexts/WorkoutContext';
-import { checkBackendConnection } from './src/utils/apiWrapper';
+import { checkBackendConnection } from './src/utils/backendConnection';
 import networkService from './src/services/network.service';
 import OfflineIndicator from './src/components/common/OfflineIndicator';
 import LoadingIndicator from './src/components/common/LoadingIndicator';
 import ErrorBoundary from './src/components/ErrorBoundary';
+import { testSupabaseConnection } from './src/utils/testSupabase';
+import { testSupabaseAuth } from './src/utils/testAuth';
 
 export default function App() {
   const [appError, setAppError] = React.useState<Error | null>(null);
@@ -17,6 +19,12 @@ export default function App() {
   useEffect(() => {
     console.log('App: Starting initialization');
     try {
+      // Test Supabase connection
+      testSupabaseConnection();
+      
+      // Test Supabase auth
+      testSupabaseAuth();
+      
       // Initialize network monitoring first
       networkService.initialize();
       

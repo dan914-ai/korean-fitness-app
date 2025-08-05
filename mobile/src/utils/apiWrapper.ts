@@ -112,45 +112,6 @@ export async function apiCall<T>(
   }
 }
 
-// Check if backend is available with enhanced error handling
-export async function checkBackendConnection(): Promise<boolean> {
-  try {
-    // Skip backend check if we don't have a valid API URL
-    const apiUrl = process.env.EXPO_PUBLIC_API_URL;
-    if (!apiUrl || apiUrl === 'http://localhost:3000/api') {
-      // For development without backend, just return false
-      return false;
-    }
-    
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 5000);
-    
-    const baseUrl = apiUrl.replace('/api', ''); // Remove /api suffix for health check
-    const response = await fetch(`${baseUrl}/health`, {
-      method: 'GET',
-      signal: controller.signal,
-    });
-    
-    clearTimeout(timeoutId);
-    
-    const isAvailable = response.ok;
-    
-    if (!isAvailable) {
-      console.log(`Backend health check failed with status: ${response.status}`);
-    }
-    
-    return isAvailable;
-  } catch (error) {
-    const apiError = error as Error;
-    // Only log if it's not an abort error
-    if (apiError.name !== 'AbortError') {
-      console.log('Backend connection check failed:', apiError.message);
-    }
-    
-    // Don't log every connection failure to error service
-    return false;
-  }
-}
 
 // Enhanced API call wrapper specifically for critical operations
 export async function criticalApiCall<T>(

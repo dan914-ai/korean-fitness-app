@@ -1,11 +1,16 @@
-import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// Configure notifications behavior only for native platforms
-if (Platform.OS !== 'web') {
+// Only import notifications if not in Expo Go to avoid SDK 53 warnings
+const isExpoGo = Constants.appOwnership === 'expo';
+let Notifications: any = {};
+
+if (!isExpoGo && Platform.OS !== 'web') {
+  Notifications = require('expo-notifications');
+  
+  // Configure notifications behavior only for native platforms
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
       shouldShowAlert: true,
@@ -15,6 +20,19 @@ if (Platform.OS !== 'web') {
       shouldShowList: true,
     }),
   });
+} else {
+  // Create dummy functions for Expo Go
+  Notifications.setNotificationChannelAsync = async () => {};
+  Notifications.getPermissionsAsync = async () => ({ status: 'denied' });
+  Notifications.requestPermissionsAsync = async () => ({ status: 'denied' });
+  Notifications.getExpoPushTokenAsync = async () => ({ data: null });
+  Notifications.scheduleNotificationAsync = async () => {};
+  Notifications.getAllScheduledNotificationsAsync = async () => [];
+  Notifications.cancelScheduledNotificationAsync = async () => {};
+  Notifications.cancelAllScheduledNotificationsAsync = async () => {};
+  Notifications.addNotificationReceivedListener = () => {};
+  Notifications.addNotificationResponseReceivedListener = () => {};
+  Notifications.AndroidImportance = { MAX: 5 };
 }
 
 export interface NotificationSettings {

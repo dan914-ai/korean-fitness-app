@@ -57,6 +57,7 @@ import WorkoutProgramsScreen from '../screens/menu/WorkoutProgramsScreen';
 import OneRMCalculatorScreen from '../screens/calculators/OneRMCalculatorScreen';
 import CalorieCalculatorScreen from '../screens/calculators/CalorieCalculatorScreen';
 import MacroCalculatorScreen from '../screens/calculators/MacroCalculatorScreen';
+import DiagnosticScreen from '../screens/DiagnosticScreen';
 // Temporarily commented out for testing
 // import RecoveryDashboardScreen from '../screens/home/RecoveryDashboardScreen';
 // import DOMSSurveyScreen from '../screens/home/DOMSSurveyScreen';
@@ -80,6 +81,7 @@ function AuthNavigator() {
     >
       <AuthStack.Screen name="Login" component={LoginScreen} />
       <AuthStack.Screen name="Register" component={RegisterScreen} />
+      <AuthStack.Screen name="Diagnostic" component={DiagnosticScreen} />
     </AuthStack.Navigator>
   );
 }
