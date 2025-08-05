@@ -14,6 +14,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { AuthStackScreenProps } from '../../navigation/types';
 import { Colors } from '../../constants/colors';
 import authService from '../../services/auth.service';
+import { supabase } from '../../config/supabase';
 
 type FormData = {
   email: string;
@@ -22,7 +23,8 @@ type FormData = {
 
 export default function LoginScreen({ navigation }: AuthStackScreenProps<'Login'>) {
   const [loading, setLoading] = useState(false);
-  const { control, handleSubmit, formState: { errors } } = useForm<FormData>();
+  const [creatingTestAccount, setCreatingTestAccount] = useState(false);
+  const { control, handleSubmit, formState: { errors }, setValue } = useForm<FormData>();
 
   const onSubmit = async (data: FormData) => {
     try {
@@ -36,6 +38,43 @@ export default function LoginScreen({ navigation }: AuthStackScreenProps<'Login'
       );
     } finally {
       setLoading(false);
+    }
+  };
+
+  const createTestAccount = async () => {
+    try {
+      setCreatingTestAccount(true);
+      
+      // Generate test account credentials
+      const timestamp = Date.now();
+      const testEmail = `test_${timestamp}@example.com`;
+      const testPassword = `test${timestamp}`;
+      
+      // Try to create the account
+      const { data, error } = await supabase.auth.signUp({
+        email: testEmail,
+        password: testPassword,
+      });
+      
+      if (error) {
+        Alert.alert('오류', error.message);
+        return;
+      }
+      
+      // Auto-fill the form with test credentials
+      setValue('email', testEmail);
+      setValue('password', testPassword);
+      
+      Alert.alert(
+        '테스트 계정 생성 완료',
+        `이메일: ${testEmail}\n비밀번호: ${testPassword}\n\n자동으로 입력되었습니다. 로그인 버튼을 눌러주세요.`,
+        [{ text: '확인' }]
+      );
+      
+    } catch (error) {
+      Alert.alert('오류', '테스트 계정 생성 중 오류가 발생했습니다.');
+    } finally {
+      setCreatingTestAccount(false);
     }
   };
 
@@ -115,6 +154,18 @@ export default function LoginScreen({ navigation }: AuthStackScreenProps<'Login'
             계정이 없으신가요? <Text style={styles.linkTextBold}>회원가입</Text>
           </Text>
         </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={createTestAccount}
+          style={[styles.testButton, creatingTestAccount && styles.buttonDisabled]}
+          disabled={creatingTestAccount}
+        >
+          {creatingTestAccount ? (
+            <ActivityIndicator color={Colors.primary} />
+          ) : (
+            <Text style={styles.testButtonText}>테스트 계정 자동 생성</Text>
+          )}
+        </TouchableOpacity>
       </View>
     </KeyboardAvoidingView>
   );
@@ -186,5 +237,19 @@ const styles = StyleSheet.create({
   linkTextBold: {
     color: Colors.primary,
     fontWeight: 'bold',
+  },
+  testButton: {
+    marginTop: 20,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.primary,
+    alignItems: 'center',
+  },
+  testButtonText: {
+    color: Colors.primary,
+    fontSize: 14,
+    fontWeight: '600',
   },
 });
